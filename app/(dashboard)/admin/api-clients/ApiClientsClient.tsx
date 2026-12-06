@@ -430,7 +430,7 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
 
                                     {(securityMode === 'SECURE' || securityMode === 'ENTERPRISE') && (
                                         <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-                                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Zero-Trust mTLS Binding</label>
+                                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Client Certificate (mTLS) Binding</label>
                                             <input 
                                                 required
                                                 value={certificateThumbprint} onChange={e => setCertificateThumbprint(e.target.value)} 

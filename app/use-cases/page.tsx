@@ -277,8 +277,8 @@ export default async function UseCasesPage() {
             title: "Automated Service Account Lifecycle Governance",
             stages: ["Govern", "Update", "Exchange", "Store"] as GuessStageName[],
             emphasis: ["Govern", "Update", "Exchange", "Store"],
-            desc: "Establishes systematic ownership, cryptographic rotation bounds, and access visibility for system-to-system interfaces across cloud and physical environments.",
-            outcomes: ["Sovereign ownership mapping for all active system accounts", "Automated rotation constraints with early expiry alerts", "Environment-isolated access policies with zero-trust RBAC"],
+            desc: "Establishes systematic ownership, expiry tracking, and access visibility for system-to-system interfaces across cloud and physical environments.",
+            outcomes: ["Sovereign ownership mapping for all active system accounts", "Expiry tracking with early alerts", "Environment-isolated access policies with least-privilege RBAC"],
         },
         {
             icon: Server,

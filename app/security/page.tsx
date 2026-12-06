@@ -208,7 +208,7 @@ export default async function SecurityPage() {
                                     <Fingerprint className="w-4 h-4" strokeWidth={2} />
                                     <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 02</span>
                                 </div>
-                                <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Zero Trust Access Governance</h2>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Least-Privilege Access Governance</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Identity validation, runtime-computed access scopes, and permission checks on every request.
                                 </p>
@@ -269,7 +269,7 @@ export default async function SecurityPage() {
                                 {[
                                     { 
                                         title: "Intrusion Pattern Containment", 
-                                        desc: "Defensive actions escalate in proportion to abuse. Repeated failed authentication attempts trigger progressive rate limits, CAPTCHA challenges, and account locks.",
+                                        desc: "Defensive actions escalate in proportion to abuse. Repeated failed authentication attempts trigger progressive rate limits, account locks, and IP blocks.",
                                         meta: "DYNAMIC ESCALATION • RATE BARRIER ENFORCEMENT • FAILURE TRACKING"
                                     },
                                     { 

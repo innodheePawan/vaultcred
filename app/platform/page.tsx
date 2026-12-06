@@ -341,7 +341,7 @@ export default async function PlatformPage() {
                             </p>
                             <div className="space-y-3">
                                 {[
-                                    "Progressive user-level throttling: CAPTCHA → account lock",
+                                    "Progressive user-level protection: failed-attempt tracking → account lock",
                                     "Multi-tier IP blocking: temporary → extended → permanent ban",
                                     "Cross-functional enforcement across login, password reset, 2FA, and API flows",
                                     "Automatic failure counter reset on successful authentication",
@@ -359,7 +359,7 @@ export default async function PlatformPage() {
                             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Escalation Model</div>
                             <div className="space-y-0">
                                 {[
-                                    { level: "Level 1", action: "CAPTCHA Challenge", trigger: "Repeated failed sign-in attempts", color: "text-amber-400", border: "border-amber-500/20" },
+                                    { level: "Level 1", action: "Failed-Attempt Tracking", trigger: "Each failed sign-in counted per account and IP", color: "text-amber-400", border: "border-amber-500/20" },
                                     { level: "Level 2", action: "Temporary Account Lock", trigger: "Repeated authentication failures", color: "text-orange-400", border: "border-orange-500/20" },
                                     { level: "Level 3", action: "Temporary IP Block", trigger: "Sustained abuse from single source", color: "text-rose-400", border: "border-rose-500/20" },
                                     { level: "Level 4", action: "Extended IP Block", trigger: "Repeated block within time window", color: "text-red-400", border: "border-red-500/20" },

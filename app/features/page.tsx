@@ -36,7 +36,7 @@ export default async function FeaturesPage() {
             items: [
                 "Six specialized credential types: Password, API/OAuth, Keys & Certificates, Token, Encrypted File, Secure Note",
                 "AES-256-GCM encryption with unique initialization vectors per record",
-                "Decoupled storage — metadata and encrypted payloads in separate layers",
+                "Separated storage — secret values kept apart from credential metadata",
                 "Credential lifecycle: create, view, edit, delete with version tracking",
                 "Expiry monitoring with configurable alert windows (60-day default)",
                 "Personal vs. shared credential isolation with strict visibility controls",
@@ -72,7 +72,7 @@ export default async function FeaturesPage() {
         {
             id: "authentication-security",
             title: "Authentication & Security",
-            subtitle: "Mandatory 2FA, CAPTCHA challenges, and session controls to protect every login.",
+            subtitle: "Mandatory 2FA, account lockout, and session controls to protect every login.",
             guessStages: ["Secure"] as GuessStageName[],
             guessEmphasis: ["Secure"] as GuessStageName[],
             items: [
@@ -83,9 +83,9 @@ export default async function FeaturesPage() {
                 "Enterprise password policy: 12+ characters, uppercase, lowercase, number, special character",
                 "Secure password reset with rate-limited, single-use tokens (1-hour expiry)",
                 "Anti-enumeration protection on login and password reset flows",
-                "CAPTCHA challenge after repeated failed sign-in attempts",
+                "Account lockout after repeated failed sign-in attempts",
                 "Configurable session timeout with automatic invalidation (default 15 minutes)",
-                "Pre-login security check validating IP blocks, user locks, and CAPTCHA before session creation",
+                "Pre-login security check validating IP blocks and account locks before a session is created",
             ],
         },
         {

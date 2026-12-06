@@ -203,7 +203,7 @@ export default async function LandingPage() {
                 </section>
 
                 {/* ═══════════════════════════════════════════════════════════
-                    SECTION 2.5 — THE CREDENTIAL OPERATIONS MODEL (GUESS)
+                    SECTION 2.5 — THE CREDENTIAL OPERATIONS MODEL (GUARD)
                 ═══════════════════════════════════════════════════════════ */}
                 <GuessModelVisual showSectionHeader={true} />
 
@@ -467,8 +467,8 @@ export default async function LandingPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                             {[
                                 { title: "Runtime-Only Decryption", desc: "Secrets decrypted only within secure server-memory execution contexts. Never persisted in plaintext at rest or in transit.", icon: Lock },
-                                { title: "Decoupled Secret Storage", desc: "Metadata and encrypted payloads architecturally isolated across separate storage layers for defense-in-depth.", icon: Database },
-                                { title: "Zero Trust Validation", desc: "Every request validated against dynamic RBAC scopes, session context, and feature-level access policies in real time.", icon: ShieldCheck },
+                                { title: "Separated Secret Storage", desc: "Secret values are stored apart from credential metadata and encrypted per record, so metadata alone reveals nothing.", icon: Database },
+                                { title: "Per-Request Access Validation", desc: "Every request validated against dynamic RBAC scopes, session context, and feature-level access policies in real time.", icon: ShieldCheck },
                                 { title: "Deterministic License Integrity", desc: "Cryptographically verified licensing prevents unauthorized operation and detects tampering without external dependencies.", icon: KeyRound },
                             ].map((card, idx) => (
                                 <div key={idx} className="p-6 rounded-lg border border-slate-200 dark:border-white/[0.05] bg-white/80 dark:bg-white/[0.01] hover:border-slate-300 dark:hover:border-white/[0.1] transition-all duration-150">
@@ -566,7 +566,7 @@ export default async function LandingPage() {
                                 title="Authentication Security"
                                 items={[
                                     "Mandatory TOTP-based Two-Factor Authentication",
-                                    "CAPTCHA challenge after repeated failed sign-ins",
+                                    "Account lockout after repeated failed sign-ins",
                                     "Configurable session timeout with automatic invalidation",
                                     "Multi-tier IP blocking with progressive escalation",
                                     "Enterprise password policy enforcement",
@@ -612,7 +612,7 @@ export default async function LandingPage() {
                                 { label: "Vendor Access Windows", val: "100%", desc: "Time-limited enforcement" },
                                 { label: "Audit Visibility", val: "Complete", desc: "Structured audit ready" },
                                 { label: "Runtime Payload Isolation", val: "Always-On", desc: "No plaintext persistence" },
-                                { label: "Access Scopes Computed", val: "Per-Request", desc: "Zero trust evaluation" },
+                                { label: "Access Scopes Computed", val: "Per-Request", desc: "Least-privilege evaluation" },
                                 { label: "External Support Enforced", val: "Controlled", desc: "Time & Space Scoped" },
                             ].map((metric, idx) => (
                                 <div key={idx} className="p-5 bg-slate-100/80 dark:bg-[#060a13] space-y-1">

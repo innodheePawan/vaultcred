@@ -99,8 +99,9 @@ export function ContactUsForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Full Name *</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-name">Full Name *</label>
                     <input
+                        id="contact-name"
                         type="text"
                         required
                         value={form.name}
@@ -111,8 +112,9 @@ export function ContactUsForm() {
                 </div>
 
                 <div>
-                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Work Email *</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-email">Work Email *</label>
                     <input
+                        id="contact-email"
                         type="email"
                         required
                         value={form.email}
@@ -125,19 +127,21 @@ export function ContactUsForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Phone Number</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-phone">Phone Number</label>
                     <input
+                        id="contact-phone"
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className="w-full h-10 px-3 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500/40 transition-colors"
-                        placeholder="+91-7406663433"
+                        placeholder="+91 98765 43210"
                     />
                 </div>
 
                 <div>
-                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Company / Organization</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-company">Company / Organization</label>
                     <input
+                        id="contact-company"
                         type="text"
                         value={form.company}
                         onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -148,8 +152,9 @@ export function ContactUsForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Topic / Subject *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-subject">Topic / Subject *</label>
                 <select
+                    id="contact-subject"
                     required
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
@@ -164,8 +169,9 @@ export function ContactUsForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">How can we help? *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="contact-message">How can we help? *</label>
                 <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     value={form.message}
