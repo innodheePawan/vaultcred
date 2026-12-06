@@ -25,17 +25,13 @@ export default async function ContactUsPage() {
             />
 
             <main className="relative z-10 pt-16">
-                <section className="relative pt-16 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-                    {/* Ambient Cyber Lighting */}
-                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
-                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
-
+                <section className="pt-16 pb-12 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                         {/* Left Column: Contact Details & Copy */}
                         <div className="space-y-6 pt-2">
                             <div>
-                                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#ff2257]/10 text-[#ff3864] dark:text-[#ff4d79] border border-[#ff2257]/30 shadow-[0_0_12px_rgba(255,34,87,0.15)] mb-4">
-                                    <MessageSquare className="w-3.5 h-3.5 text-[#ff2257]" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mb-4">
+                                    <MessageSquare className="w-3.5 h-3.5" />
                                     Customer Support & Sales
                                 </span>
                                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">

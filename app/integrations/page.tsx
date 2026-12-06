@@ -73,22 +73,18 @@ export default async function IntegrationsPage() {
                 {/* ═══════════════════════════════════════════════════════════
                     HERO
                 ═══════════════════════════════════════════════════════════ */}
-                <section className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-                    {/* Ambient Cyber Lighting: Blue & Neon Red dual glow */}
-                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
-                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
-
+                <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <div className="max-w-3xl mx-auto text-center space-y-5">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)]">
-                            <Layers className="w-3.5 h-3.5 text-[#ff2257]" />
-                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79]">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
+                            <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                 INTEGRATIONS & APIS
                             </span>
                         </div>
 
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                             Connect CredSecure to Your{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-[#ff2257] to-cyan-400 dark:from-blue-400 dark:via-[#ff3864] dark:to-cyan-300">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400">
                                 Business Applications
                             </span>
                         </h1>
@@ -99,13 +95,13 @@ export default async function IntegrationsPage() {
 
                         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                             <Link href="/request-demo">
-                                <Button className="h-11 px-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:via-indigo-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/20 hover:shadow-[0_0_28px_rgba(255,34,87,0.45)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                <Button className="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold rounded-lg shadow-lg shadow-indigo-500/20 transition-all inline-flex items-center gap-2">
                                     Request a Demo
                                     <ArrowRight className="w-4 h-4" />
                                 </Button>
                             </Link>
                             <Link href="/use-cases">
-                                <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:border-blue-500/40 hover:bg-blue-500/5 text-slate-800 dark:text-slate-200 text-sm font-semibold rounded-lg transition-all cursor-pointer">
+                                <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 text-sm font-semibold rounded-lg transition-colors">
                                     Explore Use Cases
                                 </Button>
                             </Link>
@@ -435,14 +431,8 @@ export default async function IntegrationsPage() {
                 {/* ═══════════════════════════════════════════════════════════
                     CTA
                 ═══════════════════════════════════════════════════════════ */}
-                <section className="py-20 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.02] to-transparent">
-                    {/* Ambient Neon Red Cyber Glow */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
-
-                    <div className="max-w-2xl mx-auto px-4 text-center relative z-10">
-                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
-                            Seamless Integration Architecture
-                        </div>
+                <section className="py-20 border-t border-slate-200 dark:border-white/[0.06]">
+                    <div className="max-w-2xl mx-auto px-4 text-center">
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Discuss Your Integration Requirements
                         </h2>
@@ -450,7 +440,7 @@ export default async function IntegrationsPage() {
                             Organizations can discuss their systems and requirements to evaluate additional integration possibilities. Schedule a conversation with our team.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

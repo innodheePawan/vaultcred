@@ -235,7 +235,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
                                 className={`group/card relative text-left p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] ${feat.hoverBorderColor} hover:shadow-lg dark:hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col justify-between shrink-0 w-[270px] sm:w-[300px] h-[210px] overflow-hidden cursor-pointer`}
                             >
                                 {/* Top subtle hover accent bar */}
-                                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff2257]/0 to-transparent group-hover/card:via-[#ff2257] transition-all duration-300" />
+                                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover/card:via-indigo-500/80 transition-all duration-300" />
 
                                 <div className="space-y-2">
                                     {/* Icon */}
@@ -245,7 +245,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover/card:text-[#ff3864] dark:group-hover/card:text-[#ff4d79] transition-colors line-clamp-1">
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover/card:text-indigo-600 dark:group-hover/card:text-indigo-300 transition-colors line-clamp-1">
                                         {feat.title}
                                     </h3>
 
@@ -255,7 +255,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
                                 </div>
 
                                 {/* Explore Action (Hover reveal text) */}
-                                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] text-center text-xs font-medium text-blue-600 dark:text-blue-400 group-hover/card:text-[#ff3864] transition-colors shrink-0 flex items-center justify-center gap-1">
+                                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] text-center text-xs font-medium text-indigo-600 dark:text-indigo-400 group-hover/card:text-indigo-500 transition-colors shrink-0 flex items-center justify-center gap-1">
                                     <span>Explore Capability</span>
                                     <ArrowRight className="w-3 h-3 group-hover/card:translate-x-0.5 transition-transform" />
                                 </div>

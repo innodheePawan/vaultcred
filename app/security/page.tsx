@@ -17,6 +17,7 @@ import {
     Shield,
     FileCheck,
     LockKeyhole,
+    Atom,
 } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 import { SmoothScrollAnchor } from "@/components/marketing/SmoothScrollAnchor";
@@ -70,25 +71,21 @@ export default async function SecurityPage() {
             <main className="relative z-10 pt-16">
 
                 {/* Redesigned Security Hero */}
-                <section className="relative py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-                    {/* Ambient Cyber Lighting: Blue & Neon Red dual glow */}
-                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
-                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
-
+                <section className="py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
                         <div className="lg:col-span-7 space-y-5 text-left">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)]">
-                                <Shield className="w-3.5 h-3.5 text-[#ff2257]" />
-                                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79]">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
+                                <Shield className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                     SECURITY ARCHITECTURE
                                 </span>
                             </div>
 
                             <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
                                 <div>Your Credentials Are Sensitive.</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-[#ff2257] to-cyan-400 dark:from-blue-400 dark:via-[#ff3864] dark:to-cyan-300 mt-1">
+                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
                                     CredSecure Is Built to Protect Them.
                                 </div>
                             </h1>
@@ -100,14 +97,14 @@ export default async function SecurityPage() {
                             {/* CTA Actions */}
                             <div className="flex flex-wrap items-center gap-4 pt-2">
                                 <SmoothScrollAnchor href="#security-layers">
-                                    <Button className="h-11 px-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:via-indigo-500 hover:to-[#ff3864] text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/20 hover:shadow-[0_0_28px_rgba(255,34,87,0.45)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                    <Button className="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-indigo-500/20 transition-all inline-flex items-center gap-2 cursor-pointer">
                                         Explore Security Layers
                                         <ArrowRight className="w-4 h-4" />
                                     </Button>
                                 </SmoothScrollAnchor>
 
                                 <Link href="/request-demo">
-                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:border-blue-500/40 hover:bg-blue-500/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
+                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-colors">
                                         Request Technical Walkthrough
                                     </Button>
                                 </Link>
@@ -459,17 +456,146 @@ export default async function SecurityPage() {
                         </div>
                     </section>
 
+                    <div className="max-w-7xl mx-auto border-t border-slate-200 dark:border-white/[0.04]" />
+
+                    {/* Section 7: Post-Quantum Readiness */}
+                    <section id="post-quantum" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div className="lg:col-span-4 space-y-3">
+                                <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                                    <Atom className="w-4 h-4" strokeWidth={2} />
+                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">QUANTUM READINESS</span>
+                                </div>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Post-Quantum Readiness</h2>
+                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                    Large-scale quantum computers are expected to break today&apos;s public-key cryptography (RSA and elliptic curves). Symmetric encryption and hashing are far less exposed. Here is where each part of CredSecure stands.
+                                </p>
+                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                    Secrets stored in the vault are protected with symmetric encryption, so database contents captured today cannot be decrypted later by a quantum computer (&quot;harvest now, decrypt later&quot;), as long as the encryption key stays protected. Data in transit depends on the TLS connection, listed separately.
+                                </p>
+                            </div>
+                            <div className="lg:col-span-8">
+                                <div className="rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 divide-y divide-slate-200 dark:divide-white/[0.04]">
+                                    {[
+                                        { area: "Stored secrets", tech: "AES-256-GCM, unique IV per record", status: "Quantum-resistant", tone: "ok" },
+                                        { area: "Sessions, API request signing, reset links", tech: "HMAC-SHA256", status: "Quantum-resistant", tone: "ok" },
+                                        { area: "Account passwords", tech: "bcrypt, salted (cost 12)", status: "Quantum-resistant", tone: "ok" },
+                                        { area: "Two-factor codes", tech: "TOTP (HMAC-based)", status: "Quantum-resistant", tone: "ok" },
+                                        { area: "License signatures", tech: "OpenPGP digital signatures (classical public-key)", status: "Planned: move to ML-DSA (NIST FIPS 204)", tone: "plan" },
+                                        { area: "Connections (HTTPS)", tech: "TLS provided by the hosting edge", status: "Hybrid ML-KEM key exchange where the hosting edge and browser support it", tone: "info" },
+                                    ].map((row, idx) => (
+                                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 p-4">
+                                            <div className="sm:col-span-4 text-xs font-bold text-slate-900 dark:text-white tracking-tight">{row.area}</div>
+                                            <div className="sm:col-span-4 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{row.tech}</div>
+                                            <div className="sm:col-span-4">
+                                                <span className={
+                                                    row.tone === "ok"
+                                                        ? "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
+                                                        : row.tone === "plan"
+                                                            ? "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-amber-700 dark:text-amber-400 border-amber-500/30 bg-amber-500/10"
+                                                            : "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-blue-700 dark:text-blue-400 border-blue-500/30 bg-blue-500/10"
+                                                }>
+                                                    {row.status}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                <p className="text-[10px] text-slate-500 mt-3 leading-relaxed">
+                                    &quot;Quantum-resistant&quot; reflects current guidance: 256-bit symmetric keys and SHA-256-based constructions keep a large security margin against known quantum attacks.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div className="max-w-7xl mx-auto border-t border-slate-200 dark:border-white/[0.04]" />
+
+                    {/* Section 8: Trust Center */}
+                    <section id="trust-center" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div className="lg:col-span-4 space-y-3">
+                                <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                                    <FileCheck className="w-4 h-4" strokeWidth={2} />
+                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">TRUST CENTER</span>
+                                </div>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Trust Center</h2>
+                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                    The facts security and procurement teams ask for first: how data is protected, how the platform is tested, and where to find our legal and privacy documents.
+                                </p>
+                            </div>
+                            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                {[
+                                    {
+                                        title: "Encryption",
+                                        desc: "Secrets are encrypted at rest with AES-256-GCM, each with its own random IV. All traffic uses HTTPS, enforced with HSTS.",
+                                        links: [],
+                                    },
+                                    {
+                                        title: "Key Management",
+                                        desc: "Each installation uses its own 256-bit master key, supplied through the server environment and never stored in the database.",
+                                        links: [],
+                                    },
+                                    {
+                                        title: "Identity & Access",
+                                        desc: "Mandatory two-factor authentication, role- and scope-based access down to individual credentials, automatic lockout after repeated failures, and sessions that end when a password changes.",
+                                        links: [],
+                                    },
+                                    {
+                                        title: "Audit & Accountability",
+                                        desc: "Credential views, changes and deletions, one-time secret access, and administrative actions are recorded in the audit log.",
+                                        links: [],
+                                    },
+                                    {
+                                        title: "Security Testing",
+                                        desc: "Authentication, access control, and API layers undergo security review and attack testing, and findings are fixed before release.",
+                                        links: [],
+                                    },
+                                    {
+                                        title: "Vulnerability Disclosure",
+                                        desc: "Found a security issue? We welcome reports and respond under our responsible disclosure policy.",
+                                        links: [{ label: "Responsible disclosure", href: "/responsible-disclosure" }],
+                                    },
+                                    {
+                                        title: "Privacy & Legal",
+                                        desc: "Our privacy notice, data processing agreement, and list of subprocessors are published.",
+                                        links: [
+                                            { label: "Privacy", href: "/privacy" },
+                                            { label: "DPA", href: "/dpa" },
+                                            { label: "Subprocessors", href: "/subprocessors" },
+                                        ],
+                                    },
+                                    {
+                                        title: "Compliance",
+                                        desc: "Controls are designed to support SOC 2, ISO 27001, and India's DPDP Act requirements. Contact us for our current certification status or help with your security questionnaire.",
+                                        links: [{ label: "Contact us", href: "/contact-us" }],
+                                    },
+                                ].map((card, idx) => (
+                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                        <div>
+                                            <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
+                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                        </div>
+                                        {card.links.length > 0 && (
+                                            <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                                {card.links.map((l) => (
+                                                    <Link key={l.href} href={l.href} className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+                                                        {l.label}
+                                                        <ArrowRight className="w-3 h-3" />
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
 
                 {/* Bottom CTA Section */}
-                <section className="py-24 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.02] to-transparent">
-                    {/* Ambient Neon Red Cyber Glow */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
-
-                    <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
-                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
-                            Cryptographic Verification
-                        </div>
+                <section className="py-24 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-[#090d16]/20">
+                    <div className="max-w-3xl mx-auto px-4 text-center">
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Security You Can Trust, Architecture You Can Verify
                         </h2>
@@ -477,9 +603,9 @@ export default async function SecurityPage() {
                             Schedule a technical deep-dive or request cryptographic isolation specs designed for your enterprise infrastructure.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                            <Button className="h-10 px-6 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-2">
                                 Request Technical Walkthrough
-                                <ArrowRight className="w-4 h-4" />
+                                <ArrowRight className="w-3.5 h-3.5" />
                             </Button>
                         </Link>
                     </div>

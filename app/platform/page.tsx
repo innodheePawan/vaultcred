@@ -103,9 +103,7 @@ export default async function PlatformPage() {
                 <section className="scroll-mt-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/30 dark:bg-white/[0.01] py-12 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-8">
-                            <div className="inline-block px-3 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_12px_rgba(255,34,87,0.12)] font-bold mb-2">
-                                Platform Coverage
-                            </div>
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold mb-2">Platform Coverage</div>
                             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Supported Credential Types</h2>
                             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                                 Centralized security and governance across six specialized credential categories.
@@ -120,9 +118,9 @@ export default async function PlatformPage() {
                                 { name: "Encrypted File", desc: "ZIP, TAR & secret files", icon: FileLock },
                                 { name: "Secure Note", desc: "Recovery & operational notes", icon: FileText },
                             ].map((type, idx) => (
-                                <div key={idx} className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-[#ff2257]/40 dark:hover:border-[#ff2257]/40 hover:shadow-[0_0_20px_rgba(255,34,87,0.1)] text-center flex flex-col items-center justify-center space-y-1.5 shadow-2xs transition-all duration-200 group">
-                                    <type.icon className="w-4 h-4 text-blue-500 group-hover:text-[#ff2257] transition-colors" strokeWidth={1.75} />
-                                    <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#ff3864] transition-colors">{type.name}</div>
+                                <div key={idx} className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-1.5 shadow-2xs">
+                                    <type.icon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" strokeWidth={1.75} />
+                                    <div className="text-xs font-bold text-slate-900 dark:text-white">{type.name}</div>
                                     <div className="text-[9.5px] text-slate-500 font-mono leading-tight">{type.desc}</div>
                                 </div>
                             ))}
@@ -437,14 +435,8 @@ export default async function PlatformPage() {
                 </section>
 
                 {/* CTA */}
-                <section className="py-20 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.02] to-transparent">
-                    {/* Ambient Neon Red Cyber Glow */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
-
-                    <div className="max-w-2xl mx-auto px-4 text-center relative z-10">
-                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
-                            Enterprise Operations Platform
-                        </div>
+                <section className="py-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-white/[0.01]">
+                    <div className="max-w-2xl mx-auto px-4 text-center">
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Ready to Govern Your Credential Operations?
                         </h2>
@@ -452,7 +444,7 @@ export default async function PlatformPage() {
                             Explore how six integrated governance domains can transform your organization&apos;s operational credential security posture.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

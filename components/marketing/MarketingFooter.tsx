@@ -8,10 +8,7 @@ interface MarketingFooterProps {
 
 export function MarketingFooter({ applicationName, companyName }: MarketingFooterProps) {
     return (
-        <footer className="relative border-t border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-[#020617] overflow-hidden">
-            {/* Subtle Neon Cyber Edge */}
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#ff2257]/40 to-transparent shadow-[0_0_8px_rgba(255,34,87,0.3)]" />
-
+        <footer className="border-t border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-[#020617]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
                     {/* Brand Column */}
@@ -183,6 +180,10 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                 <span className="text-slate-300 dark:text-slate-700">|</span>
                                 <Link href="/dpa" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                                     DPA
+                                </Link>
+                                <span className="text-slate-300 dark:text-slate-700">|</span>
+                                <Link href="/security#trust-center" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
+                                    Trust Center
                                 </Link>
                             </div>
                         </div>

@@ -163,9 +163,9 @@ export function FloatingCredentialWidget() {
             >
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="flex items-center gap-2 h-9 px-3.5 rounded-lg bg-white dark:bg-[#090d16] hover:bg-slate-50 dark:hover:bg-[#0f172a] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 hover:border-[#ff2257]/40 shadow-md hover:shadow-[0_0_20px_rgba(255,34,87,0.25)] transition-all font-sans text-xs font-medium cursor-pointer"
+                    className="flex items-center gap-2 h-9 px-3.5 rounded-lg bg-white dark:bg-[#090d16] hover:bg-slate-50 dark:hover:bg-[#0f172a] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-md transition-all font-sans text-xs font-medium cursor-pointer"
                 >
-                    <KeyRound className="w-3.5 h-3.5 text-[#ff2257]" />
+                    <KeyRound className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                     <span>Password Generator</span>
                 </button>
             </div>

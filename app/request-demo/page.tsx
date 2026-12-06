@@ -24,20 +24,10 @@ export default async function RequestDemoPage() {
             />
 
             <main className="relative z-10 pt-16">
-                <section className="relative pt-16 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-                    {/* Ambient Cyber Lighting */}
-                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
-                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
-
+                <section className="pt-16 pb-12 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
                         {/* Left: Copy */}
                         <div className="space-y-6 pt-4">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)]">
-                                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79]">
-                                    ENTERPRISE DEMO
-                                </span>
-                            </div>
-
                             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                 See Credential Governance in Action
                             </h1>
@@ -53,7 +43,7 @@ export default async function RequestDemoPage() {
                                     "Deployment and integration planning",
                                 ].map((item, idx) => (
                                     <div key={idx} className="flex items-start gap-3">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500/60 mt-2 shrink-0" />
+                                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-500/60 mt-2 shrink-0" />
                                         <span className="text-sm text-slate-605 dark:text-slate-400">{item}</span>
                                     </div>
                                 ))}
