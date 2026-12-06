@@ -44,6 +44,16 @@ function isMaskedPlaceholder(value: string | null | undefined): boolean {
   return value.includes('**');
 }
 
+// A saved secret is only ever sent to the address it was saved for. Without this, anyone
+// who can edit a target could point it at their own server and receive the secret.
+function findSavedSecretError(payload: any, existing: { hostUrl: string; tokenUrl: string }): string | null {
+  const usesSavedSecret = isMaskedPlaceholder(payload.clientSecret) || isMaskedPlaceholder(payload.certificate);
+  const addressChanged = payload.hostUrl !== existing.hostUrl || payload.tokenUrl !== existing.tokenUrl;
+  return usesSavedSecret && addressChanged
+    ? 'You changed the Host URL or OAuth Token URL. For security, please re-enter the Client Secret (and certificate, if used) before testing or saving.'
+    : null;
+}
+
 // Utility to mask secrets for safe UI transit
 function maskSecret(value: string | null | undefined): string {
   if (!value) return '';
@@ -174,6 +184,9 @@ export async function testConnectionAction(configPayload: any) {
       where: { id: testConfig.id },
     });
     if (existing) {
+      const savedSecretError = findSavedSecretError(testConfig, existing);
+      if (savedSecretError) return { error: savedSecretError };
+
       if (isMaskedPlaceholder(testConfig.clientSecret)) {
         testConfig.clientSecret = decrypt(existing.clientSecret);
       }
@@ -369,6 +382,9 @@ export async function saveSyncTargetAction(
   // Resolve masked values if they have not been edited
   let resolvedPayload = { ...payload };
   if (id && dbTarget) {
+    const savedSecretError = findSavedSecretError(resolvedPayload, dbTarget);
+    if (savedSecretError) return { error: savedSecretError };
+
     if (isMaskedPlaceholder(resolvedPayload.clientSecret)) {
       resolvedPayload.clientSecret = decrypt(dbTarget.clientSecret);
     }

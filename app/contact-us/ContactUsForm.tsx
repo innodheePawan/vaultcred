@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Loader2, Send } from "lucide-react";
-import { sendContactUsEmails } from "@/lib/email";
+import { sendContactUsEmails } from "@/lib/actions/public-forms";
 import { MathCaptcha } from "@/components/shared/MathCaptcha";
 
 const SUBJECT_TOPICS = [

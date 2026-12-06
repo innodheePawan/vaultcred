@@ -144,10 +144,14 @@ export async function recordFailure(email: string | null, ip: string) {
     // 2. Update User Security
     if (email) {
         try {
-            const user = await prisma.user.findUnique({ where: { email } });
+            // Counted in the database so parallel guesses can't overwrite each other's count
+            const { count } = await prisma.user.updateMany({
+                where: { email },
+                data: { failedAttempts: { increment: 1 } },
+            });
+            const user = count ? await prisma.user.findUnique({ where: { email } }) : null;
             if (user) {
-                // @ts-ignore
-                const newAttempts = (user.failedAttempts || 0) + 1;
+                const newAttempts = user.failedAttempts;
                 // @ts-ignore
                 let lockExpiresAt = user.lockExpiresAt;
                 // @ts-ignore
@@ -164,9 +168,7 @@ export async function recordFailure(email: string | null, ip: string) {
                     where: { email },
                     data: {
                         // @ts-ignore
-                        failedAttempts: lockExpiresAt && lockExpiresAt > now ? 0 : newAttempts,
-                        // @ts-ignore
-                        lockExpiresAt,
+                        ...(lockExpiresAt && lockExpiresAt > now && { failedAttempts: 0, lockExpiresAt }),
                         // @ts-ignore
                         requiresCaptcha
                     }

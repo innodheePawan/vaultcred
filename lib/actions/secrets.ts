@@ -8,6 +8,7 @@ import { randomBytes } from 'crypto';
 import { revalidatePath } from 'next/cache';
 import { sendOneTimeSecretEmail } from '@/lib/email';
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
+import { isAdminRole } from '@/lib/iam/credential-access';
 
 export interface CreateSecretInput {
     secretData: string;
@@ -153,8 +154,8 @@ export async function createOneTimeSecret(input: CreateSecretInput) {
 
 /**
  * Retrieves My Secrets (Created by current user).
- * Admins/Super Admins can see ALL secrets (but maybe not decrypt them unless they use the token flow, 
- * but dashboard requirement says "View all created one-time secrets... See status... Revoke").
+ * Admins/Super Admins see ALL secrets so they can check status and revoke, but the
+ * link token (which opens the secret) is only returned to the person who created it.
  */
 export async function getMySecrets(page = 1, limit = 10) {
     const session = await auth();
@@ -168,7 +169,7 @@ export async function getMySecrets(page = 1, limit = 10) {
 
     const { getUserAccessContext, canAccess } = await import('@/lib/iam/permissions');
     const accessContext = await getUserAccessContext(session.user.id, session.user);
-    const hasGlobalView = canAccess(accessContext, 'ONE_TIME_SECRETS', 'VIEW') || accessContext.role === 'ADMIN';
+    const hasGlobalView = isAdminRole(accessContext);
 
     const where = hasGlobalView ? {} : { createdById: session.user.id };
 
@@ -211,14 +212,17 @@ export async function getMySecrets(page = 1, limit = 10) {
         }
 
         return {
-            data: secrets,
+            data: secrets.map(({ secretData, token, ...s }) => ({
+                ...s,
+                token: s.createdById === session.user.id ? token : null,
+            })),
             total,
             page,
             totalPages: Math.ceil(total / limit),
             permissions: {
                 CREATE: canAccess(accessContext, 'ONE_TIME_SECRETS', 'CREATE'),
                 DELETE: canAccess(accessContext, 'ADMIN_OTS_CLEANUP', 'DELETE'),
-                VIEW: hasGlobalView
+                VIEW: canAccess(accessContext, 'ONE_TIME_SECRETS', 'VIEW') || hasGlobalView
             }
         };
     } catch (error) {
@@ -241,7 +245,7 @@ export async function revokeSecret(secretId: string) {
         if (!secret) return { success: false, error: { code: 'NOT_FOUND', message: 'Secret not found' } };
 
         // Only owner or Admin can revoke
-        const isAdmin = session.user.role === 'ADMIN';
+        const isAdmin = session.user.role === 'ADMIN' || session.user.role === 'SUPER_ADMIN';
         if (secret.createdById !== session.user.id && !isAdmin) {
             return { success: false, error: { code: 'FORBIDDEN', message: 'Access denied' } };
         }
@@ -373,21 +377,21 @@ export async function revealSecret(token: string) {
             return { error: 'Max views reached' };
         }
 
-        // Increment View
-        const updatedSecret = await prisma.oneTimeSecret.update({
-            where: { id: secret.id },
-            data: {
-                currentViews: { increment: 1 }
-            }
+        // Claim one view. The conditions are re-checked by the database in the same
+        // step, so requests arriving together can't share the last view.
+        const claimed = await prisma.oneTimeSecret.updateMany({
+            where: { id: secret.id, status: 'ACTIVE', currentViews: { lt: secret.maxViews } },
+            data: { currentViews: { increment: 1 } }
         });
+        if (claimed.count !== 1) {
+            return { error: 'Max views reached' };
+        }
 
         // Check if we just hit the limit
-        if (updatedSecret.currentViews >= updatedSecret.maxViews) {
-            await prisma.oneTimeSecret.update({
-                where: { id: secret.id },
-                data: { status: 'EXPIRED' }
-            });
-        }
+        await prisma.oneTimeSecret.updateMany({
+            where: { id: secret.id, status: 'ACTIVE', currentViews: { gte: secret.maxViews } },
+            data: { status: 'EXPIRED' }
+        });
 
         // Decrypt
         const decrypted = decrypt(secret.secretData);

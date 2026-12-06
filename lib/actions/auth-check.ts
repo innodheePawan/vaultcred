@@ -87,6 +87,8 @@ export async function preLoginCheck(
                 status: true,
                 // @ts-ignore - Prisma types may be stale
                 twoFactorEnabled: true,
+                isExternal: true,
+                accessExpiresAt: true,
             },
         });
 
@@ -132,9 +134,25 @@ export async function preLoginCheck(
             return { error: 'Invalid email or password.' };
         }
 
-        // Credentials valid — reset failure counter so 2FA failures are
-        // tracked independently (CAPTCHA will re-trigger after 3 bad 2FA codes).
-        await recordSuccess(email, ip);
+        if (user.isExternal && user.accessExpiresAt && user.accessExpiresAt < new Date()) {
+            await logLoginActivity({
+                email,
+                outcome: 'BLOCKED',
+                category: 'ACCOUNT_STATUS',
+                reasonCode: 'AUTH_EXTERNAL_ACCESS_EXPIRED',
+                reasonMessage: 'Access denied: External access has expired.',
+                authMethod: 'CREDENTIALS',
+                ipAddress: ip
+            });
+            return { error: 'Your access has expired. Please contact your administrator to extend it.' };
+        }
+
+        // With 2FA on, the counter is only reset once the code is right too (in
+        // authenticate). Otherwise someone who knows the password could repeat this
+        // step to clear their wrong 2FA codes and never be locked out.
+        if (!user.twoFactorEnabled) {
+            await recordSuccess(email, ip);
+        }
 
         // Check if 2FA is required
         return {

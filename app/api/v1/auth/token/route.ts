@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { decrypt } from "@/lib/crypto";
-import { generateApiJwt } from "@/lib/api-auth";
+import { generateApiJwt, checkClientCertificate } from "@/lib/api-auth";
 import { checkGlobalApiAccess, STANDARD_404_HTML } from "@/lib/api-pipeline";
 import { rateLimitApi } from "@/lib/api-rate-limit";
 import { extractClientIp } from "@/lib/utils/ip";
@@ -147,23 +147,15 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "Authentication failed. Invalid secret." }, { status: 401 });
         }
 
-        let certIdentity = req.headers.get("x-client-fingerprint") || undefined;
+        // Only filled in when a trusted proxy has checked the certificate (see checkClientCertificate)
+        let certIdentity: string | undefined = undefined;
         if ((mode === "SECURE" || mode === "ENTERPRISE")) {
-            if (!certIdentity) {
-                await logActivity({ apiClientId: client.id, clientName: client.name, authType, certificateIdentity: certIdentity, validationStatus: "FAILED", responseStatus: "FAILURE", httpStatusCode: 403, errorMessage: "Security Mode severely requires valid mTLS certificate thumbprint header" });
-                return NextResponse.json({ error: "Missing required Client Certificate bound to the request" }, { status: 403 });
+            const cert = checkClientCertificate(req, client.certificateThumbprint);
+            if (!cert.ok) {
+                await logActivity({ apiClientId: client.id, clientName: client.name, authType, certificateIdentity: req.headers.get("x-client-fingerprint") || undefined, validationStatus: "FAILED", responseStatus: "FAILURE", httpStatusCode: cert.status, errorMessage: cert.reason });
+                return NextResponse.json({ error: cert.error }, { status: cert.status });
             }
-            if (!client.certificateThumbprint) {
-                await logActivity({ apiClientId: client.id, clientName: client.name, authType, certificateIdentity: certIdentity, validationStatus: "FAILED", responseStatus: "FAILURE", httpStatusCode: 403, errorMessage: "Client configured securely but lacks a registered thumbprint" });
-                return NextResponse.json({ error: "Client not fully configured for mTLS validation" }, { status: 403 });
-            }
-            
-            const cleanReqTp = certIdentity.replace(/:/g, '').toLowerCase();
-            const cleanDbTp = client.certificateThumbprint.replace(/:/g, '').toLowerCase();
-            if (cleanReqTp !== cleanDbTp) {
-                await logActivity({ apiClientId: client.id, clientName: client.name, authType, certificateIdentity: certIdentity, validationStatus: "FAILED", responseStatus: "FAILURE", httpStatusCode: 403, errorMessage: "Certificate fingerprint mismatch" });
-                return NextResponse.json({ error: "Invalid Client Certificate identity" }, { status: 403 });
-            }
+            certIdentity = cert.thumbprint;
         }
 
         // 4. Issue Token

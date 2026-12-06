@@ -4,7 +4,8 @@ import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { encrypt } from '@/lib/crypto';
 import { logAudit } from '@/lib/actions/audit';
-import { getUserAccessContext } from '@/lib/iam/permissions';
+import { getUserAccessContext, UserAccessContext } from '@/lib/iam/permissions';
+import { isAdminRole } from '@/lib/iam/credential-access';
 import { join, basename } from 'path';
 import { mkdir } from 'fs/promises';
 
@@ -56,6 +57,19 @@ function validateRow(row: BulkRow, rowNum: number): string | null {
     return null;
 }
 
+// Same rule as createCredential(): shared credentials only within your own scope
+function findScopeError(row: BulkRow, ctx: UserAccessContext): string | null {
+    const category = row.category?.trim();
+    if (category && !ctx.allowedCategories.includes('*') && !ctx.allowedCategories.includes(category)) {
+        return `You do not have access to the '${category}' category.`;
+    }
+    const environment = row.environment?.trim();
+    if (environment && !ctx.allowedEnvironments.includes('*') && !ctx.allowedEnvironments.includes(environment)) {
+        return `You do not have access to the '${environment}' environment.`;
+    }
+    return null;
+}
+
 export async function bulkImportCredentials(csvData: BulkRow[]): Promise<BulkResult> {
     const session = await auth();
     if (!session?.user || session.user.isActive === false) {
@@ -64,7 +78,8 @@ export async function bulkImportCredentials(csvData: BulkRow[]): Promise<BulkRes
 
     const { getUserAccessContext, canAccess } = await import('@/lib/iam/permissions');
     const ctx = await getUserAccessContext(session.user.id, session.user);
-    if (!canAccess(ctx, 'CREDENTIALS', 'CREATE')) {
+    const isViewOnlyVendor = ctx.isExternal && ctx.externalAccessType === 'VIEW';
+    if (isViewOnlyVendor || !canAccess(ctx, 'CREDENTIALS', 'CREATE') || !(isAdminRole(ctx) || canAccess(ctx, 'ADMIN_BULK_IMPORT', 'CREATE'))) {
         return { total: 0, success: 0, failed: 0, skipped: 0, errors: [{ row: 0, name: '', error: 'You do not have permission to perform bulk imports.' }] };
     }
 
@@ -89,7 +104,7 @@ export async function bulkImportCredentials(csvData: BulkRow[]): Promise<BulkRes
         const rowNum = i + 2; // +2 for 1-indexed + header row
 
         // Validate
-        const validationError = validateRow(row, rowNum);
+        const validationError = validateRow(row, rowNum) || findScopeError(row, ctx);
         if (validationError) {
             result.failed++;
             result.errors.push({ row: rowNum, name: row.name || '(empty)', error: validationError });
@@ -144,7 +159,7 @@ export async function bulkImportCredentials(csvData: BulkRow[]): Promise<BulkRes
                             apiKeyEncrypted: row.apiKey ? encrypt(row.apiKey.trim()) : null,
                             tokenEndpoint: row.tokenEndpoint?.trim() || null,
                             authEndpoint: row.authEndpoint?.trim() || null,
-                            scopes: row.scopes?.trim() || null,
+                            scope: row.scopes?.trim() || null,
                         }
                     });
                 } else if (type === 'KEY_CERT') {

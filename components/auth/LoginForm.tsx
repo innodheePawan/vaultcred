@@ -54,10 +54,8 @@ export default function LoginForm() {
             }
 
             if (result.twoFactorRequired) {
-                // Show 2FA code input — reset CAPTCHA state so credentials-phase
-                // challenge doesn't carry over. 2FA failures are tracked independently.
-                setShowCaptcha(false);
-                setCaptchaVerified(false);
+                // Show 2FA code input. A challenge already completed in the
+                // credentials step carries over, so it isn't asked twice.
                 setStep('2fa');
                 // Update URL to signal to SessionTimeout that we are in MFA mode
                 const url = new URL(window.location.href);

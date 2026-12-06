@@ -1,12 +1,14 @@
 import SetupTwoFactorForm from './setup-form';
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import ForceLogout from '@/components/auth/ForceLogout';
 
 export default async function SetupTwoFactorPage() {
     const session = await auth();
 
     if (!session?.user) {
-        redirect('/login');
+        // Clears a cookie that middleware still accepts (password changed), then goes to /login
+        return <ForceLogout />;
     }
 
     // If 2FA is already enabled, redirect appropriately

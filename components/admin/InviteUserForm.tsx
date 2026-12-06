@@ -1,17 +1,16 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Check, AlertCircle } from 'lucide-react';
 
 const initialState: any = {
     message: null,
     error: null,
-    token: null,
     success: false
 };
 
-export default function InviteUserForm({ groups, credentials, action }: { groups: any[], credentials: any[], action: any }) {
+export default function InviteUserForm({ groups, credentials, action, isSystemAdmin }: { groups: any[], credentials: any[], action: any, isSystemAdmin: boolean }) {
     const [state, formAction, isPending] = useActionState(action, initialState as any);
     const [roleCategory, setRoleCategory] = useState<'SUPER_ADMIN' | 'SCOPED'>('SCOPED');
     const [scopedRole, setScopedRole] = useState<string>('USER');
@@ -21,6 +20,11 @@ export default function InviteUserForm({ groups, credentials, action }: { groups
     const [selectedCredIds, setSelectedCredIds] = useState<string[]>([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [externalAccessType, setExternalAccessType] = useState<'VIEW' | 'CREATE'>('VIEW');
+
+    // React resets the form after each submit, which makes the role list show its
+    // first option while `scopedRole` keeps the real choice. Remounting it re-syncs them.
+    const [roleSelectKey, setRoleSelectKey] = useState(0);
+    useEffect(() => setRoleSelectKey(k => k + 1), [state]);
 
     const categories = ['Application', 'Infra', 'Integration'];
     const environments = ['Dev', 'QA', 'Prod'];
@@ -274,7 +278,7 @@ export default function InviteUserForm({ groups, credentials, action }: { groups
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             {[
-                                { id: 'SUPER_ADMIN', label: 'Super Admin' },
+                                ...(isSystemAdmin ? [{ id: 'SUPER_ADMIN', label: 'Super Admin' }] : []),
                                 { id: 'SCOPED', label: 'Scoped User' }
                             ].map(category => (
                                 <label key={category.id} className="flex items-center">
@@ -291,7 +295,7 @@ export default function InviteUserForm({ groups, credentials, action }: { groups
                             ))}
                         </div>
                         <p className="mt-2 text-xs text-gray-500">
-                            Super Admin has full access to all resources automatically.
+                            {isSystemAdmin ? 'Super Admin has full access to all resources automatically.' : 'You can only give access to categories and environments you have yourself.'}
                         </p>
                     </div>
 
@@ -299,6 +303,7 @@ export default function InviteUserForm({ groups, credentials, action }: { groups
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select Scoped Role</label>
                             <select
+                                key={roleSelectKey}
                                 value={scopedRole}
                                 onChange={(e) => {
                                     const val = e.target.value;

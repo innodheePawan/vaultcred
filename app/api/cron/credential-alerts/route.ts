@@ -4,13 +4,13 @@ import { evaluateAndDispatchExpiryAlerts } from '@/lib/alert-engine';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-    // 1. Cron Security: Validate Authorization header if CRON_SECRET is configured
+    // 1. Cron Security: always require the secret, so an unset CRON_SECRET can't leave the job open
     const cronSecret = process.env.CRON_SECRET;
-    if (cronSecret) {
-        const authHeader = request.headers.get('authorization');
-        if (authHeader !== `Bearer ${cronSecret}`) {
-            return new NextResponse('Unauthorized: Invalid or missing Bearer token', { status: 401 });
-        }
+    if (!cronSecret) {
+        console.error('[Cron Credential Alerts] CRON_SECRET is not set, so the job was refused and no alerts were sent.');
+    }
+    if (!cronSecret || request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
+        return new NextResponse('Unauthorized: Invalid or missing Bearer token', { status: 401 });
     }
 
     try {

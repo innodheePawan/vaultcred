@@ -4,6 +4,17 @@ import { useState } from 'react';
 import { Eye, EyeOff, Copy, Check, Download, ChevronRight, Pencil, Trash2, Shield, Key, Lock, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+// Value the server substitutes for secrets when the viewer only has VIEW_MASKED access.
+const MASKED_VALUE = '••••••••';
+const isMasked = (value: unknown) => value === MASKED_VALUE;
+
+const MaskedValue = ({ compact = false }: { compact?: boolean }) => (
+    <div className={`flex items-center gap-2 w-full rounded-md border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 ${compact ? 'px-3 py-2.5 text-xs' : 'px-3 py-2 text-sm'}`}>
+        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>Hidden by your access level</span>
+    </div>
+);
+
 export default function CredentialSecrets({ type, data }: { type: string, data: any }) {
     const [visibleFields, setVisibleFields] = useState<Record<string, boolean>>({});
     const [visibleParams, setVisibleParams] = useState<Record<number, boolean>>({});
@@ -28,7 +39,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
     };
 
     const downloadFile = (content: string, filename: string) => {
-        if (!content) return;
+        if (!content || isMasked(content)) return;
         const blob = new Blob([content], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -44,6 +55,15 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
     const StyledField = ({ label, value, isSecret = false, fieldKey }: { label: string, value: string, isSecret?: boolean, fieldKey: string }) => {
         if (!value) return null;
         const isVisible = !isSecret || visibleFields[fieldKey];
+
+        if (isMasked(value)) {
+            return (
+                <div>
+                    <label className="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">{label}</label>
+                    <MaskedValue compact />
+                </div>
+            );
+        }
 
         return (
             <div>
@@ -62,6 +82,8 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                 variant="ghost" 
                                 size="sm" 
                                 onClick={() => toggleVisibility(fieldKey)} 
+                                aria-label={isVisible ? `Hide ${label}` : `Show ${label}`}
+                                aria-pressed={isVisible}
                                 className="h-8 w-8 p-0 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:hover:bg-slate-800/50 dark:text-gray-400 dark:hover:text-gray-200"
                             >
                                 {isVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -72,6 +94,8 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                             variant="ghost" 
                             size="sm" 
                             onClick={() => copyToClipboard(value, fieldKey)} 
+                            aria-label={copied === fieldKey ? `${label} copied` : `Copy ${label}`}
+                            title={copied === fieldKey ? 'Copied' : 'Copy'}
                             className="h-8 w-8 p-0 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:hover:bg-slate-800/50 dark:text-gray-400 dark:hover:text-gray-200"
                         >
                             {copied === fieldKey ? <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-4 w-4" />}
@@ -86,6 +110,15 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
         if (!value) return null;
 
         const isVisible = !isSecret || visibleFields[fieldKey];
+
+        if (isMasked(value)) {
+            return (
+                <div className="mb-4">
+                    {label && <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1">{label}</label>}
+                    <MaskedValue />
+                </div>
+            );
+        }
 
         return (
             <div className="mb-4">
@@ -103,14 +136,14 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
 
                     <div className="absolute top-1 right-1 flex items-center">
                         {isSecret && (
-                            <Button variant="ghost" size="sm" onClick={() => toggleVisibility(fieldKey)} className="h-7 w-7 p-0 mr-1 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
+                            <Button type="button" variant="ghost" size="sm" onClick={() => toggleVisibility(fieldKey)} aria-pressed={isVisible} title={isVisible ? 'Hide' : 'Show'} className="h-7 w-7 p-0 mr-1 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
                                 {isVisible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                                 <span className="sr-only">{isVisible ? 'Hide' : 'Show'}</span>
                             </Button>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => copyToClipboard(value, fieldKey)} className="h-7 w-7 p-0 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
+                        <Button type="button" variant="ghost" size="sm" onClick={() => copyToClipboard(value, fieldKey)} title={copied === fieldKey ? 'Copied' : 'Copy'} className="h-7 w-7 p-0 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
                             {copied === fieldKey ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
-                            <span className="sr-only">Copy</span>
+                            <span className="sr-only">{copied === fieldKey ? 'Copied' : 'Copy'}</span>
                         </Button>
                     </div>
                 </div>
@@ -126,8 +159,17 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
         }
     };
 
+    const hasMaskedValues = Object.values(data).some(isMasked);
+
     return (
         <div className="space-y-6">
+            <span className="sr-only" role="status" aria-live="polite">{copied ? 'Copied to clipboard' : ''}</span>
+            {hasMaskedValues && (
+                <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+                    <Shield className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
+                    <p>You have <span className="font-semibold">masked view</span> access to this credential. Secret values are hidden; ask an administrator if you need them revealed.</p>
+                </div>
+            )}
             {/* PASSWORD TYPE */}
             {type === 'PASSWORD' && (
                 <>
@@ -392,7 +434,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                     <div className="mb-4">
                         <div className="flex justify-between items-center mb-1">
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Private Key</label>
-                            {data.privateKey && (
+                            {data.privateKey && !isMasked(data.privateKey) && (
                                 <Button
                                     variant="outline"
                                     size="sm"
@@ -459,7 +501,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                     <div className="mb-4">
                         <div className="flex justify-between items-center mb-1">
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">File Content</label>
-                            {data.fileContent && (
+                            {data.fileContent && !isMasked(data.fileContent) && (
                                 <Button
                                     variant="outline"
                                     size="sm"

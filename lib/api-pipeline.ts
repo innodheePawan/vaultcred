@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
-import { verifyApiJwt, validateApiHmacContext, ApiClientContext } from "@/lib/api-auth";
+import { verifyApiJwt, validateApiHmacContext, ApiClientContext, checkClientCertificate } from "@/lib/api-auth";
 import { decrypt } from "@/lib/crypto";
 import { extractClientIp } from "@/lib/utils/ip";
 
@@ -157,10 +157,10 @@ export async function validateExternalApiPipeline(req: Request, credentialId: st
     const authType = mode === "ENTERPRISE" ? "OAUTH_CERT_VALIDATION" : mode === "SECURE" ? "OAUTH_CERT" : "OAUTH_ONLY";
 
     if (mode === "SECURE" || mode === "ENTERPRISE") {
-         const verifyHeader = req.headers.get("x-client-verify");
-         if (verifyHeader !== "SUCCESS") {
-             await logActivity({ credentialId, apiClientId: clientRow.api_client_id, clientName: clientRow.client_name, authType, responseStatus: "FAILURE", httpStatusCode: 401, errorMessage: "mTLS authentication failed" });
-             return { errorResponse: NextResponse.json({ error: "mTLS authentication failed required by SECURE mode" }, { status: 401 }) };
+         const cert = checkClientCertificate(req, clientRecord.certificateThumbprint);
+         if (!cert.ok) {
+             await logActivity({ credentialId, apiClientId: clientRow.api_client_id, clientName: clientRow.client_name, authType, responseStatus: "FAILURE", httpStatusCode: cert.status, errorMessage: cert.reason });
+             return { errorResponse: NextResponse.json({ error: cert.error }, { status: cert.status }) };
          }
     }
 
@@ -326,10 +326,10 @@ export async function authenticateExternalApiClient(
     const authType = mode === "ENTERPRISE" ? "OAUTH_CERT_VALIDATION" : mode === "SECURE" ? "OAUTH_CERT" : "OAUTH_ONLY";
 
     if (mode === "SECURE" || mode === "ENTERPRISE") {
-        const verifyHeader = req.headers.get("x-client-verify");
-        if (verifyHeader !== "SUCCESS") {
-            await logActivity({ apiClientId: clientRecord.id, clientName: clientRecord.name, authType, responseStatus: "FAILURE", httpStatusCode: 401, errorMessage: "mTLS authentication failed" });
-            return { errorResponse: NextResponse.json({ error: "mTLS authentication failed required by SECURE mode" }, { status: 401 }) };
+        const cert = checkClientCertificate(req, clientRecord.certificateThumbprint);
+        if (!cert.ok) {
+            await logActivity({ apiClientId: clientRecord.id, clientName: clientRecord.name, authType, responseStatus: "FAILURE", httpStatusCode: cert.status, errorMessage: cert.reason });
+            return { errorResponse: NextResponse.json({ error: cert.error }, { status: cert.status }) };
         }
     }
 

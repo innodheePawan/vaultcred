@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
-import { sendDemoRequestEmails } from "@/lib/email";
+import { sendDemoRequestEmails } from "@/lib/actions/public-forms";
 import { MathCaptcha } from "@/components/shared/MathCaptcha";
 
 const ROLES = [
