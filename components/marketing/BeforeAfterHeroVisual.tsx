@@ -9,7 +9,7 @@ export function BeforeAfterHeroVisual() {
                     Visual Explanation
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    Before CredSecure <span className="text-slate-400 font-normal mx-2">→</span> <span className="text-indigo-600 dark:text-indigo-400">With CredSecure</span>
+                    <span className="text-[#ff3864] dark:text-[#ff4d79]">Before CredSecure</span> <span className="text-slate-400 font-normal mx-2">→</span> <span className="text-blue-600 dark:text-blue-400">With CredSecure</span>
                 </h3>
             </div>
 
@@ -17,15 +17,15 @@ export function BeforeAfterHeroVisual() {
                 {/* ═══════════════════════════════════════════════════════════
                     BEFORE: TODAY (Fragmented & Unmanaged Sprawl)
                 ═══════════════════════════════════════════════════════════ */}
-                <div className="rounded-2xl border border-rose-200/80 dark:border-rose-500/20 bg-rose-50/40 dark:bg-rose-950/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden h-full">
-                    <div className="absolute top-0 right-0 px-3 py-1 bg-rose-500/10 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border-b border-l border-rose-200 dark:border-rose-800 text-[10px] font-mono font-bold uppercase rounded-bl-lg">
+                <div className="rounded-2xl border border-[#ff2257]/30 dark:border-[#ff2257]/30 bg-[#ff2257]/[0.03] dark:bg-[#ff2257]/[0.04] p-6 sm:p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(255,34,87,0.06)] relative overflow-hidden h-full">
+                    <div className="absolute top-0 right-0 px-3 py-1 bg-[#ff2257]/15 dark:bg-[#ff2257]/20 text-[#ff3864] dark:text-[#ff4d79] border-b border-l border-[#ff2257]/40 text-[10px] font-mono font-bold uppercase rounded-bl-lg shadow-[0_0_12px_rgba(255,34,87,0.18)]">
                         Today (Unmanaged Risk)
                     </div>
 
                     <div className="flex flex-col h-full justify-between">
                         <div>
                             <div className="flex items-center gap-2 mb-4">
-                                <span className="text-xs font-mono font-extrabold tracking-wider text-rose-700 dark:text-rose-400 uppercase">
+                                <span className="text-xs font-mono font-extrabold tracking-wider text-[#ff3864] dark:text-[#ff4d79] uppercase">
                                     TODAY
                                 </span>
                             </div>
@@ -40,7 +40,7 @@ export function BeforeAfterHeroVisual() {
                                         { name: "SharePoint", icon: Share2, color: "text-teal-600 dark:text-teal-400" },
                                         { name: "Email", icon: Mail, color: "text-sky-600 dark:text-sky-400" },
                                     ].map((src, idx) => (
-                                        <div key={idx} className="p-2.5 rounded-lg border border-rose-200/60 dark:border-rose-900/40 bg-white/80 dark:bg-slate-950/60 text-center flex flex-col items-center justify-center gap-1 shadow-xs">
+                                        <div key={idx} className="p-2.5 rounded-lg border border-[#ff2257]/25 dark:border-[#ff2257]/30 bg-white/80 dark:bg-slate-950/60 text-center flex flex-col items-center justify-center gap-1 shadow-xs">
                                             <src.icon className={`w-4 h-4 ${src.color}`} strokeWidth={1.75} />
                                             <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{src.name}</span>
                                         </div>
@@ -52,18 +52,18 @@ export function BeforeAfterHeroVisual() {
                                     <div className="text-slate-400 dark:text-slate-600 text-[11px] font-mono tracking-widest hidden sm:block">
                                         {"\\   |   |   /"}
                                     </div>
-                                    <div className="w-px h-2.5 bg-rose-300 dark:bg-rose-800 my-0.5" />
-                                    <div className="px-4 py-1 rounded-full border border-rose-300 dark:border-rose-700 bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 text-xs font-bold font-mono shadow-xs">
+                                    <div className="w-px h-2.5 bg-[#ff2257]/40 dark:bg-[#ff2257]/60 my-0.5" />
+                                    <div className="px-4 py-1 rounded-full border border-[#ff2257]/40 dark:border-[#ff2257]/50 bg-[#ff2257]/10 dark:bg-[#ff2257]/20 text-[#ff3864] dark:text-[#ff4d79] text-xs font-bold font-mono shadow-[0_0_12px_rgba(255,34,87,0.15)]">
                                         Scattered Credentials
                                     </div>
-                                    <ArrowDown className="w-3.5 h-3.5 text-rose-500 mt-1 animate-bounce" />
+                                    <ArrowDown className="w-3.5 h-3.5 text-[#ff2257] mt-1 animate-bounce" />
                                 </div>
                             </div>
                         </div>
 
                         {/* Operational Blind Spots Box */}
-                        <div className="p-4 rounded-xl border border-rose-200 dark:border-rose-900/40 bg-white/70 dark:bg-slate-950/70 space-y-2.5">
-                            <div className="h-5 text-[10px] font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400 font-bold mb-1 flex items-center">
+                        <div className="p-4 rounded-xl border border-[#ff2257]/25 dark:border-[#ff2257]/30 bg-white/70 dark:bg-slate-950/70 space-y-2.5">
+                            <div className="h-5 text-[10px] font-mono uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79] font-bold mb-1 flex items-center">
                                 Operational Blind Spots
                             </div>
                             {[
@@ -72,12 +72,12 @@ export function BeforeAfterHeroVisual() {
                                 { question: "When does it expire?", detail: "Surprise outages" },
                                 { question: "Who changed it?", detail: "Zero audit trail" },
                             ].map((q, idx) => (
-                                <div key={idx} className="h-9 flex items-center justify-between px-3 py-1.5 rounded bg-rose-50/60 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/30 text-xs font-medium text-slate-800 dark:text-slate-200">
+                                <div key={idx} className="h-9 flex items-center justify-between px-3 py-1.5 rounded bg-[#ff2257]/[0.05] dark:bg-[#ff2257]/[0.1] border border-[#ff2257]/15 dark:border-[#ff2257]/20 text-xs font-medium text-slate-800 dark:text-slate-200">
                                     <div className="flex items-center gap-2">
-                                        <HelpCircle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                                        <HelpCircle className="w-3.5 h-3.5 text-[#ff2257] shrink-0" />
                                         <span>{q.question}</span>
                                     </div>
-                                    <span className="text-[10px] font-mono text-rose-600/80 dark:text-rose-400/80">{q.detail}</span>
+                                    <span className="text-[10px] font-mono text-[#ff3864]/80 dark:text-[#ff4d79]/80">{q.detail}</span>
                                 </div>
                             ))}
                         </div>

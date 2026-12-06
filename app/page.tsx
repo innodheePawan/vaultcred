@@ -84,19 +84,20 @@ export default async function LandingPage() {
                     }}
                     visual={
                         <div className="opacity-95 hover:opacity-100 transition-opacity duration-200">
-                            <div className="relative border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#0b0f19] p-6 shadow-2xl min-h-[460px] flex flex-col justify-between select-none">
-                                {/* Ambient Background Glow */}
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+                            <div className="relative border border-slate-200 dark:border-white/[0.08] hover:border-[#ff2257]/40 rounded-2xl bg-white dark:bg-[#0b0f19] p-6 shadow-2xl hover:shadow-[0_0_35px_rgba(255,34,87,0.15)] min-h-[460px] flex flex-col justify-between select-none transition-all duration-300 overflow-hidden">
+                                {/* Ambient Dual Glow: Blue & Neon Red */}
+                                <div className="absolute top-10 left-6 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
+                                <div className="absolute bottom-10 right-6 w-44 h-44 bg-[#ff2257]/15 rounded-full blur-3xl pointer-events-none" />
 
                                 {/* Header */}
                                 <div className="relative z-10 flex flex-col items-center justify-center border-b border-slate-100 dark:border-white/[0.06] pb-3 space-y-1.5">
                                     <div className="flex items-center justify-center gap-2.5">
                                         <img src="/shield-logo.png" alt="CredSecure Shield Logo" className="h-7 w-7 object-contain" />
                                         <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white font-mono uppercase">
-                                            CRED<span className="text-indigo-600 dark:text-indigo-400 font-extrabold">SECURE</span>
+                                            CRED<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-[#ff2257] font-extrabold">SECURE</span>
                                         </span>
                                     </div>
-                                    <span className="text-[9.5px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-200 dark:border-indigo-800/50 shadow-2xs">
+                                    <span className="text-[9.5px] font-mono text-[#ff3864] dark:text-[#ff4d79] bg-[#ff2257]/10 px-3 py-0.5 rounded-full font-bold uppercase tracking-wider border border-[#ff2257]/30 shadow-[0_0_12px_rgba(255,34,87,0.15)]">
                                         Credential Governance Platform
                                     </span>
                                 </div>
@@ -114,21 +115,23 @@ export default async function LandingPage() {
                                     </div>
                                     {/* Down arrows */}
                                     <div className="flex gap-6">
-                                        <ArrowDown className="w-3.5 h-3.5 text-indigo-400 opacity-60" />
-                                        <ArrowDown className="w-3.5 h-3.5 text-indigo-400 opacity-60" />
+                                        <ArrowDown className="w-3.5 h-3.5 text-blue-400 opacity-60" />
+                                        <ArrowDown className="w-3.5 h-3.5 text-[#ff2257] opacity-60" />
                                     </div>
                                     {/* Center: CredSecure Hub with Logo */}
-                                    <div className="px-5 py-2.5 rounded-xl border-2 border-indigo-500/40 dark:border-indigo-400/40 bg-indigo-50/90 dark:bg-indigo-950/40 text-center shadow-md flex flex-col items-center justify-center gap-1">
+                                    <div className="px-5 py-2.5 rounded-xl border-2 border-indigo-500/30 dark:border-[#ff2257]/50 bg-indigo-50/90 dark:bg-gradient-to-b dark:from-[#0b0f19] dark:to-[#170912] text-center shadow-[0_0_24px_rgba(255,34,87,0.2)] flex flex-col items-center justify-center gap-1">
                                         <div className="flex items-center justify-center gap-2">
                                             <img src="/shield-logo.png" alt="CredSecure Logo" className="h-5 w-5 object-contain" />
                                             <span className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
-                                                CRED<span className="text-indigo-600 dark:text-indigo-400">SECURE</span>
+                                                CRED<span className="text-[#ff2257]">SECURE</span>
                                             </span>
                                         </div>
-                                        <div className="text-[9px] text-indigo-600 dark:text-indigo-400 font-mono font-medium">Centralized governance &amp; control</div>
+                                        <div className="text-[9px] text-[#ff3864] font-mono font-medium flex items-center justify-center">
+                                            Centralized governance &amp; control
+                                        </div>
                                     </div>
                                     {/* Down arrow */}
-                                    <ArrowDown className="w-3.5 h-3.5 text-indigo-400 opacity-60" />
+                                    <ArrowDown className="w-3.5 h-3.5 text-blue-400 opacity-60" />
                                     {/* Bottom: Connected Systems */}
                                     <div className="flex gap-2 justify-center">
                                         <div className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] text-[10px] font-mono text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
@@ -141,19 +144,19 @@ export default async function LandingPage() {
                                 </div>
 
                                 {/* Bottom Strip: Manage • Connect • Control with icons */}
-                                <div className="relative z-10 p-2.5 rounded-xl border border-indigo-500/20 dark:border-indigo-400/20 bg-indigo-500/5 dark:bg-indigo-500/10 flex items-center justify-around gap-2">
-                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-indigo-700 dark:text-indigo-300 uppercase">
-                                        <Sliders className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                <div className="relative z-10 p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] flex items-center justify-around gap-2">
+                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-blue-600 dark:text-blue-400 uppercase">
+                                        <Sliders className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                                         <span>Manage</span>
                                     </div>
-                                    <span className="text-indigo-300 dark:text-indigo-700 font-bold">•</span>
-                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-indigo-700 dark:text-indigo-300 uppercase">
-                                        <Network className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                    <span className="text-slate-300 dark:text-slate-700 font-bold">•</span>
+                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-cyan-600 dark:text-cyan-400 uppercase">
+                                        <Network className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                                         <span>Connect</span>
                                     </div>
-                                    <span className="text-indigo-300 dark:text-indigo-700 font-bold">•</span>
-                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-indigo-700 dark:text-indigo-300 uppercase">
-                                        <Lock className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                    <span className="text-slate-300 dark:text-slate-700 font-bold">•</span>
+                                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-[#ff3864] dark:text-[#ff4d79] uppercase">
+                                        <Lock className="w-3.5 h-3.5 text-[#ff2257] shrink-0" />
                                         <span>Control</span>
                                     </div>
                                 </div>
@@ -236,9 +239,11 @@ export default async function LandingPage() {
                 ═══════════════════════════════════════════════════════════ */}
                 <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-16">
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Operational Risk</div>
+                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-3">
+                            Operational Threat Matrix
+                        </div>
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
-                            Most credential risks begin after storage.
+                            Most credential risks begin <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-rose-600 to-slate-900 dark:from-white dark:via-[#ff3864] dark:to-slate-200">after storage</span>.
                         </h2>
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
                             Organizations secure static credentials but struggle to govern active usage, operational tracing, external access limits, and lifecycle ownership.
@@ -254,9 +259,9 @@ export default async function LandingPage() {
                             { title: "Integration Credential Sprawl", desc: "Tokens and certificates scattered across middleware platforms without centralized governance.", icon: Network },
                             { title: "Operational Traceability Gaps", desc: "Inability to connect access events back to specific authorized support windows and approvals.", icon: SearchX },
                         ].map((card, idx) => (
-                            <div key={idx} className="p-5 rounded-lg border border-slate-200 dark:border-white/[0.05] bg-white/80 dark:bg-[#0b0f19]/40 hover:border-slate-300 dark:hover:border-white/[0.1] transition-all duration-150">
-                                <card.icon className="w-4 h-4 text-slate-500 mb-3.5" strokeWidth={1.5} />
-                                <h3 className="text-xs font-semibold text-slate-900 dark:text-white tracking-wide uppercase mb-1.5">{card.title}</h3>
+                            <div key={idx} className="group p-5 rounded-lg border border-slate-200 dark:border-white/[0.05] bg-white/80 dark:bg-[#0b0f19]/40 hover:border-[#ff2257]/40 dark:hover:border-[#ff2257]/40 hover:shadow-[0_0_20px_rgba(255,34,87,0.12)] transition-all duration-200">
+                                <card.icon className="w-4 h-4 text-slate-500 group-hover:text-[#ff2257] transition-colors mb-3.5" strokeWidth={1.5} />
+                                <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-[#ff3864] tracking-wide uppercase mb-1.5 transition-colors">{card.title}</h3>
                                 <p className="text-[11px] text-slate-600 dark:text-slate-500 leading-relaxed font-mono">{card.desc}</p>
                             </div>
                         ))}
@@ -282,7 +287,7 @@ export default async function LandingPage() {
                             {[
                                 { title: "Credential Governance", desc: "Lifecycle control for application, database, API, and infrastructure credentials across environments.", icon: Database, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Ownership Tracking • Expiry Triggers • Version Tracking" },
                                 { title: "Access Governance", desc: "Scoped permissions, role-based controls, and time-limited vendor access. Vendor access windows expire within CredSecure and do not revoke credentials in connected systems.", icon: Fingerprint, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Time-Limited Vendor Access • Scoped RBAC • Masked Views" },
-                                { title: "Audit & Compliance", desc: "Immutable audit visibility across operational actions, access events, and credential lifecycle changes.", icon: FileSearch, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Immutable Event Trail • Differential Auditing • Access Attestation" },
+                                { title: "Audit & Compliance", desc: "Complete audit visibility across operational actions, access events, and credential lifecycle changes.", icon: FileSearch, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Detailed Event Trail • Differential Auditing • Access Attestation" },
                                 { title: "API Security", desc: "OAuth, mTLS, HMAC validation, and scoped API exposure controls with configurable rate governance.", icon: Server, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Cryptographic Handshake • Rate Throttling • Scope Restriction" },
                                 { title: "Threat Protection", desc: "Adaptive abuse prevention, IP escalation controls, and runtime enforcement across authentication flows.", icon: AlertTriangle, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "IP Block Lists • Throttling Escalation • Challenge Prompts" },
                                 { title: "Operational Infrastructure", desc: "Licensing integrity, schema governance, deployment monitoring, and system health observability.", icon: Activity, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Cryptographic Signature • Health Checks • Deployment Logs" },
@@ -566,7 +571,7 @@ export default async function LandingPage() {
                                 title="Authentication Security"
                                 items={[
                                     "Mandatory TOTP-based Two-Factor Authentication",
-                                    "Adaptive CAPTCHA triggered after suspicious activity",
+                                    "CAPTCHA challenge after repeated failed sign-ins",
                                     "Configurable session timeout with automatic invalidation",
                                     "Multi-tier IP blocking with progressive escalation",
                                     "Enterprise password policy enforcement",
@@ -576,7 +581,7 @@ export default async function LandingPage() {
                                 title="API Gateway Security"
                                 items={[
                                     "OAuth 2.0 Client Credentials flow with encrypted secrets",
-                                    "Mutual TLS (mTLS) certificate verification",
+                                    "Client certificate (mTLS) binding via your TLS gateway",
                                     "HMAC request signature validation with timestamp windows",
                                     "Per-endpoint configurable rate limiting",
                                     "Global API access kill switch",
@@ -585,7 +590,7 @@ export default async function LandingPage() {
                             <ExpandableFeatureCard
                                 title="Audit & Compliance"
                                 items={[
-                                    "Immutable, tamper-evident audit logs for all operations",
+                                    "Detailed audit logs for all operations",
                                     "Differential auditing with structured change tracking",
                                     "Login activity logging with risk classification",
                                     "Structured JSON audit log output",
@@ -610,7 +615,7 @@ export default async function LandingPage() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-slate-200/60 dark:bg-white/[0.06] rounded-lg overflow-hidden">
                             {[
                                 { label: "Vendor Access Windows", val: "100%", desc: "Time-limited enforcement" },
-                                { label: "Immutable Audit Visibility", val: "Complete", desc: "Structured audit ready" },
+                                { label: "Audit Visibility", val: "Complete", desc: "Structured audit ready" },
                                 { label: "Runtime Payload Isolation", val: "Always-On", desc: "No plaintext persistence" },
                                 { label: "Access Scopes Computed", val: "Per-Request", desc: "Zero trust evaluation" },
                                 { label: "External Support Enforced", val: "Controlled", desc: "Time & Space Scoped" },
@@ -630,8 +635,14 @@ export default async function LandingPage() {
                 {/* ═══════════════════════════════════════════════════════════
                     SECTION 11 — FINAL CTA
                 ═══════════════════════════════════════════════════════════ */}
-                <section className="py-24 relative overflow-hidden">
+                <section className="py-24 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.03] to-transparent">
+                    {/* Ambient Neon Red Cyber Glow */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
+
                     <div className="max-w-2xl mx-auto px-4 relative z-10 text-center">
+                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
+                            Active Enterprise Protection
+                        </div>
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Operational Security Requires More Than Vaulting.
                         </h2>
@@ -639,8 +650,8 @@ export default async function LandingPage() {
                             Improve visibility, governance, operational traceability, and dynamic control across enterprise credential landscapes.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-10 px-6 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
-                                Request Demo
+                            <Button className="h-11 px-7 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all cursor-pointer">
+                                Request a Live Demo
                             </Button>
                         </Link>
                     </div>

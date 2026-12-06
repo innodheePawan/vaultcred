@@ -25,7 +25,10 @@ export function MarketingNavbar({ applicationName, isLoggedIn }: MarketingNavbar
 
     return (
         <>
-            <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-[#030712]/80 backdrop-blur-xl border-b border-slate-200 dark:border-white/[0.06]">
+            <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-[#030712]/85 backdrop-blur-xl border-b border-slate-200 dark:border-white/[0.06]">
+                {/* Cyber neon gradient border top */}
+                <div className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-[#ff2257] to-cyan-400 shadow-[0_0_12px_rgba(255,34,87,0.7)]" />
+
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
                         {/* Logo */}
@@ -33,10 +36,10 @@ export function MarketingNavbar({ applicationName, isLoggedIn }: MarketingNavbar
                             <img
                                 src="/shield-logo.png"
                                 alt="CRED Secure Shield Logo"
-                                className="h-9 w-9 object-contain"
+                                className="h-9 w-9 object-contain group-hover:scale-105 transition-transform"
                             />
-                            <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-white">
-                                CRED Secure
+                            <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
+                                CRED <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-400 to-[#ff2257]">Secure</span>
                             </span>
                         </Link>
 
@@ -84,7 +87,7 @@ export function MarketingNavbar({ applicationName, isLoggedIn }: MarketingNavbar
                             </Link>
 
                             <Link href="/request-demo">
-                                <Button className="h-9 px-3.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-[13px] font-semibold rounded-lg transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer">
+                                <Button className="h-9 px-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-600 hover:to-[#ff2257] text-white text-[13px] font-semibold rounded-lg transition-all duration-300 shadow-sm hover:shadow-[0_0_20px_rgba(255,34,87,0.4)] border border-transparent hover:border-[#ff2257]/40 flex items-center gap-1.5 cursor-pointer">
                                     Request Demo <ArrowRight className="w-3.5 h-3.5" />
                                 </Button>
                             </Link>

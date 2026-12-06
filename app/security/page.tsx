@@ -70,21 +70,25 @@ export default async function SecurityPage() {
             <main className="relative z-10 pt-16">
 
                 {/* Redesigned Security Hero */}
-                <section className="py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <section className="relative py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+                    {/* Ambient Cyber Lighting: Blue & Neon Red dual glow */}
+                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
+                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
+
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
                         <div className="lg:col-span-7 space-y-5 text-left">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
-                                <Shield className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)]">
+                                <Shield className="w-3.5 h-3.5 text-[#ff2257]" />
+                                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79]">
                                     SECURITY ARCHITECTURE
                                 </span>
                             </div>
 
                             <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
                                 <div>Your Credentials Are Sensitive.</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
+                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-[#ff2257] to-cyan-400 dark:from-blue-400 dark:via-[#ff3864] dark:to-cyan-300 mt-1">
                                     CredSecure Is Built to Protect Them.
                                 </div>
                             </h1>
@@ -96,14 +100,14 @@ export default async function SecurityPage() {
                             {/* CTA Actions */}
                             <div className="flex flex-wrap items-center gap-4 pt-2">
                                 <SmoothScrollAnchor href="#security-layers">
-                                    <Button className="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-indigo-500/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                    <Button className="h-11 px-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:via-indigo-500 hover:to-[#ff3864] text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/20 hover:shadow-[0_0_28px_rgba(255,34,87,0.45)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
                                         Explore Security Layers
                                         <ArrowRight className="w-4 h-4" />
                                     </Button>
                                 </SmoothScrollAnchor>
 
                                 <Link href="/request-demo">
-                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-colors">
+                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:border-blue-500/40 hover:bg-blue-500/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
                                         Request Technical Walkthrough
                                     </Button>
                                 </Link>
@@ -157,29 +161,29 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Cryptographic Secret Protection</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees regarding the storage, isolation, and processing bounds of encrypted secret variables within the system.
+                                    How secret values are stored, isolated, and processed within the system.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {[
                                     { 
                                         title: "Cryptographic Isolation Boundary", 
-                                        desc: "Guarantees complete cryptographic separation at the database level. Each credential payload is individually encrypted using AES-256-GCM with a unique, cryptographically secure initialization vector (IV), ensuring identical secrets yield entirely unique ciphertexts.",
+                                        desc: "Cryptographic separation at the database level. Each credential payload is individually encrypted using AES-256-GCM with a unique, cryptographically secure initialization vector (IV), ensuring identical secrets yield entirely unique ciphertexts.",
                                         meta: "AES-256-GCM • UNIQUE IV PER RECORD • INTEGRITY AUTHENTICATION"
                                     },
                                     { 
                                         title: "Runtime Memory Boundary Protection", 
-                                        desc: "Guarantees that plaintext secrets exist exclusively in volatile server-side memory during active execution. Decrypted values are never persisted to disk, cached in transit, or written to swap files, eliminating permanent exposure vectors.",
-                                        meta: "ZERO-PERSISTENCE MEMORY • SERVER-SIDE DECRYPTION BOUNDARY • CACHE-SAFE"
+                                        desc: "Secrets are decrypted on the server only when needed. Decrypted values are not stored in the database, logs, or application caches, reducing the risk of lasting exposure.",
+                                        meta: "ON-DEMAND DECRYPTION • SERVER-SIDE DECRYPTION BOUNDARY • NO PLAINTEXT AT REST"
                                     },
                                     { 
                                         title: "Symmetric Payload Disassociation", 
-                                        desc: "Guarantees absolute separation of access. Credential metadata (identifiers, schedules, policies) and the encrypted secret payloads reside in decoupled storage schemas. Compromising metadata provides zero pathway to decrypting the associated payload.",
-                                        meta: "SCHEMA DECOUPLING • ISOLATED PAYLOAD REGISTERS • ZERO-KNOWLEDGE DIRECTORY"
+                                        desc: "Separation between metadata and secrets. Credential metadata (identifiers, schedules, policies) is kept apart from the encrypted secret payloads, and metadata alone cannot be used to decrypt a payload.",
+                                        meta: "SCHEMA DECOUPLING • ISOLATED PAYLOAD REGISTERS • ENCRYPTED AT REST"
                                     },
                                     { 
                                         title: "Sovereign Key Lifecycle Hygiene", 
-                                        desc: "Guarantees that database contents remain entirely inert without active runtime-injected key variables. Keys are bound strictly to isolated runtime environments and rotated systematically, never co-located with ciphertext.",
+                                        desc: "Database contents cannot be decrypted without the encryption key, which is supplied to the runtime environment and not stored alongside the ciphertext.",
                                         meta: "ENVIRONMENT-BOUND KEYS • CRYPTOGRAPHICALLY INERT REST STATE • ANTI-CO-LOCATION"
                                     },
                                 ].map((card, idx) => (
@@ -209,30 +213,30 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Zero Trust Access Governance</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees regarding identity validation, runtime-computed access scopes, and real-time permission evaluation.
+                                    Identity validation, runtime-computed access scopes, and permission checks on every request.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {[
                                     { 
                                         title: "Granular Feature-Level RBAC", 
-                                        desc: "Guarantees access verification at the precise feature boundary rather than coarse system roles. Every platform capability evaluates independent, granular permission matrices before executing reads, writes, or rotations.",
+                                        desc: "Access is checked at the feature level rather than through coarse system roles. Every platform capability evaluates independent, granular permission matrices before executing reads, writes, or rotations.",
                                         meta: "FEATURE BOUNDARY RBAC • 5-TIER PERMISSION DEPTH • CONTEXTUAL AUTHORIZATION"
                                     },
                                     { 
                                         title: "Dynamic Least-Privilege Scoping", 
-                                        desc: "Guarantees that access authorization is dynamically constrained to specific environment tiers, credential classifications, or individual records. Access limits are verified continuously at the request boundary.",
+                                        desc: "Access can be limited to specific environments, credential categories, or individual records. Limits are checked on every request.",
                                         meta: "ENVIRONMENT ISOLATION • RUNTIME ACCESS SCOPING • CATEGORY LIMIT BOUNDS"
                                     },
                                     { 
                                         title: "Server-Boundary Sensitive Data Masking", 
-                                        desc: "Guarantees that sensitive credential values are masked at the server-side API boundary. Masking logic is executed in secure memory before serialization, preventing plaintext leakages to the client UI or network layer.",
+                                        desc: "Sensitive values are masked on the server before they are sent, so users with masked access never receive the plaintext in the browser or over the network.",
                                         meta: "SERVER-SIDE SERIALIZATION MASKING • SCHEMATIC REDACTION • NO CLIENT EXPOSURE"
                                     },
                                     { 
                                         title: "Immediate Session Revocation Propagation", 
-                                        desc: "Guarantees that session state invalidation is propagated instantaneously across all execution environments. Any administrative revocation or policy violation immediately terminates active requests and scopes.",
-                                        meta: "REAL-TIME INVALIDATION • INSTANT REVOCATION PROPAGATION • ZERO-TRUST RE-EVALUATION"
+                                        desc: "Sessions are re-checked as users work. Password changes and account deactivation end existing sessions, and signed-out users lose access to protected pages and actions.",
+                                        meta: "SESSION RE-VALIDATION • REVOCATION ON PASSWORD CHANGE • PER-REQUEST CHECKS"
                                     },
                                 ].map((card, idx) => (
                                     <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
@@ -261,29 +265,29 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Adaptive Threat Containment</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees protecting platform workflows against malicious intrusion, credential abuse, and brute-force actions.
+                                    Protection for platform workflows against intrusion attempts, credential abuse, and brute-force attacks.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {[
                                     { 
                                         title: "Intrusion Pattern Containment", 
-                                        desc: "Guarantees proportional escalation of defensive actions when anomalies are detected. Suspicious authentication and query patterns trigger progressive, real-time rate boundaries and multi-factor validation requirements.",
-                                        meta: "DYNAMIC ESCALATION • RATE BARRIER ENFORCEMENT • ANOMALY DETECTION"
+                                        desc: "Defensive actions escalate in proportion to abuse. Repeated failed authentication attempts trigger progressive rate limits, CAPTCHA challenges, and account locks.",
+                                        meta: "DYNAMIC ESCALATION • RATE BARRIER ENFORCEMENT • FAILURE TRACKING"
                                     },
                                     { 
                                         title: "Network Boundary Threat Isolation", 
-                                        desc: "Guarantees progressive, automated isolation of abusing IP ranges. The system escalates network-level blocks dynamically from initial throttling to extended border bans, preserving system integrity.",
+                                        desc: "Progressive, automated blocking of abusive IP addresses. The system escalates network-level blocks dynamically from initial throttling to extended border bans, preserving system integrity.",
                                         meta: "AUTOMATED IP CONTAINMENT • BORDER RATE REGULATION • PROGRESSIVE BLOCKLIST"
                                     },
                                     { 
                                         title: "Unified Authentication Attack Mitigation", 
-                                        desc: "Guarantees that threat detection models are shared instantly across all auth surfaces (login, password reset, 2FA setup, and API nodes), shutting down concurrent cross-flow attacks.",
-                                        meta: "CROSS-FLOW THREAT MODELING • CONSOLIDATED AUTH SHIELD • ABUSE PATTERN TRACKING"
+                                        desc: "Failure tracking is shared across authentication flows (login, password reset, 2FA, and API token requests), helping stop attacks that switch between them.",
+                                        meta: "CROSS-FLOW FAILURE TRACKING • CONSOLIDATED AUTH SHIELD • ABUSE PATTERN TRACKING"
                                     },
                                     { 
-                                        title: "Immutable Custody Auditing & Control", 
-                                        desc: "Guarantees security administrators absolute visibility and override capabilities over active blocklists. Provides an audited custody path for reviewing, overriding, and forensic analyzing all automated blocks.",
+                                        title: "Audited Custody & Control", 
+                                        desc: "Gives security administrators visibility and override control over active blocklists. Provides an audited custody path for reviewing, overriding, and forensic analyzing all automated blocks.",
                                         meta: "CUSTODY PATH LOGGING • ADMINISTRATIVE OVERRIDE AUDITS • FORENSIC ACTION TRAIL"
                                     },
                                 ].map((card, idx) => (
@@ -313,29 +317,29 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Identity & Session Governance</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees regarding identity assertion, strong multi-factor compliance, and session lifespan enforcement.
+                                    Identity verification, multi-factor authentication, and session lifetime controls.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {[
                                     { 
                                         title: "Multi-Factor Access Verification", 
-                                        desc: "Guarantees that a second, high-entropy factor is cryptographically verified for all identity validation events. TOTP secrets are individually encrypted at rest, preventing authenticator bypass.",
+                                        desc: "A second factor (TOTP) is verified at sign-in and during password reset. TOTP secrets are individually encrypted at rest.",
                                         meta: "MANDATORY TOTP 2FA • ENCRYPTED SECRET REST SECURITY • SECURE ASSERTION"
                                     },
                                     { 
                                         title: "Algorithmic Complexity Governance", 
-                                        desc: "Guarantees strict adherence to high-entropy enterprise password policies. Enforces length, character diversity, and structural requirements during every credential creation or update flow.",
-                                        meta: "HIGH-ENTROPY POLICY ENFORCEMENT • STRUCTURAL PATTERN CHECKS • COMPLIANCE AUDITED"
+                                        desc: "Minimum password lengths are enforced whenever an account password is created or reset.",
+                                        meta: "MINIMUM LENGTH ENFORCEMENT • CHECKED ON EVERY CHANGE"
                                     },
                                     { 
                                         title: "Deterministic Inactivity Expire", 
-                                        desc: "Guarantees absolute protection against physical session compromises. Automatically invalidates sessions and purges transient memory access structures after configured inactivity windows.",
-                                        meta: "AUTOMATIC INACTIVITY TIMEOUT • MEMORY STRUCTURE PURGING • LIFECYCLE GOVERNANCE"
+                                        desc: "Reduces the risk from unattended devices by automatically ending sessions after a configured period of inactivity.",
+                                        meta: "AUTOMATIC INACTIVITY TIMEOUT • LIFECYCLE GOVERNANCE"
                                     },
                                     { 
                                         title: "Anti-Enumeration Recovery Boundaries", 
-                                        desc: "Guarantees that user recovery and credential resets use single-use, cryptographically signed tokens with aggressive rate regulation and anti-enumeration schemas to prevent account discovery.",
+                                        desc: "Password resets use single-use, time-limited tokens with rate limiting, and responses do not reveal whether an account exists.",
                                         meta: "SIGNED RECOVERY TOKENS • ANTI-ENUMERATION ARCHITECTURE • SINGLE-USE EXPIRY"
                                     },
                                 ].map((card, idx) => (
@@ -365,20 +369,20 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">API Security & Integrity</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees regarding automated machine-to-machine integrations, token validity, and cryptographic validation.
+                                    Controls for machine-to-machine integrations, token validity, and request verification.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 {[
                                     { 
                                         tier: "Federated API Authorization", 
-                                        desc: "Guarantees secure machine-to-machine validation using OAuth 2.0 Client Credentials. Enforces strictly scoped access policies, short-lived tokens, and environment isolation.", 
+                                        desc: "Machine-to-machine authentication using OAuth 2.0 Client Credentials. Enforces strictly scoped access policies, short-lived tokens, and environment isolation.", 
                                         color: "border-t-blue-500/40",
                                         meta: "OAUTH 2.0 CLIENT CREDS • SCOPED MACH TOKENS"
                                     },
                                     { 
                                         tier: "Mutual TLS Client Verification", 
-                                        desc: "Enforces cryptographic identity validation by requiring mutual TLS certificate verification (mTLS) for all incoming API requests, helping mitigate man-in-the-middle risks.", 
+                                        desc: "Enforces cryptographic identity validation by binding API clients to a registered client certificate (mTLS), verified by your TLS-terminating gateway, helping mitigate man-in-the-middle risks.", 
                                         color: "border-t-indigo-500/40",
                                         meta: "mTLS CRYPTOGRAPHIC CERT • MitM SAFEGUARD"
                                     },
@@ -415,29 +419,29 @@ export default async function SecurityPage() {
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Sovereign Air-Gapped Authority</h2>
                                 <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
-                                    Guarantees regarding license self-verification, air-gapped system isolation, and systematic boundary compliance.
+                                    License self-verification, offline operation, and enforcement of licensed limits.
                                 </p>
                             </div>
                             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {[
                                     { 
                                         title: "Independent Cryptographic Autonomy", 
-                                        desc: "Guarantees complete air-gapped compatibility. The platform validates its operational license terms entirely locally using digital signatures, requiring zero external internet communication or cloud callbacks.",
+                                        desc: "Suitable for air-gapped deployments. The platform validates its operational license terms entirely locally using digital signatures, requiring zero external internet communication or cloud callbacks.",
                                         meta: "ZERO CALLBACKS • AIR-GAPPED VERIFICATION • SIGNATURE CRYPTO"
                                     },
                                     { 
                                         title: "Tamper-Proof Parameter Signatures", 
-                                        desc: "Guarantees the integrity of license scopes. Any direct DB alteration to seat limits, expiry bounds, or feature flags breaks the cryptographic signature, preventing unauthorized state changes.",
+                                        desc: "Protects the integrity of license terms. Altering seat limits, expiry dates, or feature flags in the license breaks its cryptographic signature, so the change is rejected.",
                                         meta: "SIGNED RESOURCE FLAGS • INTEGRITY PROTECTION • WRITE REDACTION"
                                     },
                                     { 
                                         title: "Graceful Operational Continuity", 
-                                        desc: "Guarantees predictable, non-disruptive platform behavior. Impending license renewals trigger progressive administrative notices and a controlled grace period, preventing abrupt runtime failures.",
+                                        desc: "Predictable, non-disruptive platform behavior. Impending license renewals trigger progressive administrative notices and a controlled grace period, preventing abrupt runtime failures.",
                                         meta: "NON-DISRUPTIVE NOTIFICATION • CONTROLLED GRACE WINDOWS • OPERATION SAFE"
                                     },
                                     { 
                                         title: "Deterministic Resource Constraints", 
-                                        desc: "Guarantees compliance with structural licensing terms by validating active registry counts against digital limits prior to authorization, ensuring systematic governance of platform growth.",
+                                        desc: "Active user counts are checked against licensed limits before new users are activated.",
                                         meta: "ACTIVE SEAT GOVERNANCE • BOUNDARY CHECKS • LICENSE ENFORCEMENT"
                                     },
                                 ].map((card, idx) => (
@@ -458,8 +462,14 @@ export default async function SecurityPage() {
                 </div>
 
                 {/* Bottom CTA Section */}
-                <section className="py-24 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-[#090d16]/20">
-                    <div className="max-w-3xl mx-auto px-4 text-center">
+                <section className="py-24 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.02] to-transparent">
+                    {/* Ambient Neon Red Cyber Glow */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
+
+                    <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
+                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
+                            Cryptographic Verification
+                        </div>
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Security You Can Trust, Architecture You Can Verify
                         </h2>
@@ -467,9 +477,9 @@ export default async function SecurityPage() {
                             Schedule a technical deep-dive or request cryptographic isolation specs designed for your enterprise infrastructure.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-10 px-6 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-2">
+                            <Button className="h-11 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
                                 Request Technical Walkthrough
-                                <ArrowRight className="w-3.5 h-3.5" />
+                                <ArrowRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>

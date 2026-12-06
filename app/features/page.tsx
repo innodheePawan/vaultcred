@@ -72,7 +72,7 @@ export default async function FeaturesPage() {
         {
             id: "authentication-security",
             title: "Authentication & Security",
-            subtitle: "Mandatory 2FA, adaptive CAPTCHA, and session controls to protect every login.",
+            subtitle: "Mandatory 2FA, CAPTCHA challenges, and session controls to protect every login.",
             guessStages: ["Secure"] as GuessStageName[],
             guessEmphasis: ["Secure"] as GuessStageName[],
             items: [
@@ -83,7 +83,7 @@ export default async function FeaturesPage() {
                 "Enterprise password policy: 12+ characters, uppercase, lowercase, number, special character",
                 "Secure password reset with rate-limited, single-use tokens (1-hour expiry)",
                 "Anti-enumeration protection on login and password reset flows",
-                "Adaptive CAPTCHA triggered after suspicious authentication patterns",
+                "CAPTCHA challenge after repeated failed sign-in attempts",
                 "Configurable session timeout with automatic invalidation (default 15 minutes)",
                 "Pre-login security check validating IP blocks, user locks, and CAPTCHA before session creation",
             ],
@@ -91,14 +91,14 @@ export default async function FeaturesPage() {
         {
             id: "api-gateway",
             title: "API Gateway",
-            subtitle: "Programmatic credential access with OAuth 2.0, mTLS, and HMAC security tiers.",
+            subtitle: "Programmatic credential access with OAuth 2.0, client-certificate (mTLS), and HMAC security tiers.",
             guessStages: ["Exchange", "Secure"] as GuessStageName[],
             guessEmphasis: ["Exchange", "Secure"] as GuessStageName[],
             items: [
                 "Global API access toggle for instant exposure control",
                 "Three security tiers: Standard (OAuth 2.0), Secure (+ mTLS), Enterprise (+ HMAC)",
                 "OAuth 2.0 Client Credentials flow with encrypted client secrets",
-                "Mutual TLS certificate verification with thumbprint binding",
+                "Client certificate (mTLS) thumbprint binding, verified through your TLS-terminating gateway",
                 "HMAC request signature validation with timing-safe comparison",
                 "Configurable token validity per client",
                 "Per-endpoint rate limiting with sliding window enforcement",
@@ -112,7 +112,7 @@ export default async function FeaturesPage() {
         {
             id: "audit-compliance",
             title: "Audit & Compliance",
-            subtitle: "Immutable, differential audit logs with structured JSON output for every state change.",
+            subtitle: "Detailed, differential audit logs with structured JSON output for every state change.",
             guessStages: ["Govern", "Secure"] as GuessStageName[],
             guessEmphasis: ["Govern", "Secure"] as GuessStageName[],
             items: [
@@ -248,21 +248,25 @@ export default async function FeaturesPage() {
             <main className="relative z-10 pt-16">
 
                 {/* Redesigned Features Hero */}
-                <section className="py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <section className="relative py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+                    {/* Ambient Cyber Lighting: Blue & Neon Red dual glow */}
+                    <div className="absolute top-1/4 -right-16 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[110px] pointer-events-none -z-10" />
+                    <div className="absolute top-10 left-10 w-80 h-80 bg-blue-600/12 rounded-full blur-[100px] pointer-events-none -z-10" />
+
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
                         <div className="lg:col-span-7 space-y-5 text-left">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
-                                <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)]">
+                                <Layers className="w-3.5 h-3.5 text-[#ff2257]" />
+                                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff3864] dark:text-[#ff4d79]">
                                     FEATURES
                                 </span>
                             </div>
 
                             <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
                                 <div>Everything You Need to Control</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
+                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-[#ff2257] to-cyan-400 dark:from-blue-400 dark:via-[#ff3864] dark:to-cyan-300 mt-1">
                                     Credential Operations.
                                 </div>
                             </h1>
@@ -274,14 +278,14 @@ export default async function FeaturesPage() {
                             {/* CTA Actions */}
                             <div className="flex flex-wrap items-center gap-4 pt-2">
                                 <SmoothScrollAnchor href="#quick-feature-navigator">
-                                    <Button className="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-indigo-500/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                    <Button className="h-11 px-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:via-indigo-500 hover:to-[#ff3864] text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/20 hover:shadow-[0_0_28px_rgba(255,34,87,0.45)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
                                         Explore Capabilities
                                         <ArrowDown className="w-4 h-4" />
                                     </Button>
                                 </SmoothScrollAnchor>
 
                                 <Link href="/request-demo">
-                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-colors">
+                                    <Button variant="outline" className="h-11 px-6 border-slate-300 dark:border-white/10 hover:border-blue-500/40 hover:bg-blue-500/5 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
                                         Request Demo
                                     </Button>
                                 </Link>
@@ -300,8 +304,14 @@ export default async function FeaturesPage() {
                 <FeaturesSection modules={featureModules} />
 
                 {/* CTA */}
-                <section className="py-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-white/[0.01]">
-                    <div className="max-w-2xl mx-auto px-4 text-center">
+                <section className="py-20 relative overflow-hidden border-t border-slate-200 dark:border-white/[0.06] bg-gradient-to-b from-transparent via-[#ff2257]/[0.02] to-transparent">
+                    {/* Ambient Neon Red Cyber Glow */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#ff2257]/10 rounded-full blur-[130px] pointer-events-none" />
+
+                    <div className="max-w-2xl mx-auto px-4 text-center relative z-10">
+                        <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#ff3864] bg-[#ff2257]/10 border border-[#ff2257]/30 shadow-[0_0_15px_rgba(255,34,87,0.15)] font-bold mb-4">
+                            Active Platform Capabilities
+                        </div>
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             See These Capabilities in Action
                         </h2>
@@ -309,7 +319,7 @@ export default async function FeaturesPage() {
                             Schedule a walkthrough tailored to the modules most relevant to your credential governance requirements.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
+                            <Button className="h-11 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-[#ff2257] hover:from-blue-500 hover:to-[#ff3864] text-white text-sm font-semibold rounded-lg shadow-lg shadow-[#ff2257]/25 hover:shadow-[0_0_30px_rgba(255,34,87,0.5)] border border-[#ff2257]/30 transition-all inline-flex items-center gap-2 cursor-pointer">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

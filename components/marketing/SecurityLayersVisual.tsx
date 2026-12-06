@@ -57,9 +57,9 @@ export function SecurityLayersVisual() {
             title: "THREAT DEFENSE",
             value: "Abuse Protection",
             icon: ShieldAlert,
-            color: "text-amber-500 dark:text-amber-400",
-            bgGlow: "from-amber-500/20 to-rose-500/5",
-            badgeColor: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300",
+            color: "text-[#ff2257] dark:text-[#ff3864]",
+            bgGlow: "from-[#ff2257]/25 to-rose-500/10",
+            badgeColor: "border-[#ff2257]/40 bg-[#ff2257]/10 text-[#ff3864] dark:text-[#ff4d79] shadow-[0_0_12px_rgba(255,34,87,0.2)]",
             position: "bottom-right",
             desc: "Automated rate limiting and abuse prevention boundaries."
         },
