@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | CredSecure",
   },
   description:
-    "Secure, govern, and trace enterprise credentials, service accounts, API tokens, and security materials across SAP, BTP Integration Suite, middleware, and business applications. Built by Innodhee Services.",
+    "Secure, govern and trace enterprise credentials, service accounts and API tokens across SAP, BTP Integration Suite, middleware and business applications.",
   keywords: [
     "SAP credential governance",
     "service account governance",

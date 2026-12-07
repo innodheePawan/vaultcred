@@ -189,7 +189,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[9px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -241,7 +241,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[9px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -293,7 +293,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[9px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -345,7 +345,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[9px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -395,7 +395,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{t.tier}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{t.desc}</p>
                                         </div>
-                                        <div className="text-[8px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {t.meta}
                                         </div>
                                     </div>
@@ -447,7 +447,7 @@ export default async function SecurityPage() {
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
                                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[9px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>

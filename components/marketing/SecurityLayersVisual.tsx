@@ -78,7 +78,7 @@ export function SecurityLayersVisual() {
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     Security Protection Boundaries
                 </span>
-                <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-emerald-500/20">
+                <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-emerald-500/20">
                     Active Defense
                 </span>
             </div>
@@ -98,7 +98,7 @@ export function SecurityLayersVisual() {
 
                 {/* Central CredSecure Core Node */}
                 <div className="relative z-20 flex flex-col items-center">
-                    <div className="text-[9px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-1.5 flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-1.5 flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
                         <span>CREDENTIALS & SECRETS</span>
                         <span className="text-xs">🔐</span>
                     </div>
@@ -108,7 +108,7 @@ export function SecurityLayersVisual() {
                         <span className="text-xs font-black tracking-widest font-mono text-white uppercase">
                             CREDSECURE
                         </span>
-                        <span className="text-[8px] font-mono text-indigo-300/80 uppercase tracking-wider">
+                        <span className="text-[10px] font-mono text-indigo-300/80 uppercase tracking-wider">
                             Vault Core
                         </span>
                     </div>
@@ -135,7 +135,7 @@ export function SecurityLayersVisual() {
                                     <div className={`p-1.5 rounded-md ${node.badgeColor} border`}>
                                         <Icon className="w-3.5 h-3.5" strokeWidth={2} />
                                     </div>
-                                    <div className="text-[10px] font-mono font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase truncate">
+                                    <div className="text-[10px] font-mono font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase leading-tight">
                                         {node.title}
                                     </div>
                                 </div>
@@ -169,7 +169,7 @@ export function SecurityLayersVisual() {
                             <div className="text-[10px] font-mono font-bold tracking-widest text-emerald-700 dark:text-emerald-300 uppercase">
                                 AUDIT & TRACEABILITY
                             </div>
-                            <div className="text-[9px] text-slate-500 dark:text-slate-400 font-mono">
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                                 Comprehensive action tracking logs
                             </div>
                         </div>

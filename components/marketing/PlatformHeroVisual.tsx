@@ -14,7 +14,7 @@ export function PlatformHeroVisual() {
                         <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
                         Platform Control Hub
                     </span>
-                    <span className="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
+                    <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
                         Unified Governance
                     </span>
                 </div>
@@ -61,7 +61,7 @@ export function PlatformHeroVisual() {
                         ].map((out, idx) => (
                             <div key={idx} className={`p-2.5 rounded-lg border ${out.color} text-center space-y-0.5 shadow-2xs`}>
                                 <div className="text-[11px] font-extrabold font-mono tracking-widest">{out.label}</div>
-                                <div className="text-[9px] text-slate-500 dark:text-slate-400 font-medium">{out.sub}</div>
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{out.sub}</div>
                             </div>
                         ))}
                     </div>

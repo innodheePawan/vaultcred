@@ -40,7 +40,7 @@ export function constructMetadata({
 }: ConstructMetadataProps): Metadata {
   const defaultTitle = "CredSecure | Operational Credential Governance Platform";
   const defaultDescription =
-    "Secure, govern, and trace enterprise credentials, service accounts, API tokens, and security materials across SAP, BTP Integration Suite, middleware, and business applications. Built by Innodhee Services.";
+    "Secure, govern and trace enterprise credentials, service accounts and API tokens across SAP, BTP Integration Suite, middleware and business applications.";
 
   const fullTitle = title ? `${title} | CredSecure` : defaultTitle;
   const metaDescription = description || defaultDescription;

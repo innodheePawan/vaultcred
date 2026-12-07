@@ -367,7 +367,7 @@ export default async function PlatformPage() {
                                 ].map((esc, idx) => (
                                     <div key={idx} className="flex items-start gap-3">
                                         <div className="flex flex-col items-center">
-                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-[9px] font-mono font-bold ${esc.color}`}>
+                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-[10px] font-mono font-bold ${esc.color}`}>
                                                 {idx + 1}
                                             </div>
                                             {idx < 4 && <div className="w-px h-4 bg-slate-200 dark:bg-white/[0.06]" />}

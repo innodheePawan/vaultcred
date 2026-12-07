@@ -22,8 +22,8 @@ import { constructMetadata } from "@/lib/seo";
 import { SmoothScrollAnchor } from "@/components/marketing/SmoothScrollAnchor";
 
 export const metadata = constructMetadata({
-    title: "Enterprise Credential Management & Integration Use Cases",
-    description: "See how CredSecure helps organizations control credential access, reduce manual handling, connect applications through APIs, and maintain visibility across real operational workflows.",
+    title: "Credential Management Use Cases",
+    description: "See how CredSecure controls credential access, reduces manual handling and connects applications through APIs across real operational workflows.",
     path: "/use-cases",
 });
 

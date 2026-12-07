@@ -79,7 +79,7 @@ export function GuessStageBadge({
                 compact ? "" : ""
             }`}
         >
-            <span className="text-[8px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-1.5 border-r border-slate-200 dark:border-white/[0.07]">
+            <span className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-1.5 border-r border-slate-200 dark:border-white/[0.07]">
                 GUARD
             </span>
 
