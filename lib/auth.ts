@@ -9,6 +9,8 @@ import { OTP } from 'otplib';
 import { decrypt } from '@/lib/crypto';
 import { logLoginActivity } from "@/lib/actions/login-activity";
 import { headers } from "next/headers";
+import { getSecurityState, recordFailure } from "@/lib/security";
+import { getClientIp } from "@/lib/utils/ip";
 
 // OTP instance for verification
 const otp = new OTP();
@@ -75,12 +77,32 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
                     .safeParse(credentials);
 
                 if (parsedCredentials.success) {
-                    const { email, password } = parsedCredentials.data;
+                    const { password } = parsedCredentials.data;
+                    const email = parsedCredentials.data.email.toLowerCase();
+
+                    // Lockout is enforced here, not only in the login form, because this
+                    // also runs for requests sent straight to /api/auth/callback/credentials.
+                    const ip = await getClientIp();
+                    const security = await getSecurityState(email, ip);
+                    if (security.isIpPermanentBlocked || security.isIpBlocked || security.isUserLocked) {
+                        await logLoginActivity({
+                            email,
+                            outcome: 'BLOCKED',
+                            category: 'AUTHENTICATION',
+                            reasonCode: security.isUserLocked ? 'AUTH_USER_LOCKED' : 'AUTH_IP_TEMPORARY_BLOCKED',
+                            reasonMessage: security.isUserLocked
+                                ? 'Access denied: User account is temporarily locked.'
+                                : 'Authentication blocked: IP is blocked.',
+                            authMethod: 'CREDENTIALS',
+                            ipAddress: ip
+                        });
+                        return null;
+                    }
 
                     const user = await getUser(email);
 
                     if (!user) {
-
+                        await recordFailure(email, ip);
                         await logLoginActivity({
                             email,
                             outcome: 'FAILURE',
@@ -95,7 +117,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
 
 
                     if (user.status !== 'ACTIVE') {
-
+                        await recordFailure(email, ip);
                         await logLoginActivity({
                             email,
                             outcome: 'BLOCKED',
@@ -108,13 +130,13 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
                     }
 
                     if (!user.passwordHash) {
-
+                        await recordFailure(email, ip);
                         return null;
                     }
 
                     const passwordsMatch = await verifyPassword(password, user.passwordHash);
                     if (!passwordsMatch) {
-
+                        await recordFailure(email, ip);
                         await logLoginActivity({
                             email,
                             outcome: 'FAILURE',
@@ -135,6 +157,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
 
                         if (!twoFactorCode) {
                             // No code provided — reject (frontend should have prompted)
+                            await recordFailure(email, ip);
                             await logLoginActivity({
                                 email,
                                 outcome: 'FAILURE',
@@ -159,6 +182,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
                             // otplib verify returns boolean directly, but some wrappers return { valid: boolean }
                             const isValid = typeof result === 'boolean' ? result : (result && (result as any).valid);
                             if (!isValid) {
+                                await recordFailure(email, ip);
                                 await logLoginActivity({
                                     email,
                                     outcome: 'FAILURE',
@@ -170,7 +194,8 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
                                 return null;
                             }
                         } catch (error) {
-
+                            // otplib throws on malformed codes
+                            await recordFailure(email, ip);
                             return null;
                         }
                     }

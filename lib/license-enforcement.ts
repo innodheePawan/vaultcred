@@ -14,6 +14,7 @@ export interface LicenseInfo {
     rawPayload?: string;
     signatureVerified?: boolean;
     installationDomain?: string;
+    checkFailed?: boolean; // the database could not be read, so the state is unknown
 }
 
 // Global cache for Node.js runtime to ensure <200ms checks
@@ -187,7 +188,7 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
 
         return CACHED_LICENSE_INFO;
 
-    } catch (error) {
+    } catch (error: any) {
 
         // If the DB is unreachable, we don't crash, we return the last known state if available
         // If no state is known, we must assume UNACTIVATED to be safe and let middleware route to /activation
@@ -195,7 +196,11 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
 
             return CACHED_LICENSE_INFO;
         }
-        return { state: 'UNACTIVATED' };
+        // Only a connection failure (Prisma P1xxx / pool timeout P2024) counts as "unknown".
+        // Anything else, such as a missing license table, stays a real UNACTIVATED.
+        const code = String(error?.code || error?.errorCode || '');
+        const checkFailed = error?.name === 'PrismaClientInitializationError' || code.startsWith('P1') || code === 'P2024';
+        return { state: 'UNACTIVATED', checkFailed };
     }
 }
 

@@ -181,6 +181,10 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                 <Link href="/dpa" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                                     DPA
                                 </Link>
+                                <span className="text-slate-300 dark:text-slate-700">|</span>
+                                <Link href="/security#trust-center" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
+                                    Trust Center
+                                </Link>
                             </div>
                         </div>
                     </div>

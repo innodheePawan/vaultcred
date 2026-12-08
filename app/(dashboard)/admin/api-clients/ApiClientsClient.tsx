@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { createApiClient, deleteApiClient, toggleApiClientStatus } from "@/lib/actions/api-clients";
 import { Plus, Trash2, Copy, Check, Shield, Key, Power, PowerOff } from 'lucide-react';
 import { PaginationControls } from '@/components/ui/PaginationControls';
 
-function CustomMultiSelect({ options, selected, onChange, placeholder }: { options: string[], selected: string[], onChange: (val: string[]) => void, placeholder: string }) {
+function CustomMultiSelect({ options, allowAll, selected, onChange, placeholder }: { options: string[], allowAll: boolean, selected: string[], onChange: (val: string[]) => void, placeholder: string }) {
     const [isOpen, setIsOpen] = useState(false);
     const [inputValue, setInputValue] = useState('');
 
@@ -28,7 +29,7 @@ function CustomMultiSelect({ options, selected, onChange, placeholder }: { optio
         }
     };
 
-    const displayOptions = Array.from(new Set(['*', ...options]));
+    const displayOptions = Array.from(new Set([...(allowAll ? ['*'] : []), ...options]));
     const filteredOptions = displayOptions.filter(o => o.toLowerCase().includes(inputValue.toLowerCase()));
 
     return (
@@ -84,18 +85,20 @@ function CustomMultiSelect({ options, selected, onChange, placeholder }: { optio
 }
 
 
-export default function ApiClientsClient({ initialClients, availableScopes, currentLimit }: { initialClients: { data: any[], total: number, page: number, totalPages: number }, availableScopes: { categories: string[], environments: string[] }, currentLimit: number }) {
+export default function ApiClientsClient({ initialClients, availableScopes, currentLimit }: { initialClients: { data: any[], total: number, page: number, totalPages: number }, availableScopes: { categories: string[], environments: string[], allCategories: boolean, allEnvironments: boolean }, currentLimit: number }) {
     const [clients, setClients] = useState(initialClients.data);
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     
-    // Form State
+    // Form State: 'All' is only offered to users who can access everything themselves
+    const defaultApps = availableScopes.allCategories ? ['*'] : [];
+    const defaultEnvs = availableScopes.allEnvironments ? ['*'] : [];
     const [name, setName] = useState('');
     const [tokenValiditySeconds, setTokenValiditySeconds] = useState(300);
     const [securityMode, setSecurityMode] = useState<'BASIC'|'SECURE'|'ENTERPRISE'>('BASIC');
     const [certificateThumbprint, setCertificateThumbprint] = useState('');
-    const [selectedApps, setSelectedApps] = useState<string[]>(['*']);
-    const [selectedEnvs, setSelectedEnvs] = useState<string[]>(['*']);
+    const [selectedApps, setSelectedApps] = useState<string[]>(defaultApps);
+    const [selectedEnvs, setSelectedEnvs] = useState<string[]>(defaultEnvs);
     const [allowFileDownload, setAllowFileDownload] = useState(false);
 
     const [newClientSecret, setNewClientSecret] = useState<{ clientId: string, secret: string } | null>(null);
@@ -119,7 +122,11 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
                 }
             };
             const result = await createApiClient(data);
-            
+            if (!result.client) {
+                alert(result.error.message);
+                return;
+            }
+
             if (result.rawSecret) {
                 setNewClientSecret({ clientId: result.client.clientId, secret: result.rawSecret });
                 triggerDownload(result.client.clientId, result.rawSecret);
@@ -146,8 +153,8 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
         setSecurityMode('BASIC');
         setAllowFileDownload(false);
         setCertificateThumbprint('');
-        setSelectedApps(['*']);
-        setSelectedEnvs(['*']);
+        setSelectedApps(defaultApps);
+        setSelectedEnvs(defaultEnvs);
     };
 
     const triggerDownload = (clientId: string, clientSecret: string) => {
@@ -173,7 +180,11 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
 
     const handleToggle = async (id: string, currentStatus: boolean) => {
         try {
-            await toggleApiClientStatus(id, !currentStatus);
+            const result = await toggleApiClientStatus(id, !currentStatus);
+            if (result?.error) {
+                alert(result.error.message);
+                return;
+            }
             setClients(clients.map(c => c.id === id ? { ...c, isActive: !currentStatus } : c));
         } catch (error) {
             console.error(error);
@@ -183,7 +194,11 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
     const handleDelete = async (id: string) => {
         if (!confirm("Are you sure you want to delete this API Client? It will break any integrating applications immediately.")) return;
         try {
-            await deleteApiClient(id);
+            const result = await deleteApiClient(id);
+            if (result?.error) {
+                alert(result.error.message);
+                return;
+            }
             setClients(clients.filter(c => c.id !== id));
         } catch (error) {
             console.error(error);
@@ -344,7 +359,8 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
             )}
 
             {/* Create Modal overlay */}
-            {isCreateOpen && (
+            {/* Rendered on the body, otherwise the sidebar covers part of it on narrower screens */}
+            {isCreateOpen && createPortal(
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
                     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
                         <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-800/50 rounded-t-xl">
@@ -414,7 +430,7 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
 
                                     {(securityMode === 'SECURE' || securityMode === 'ENTERPRISE') && (
                                         <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-                                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Zero-Trust mTLS Binding</label>
+                                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Client Certificate (mTLS) Binding</label>
                                             <input 
                                                 required
                                                 value={certificateThumbprint} onChange={e => setCertificateThumbprint(e.target.value)} 
@@ -429,13 +445,14 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
                                 {/* Scopes */}
                                 <div className="space-y-4">
                                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-700 pb-2">Access Scopes (RBAC)</h3>
-                                    <p className="text-xs text-gray-500 mb-2">Leave blank to deny all. Select "*" to allow all within category.</p>
+                                    <p className="text-xs text-gray-500 mb-2">Choose at least one application and one environment.</p>
                                     
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-48">
                                         <div className="relative z-20">
                                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Allowed Applications</label>
                                             <CustomMultiSelect 
                                                 options={availableScopes.categories}
+                                                allowAll={availableScopes.allCategories}
                                                 selected={selectedApps}
                                                 onChange={setSelectedApps}
                                                 placeholder="Select or type to create..."
@@ -446,6 +463,7 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
                                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Allowed Environments</label>
                                             <CustomMultiSelect 
                                                 options={availableScopes.environments}
+                                                allowAll={availableScopes.allEnvironments}
                                                 selected={selectedEnvs}
                                                 onChange={setSelectedEnvs}
                                                 placeholder="Select or type to create..."
@@ -474,7 +492,8 @@ export default function ApiClientsClient({ initialClients, availableScopes, curr
                             </button>
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

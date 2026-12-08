@@ -16,7 +16,7 @@ export async function register() {
             if (driftResult && driftResult.drift) {
                 // Schema Drift Detected, attempting database sync
 
-                const { syncDatabase } = await import('@/lib/actions/setup');
+                const { runDatabaseSync: syncDatabase } = await import('@/lib/db-sync');
                 const syncResult = await syncDatabase();
 
                 if (syncResult && syncResult.success) {

@@ -17,7 +17,7 @@ export default function ResetPasswordForm({
 }) {
     const [step, setStep] = useState<Step>(twoFactorRequired ? 'two-factor' : 'new-password');
     const [twoFactorCode, setTwoFactorCode] = useState('');
-    const [twoFactorVerified, setTwoFactorVerified] = useState(false);
+    const [twoFactorProof, setTwoFactorProof] = useState<string | undefined>();
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -31,7 +31,7 @@ export default function ResetPasswordForm({
         startTransition(async () => {
             const result = await verifyResetTwoFactor(token, twoFactorCode);
             if (result.verified) {
-                setTwoFactorVerified(true);
+                setTwoFactorProof(result.proof);
                 setStep('new-password');
             } else {
                 setError(result.error || 'Invalid 2FA code.');
@@ -48,8 +48,8 @@ export default function ResetPasswordForm({
             return;
         }
 
-        if (newPassword.length < 8) {
-            setError('Password must be at least 8 characters.');
+        if (newPassword.length < 12) {
+            setError('Password must be at least 12 characters.');
             return;
         }
 
@@ -57,11 +57,15 @@ export default function ResetPasswordForm({
             const result = await resetPassword(
                 token,
                 newPassword,
-                twoFactorRequired ? twoFactorCode : undefined
+                twoFactorProof
             );
 
             if (result.error) {
                 setError(result.error);
+                if (result.twoFactorExpired) {
+                    setTwoFactorCode('');
+                    setStep('two-factor');
+                }
             } else if (result.success) {
                 setStep('done');
             }
@@ -118,7 +122,7 @@ export default function ResetPasswordForm({
             {/* Step 2: New Password */}
             {step === 'new-password' && (
                 <form onSubmit={handleResetPassword} className="space-y-6">
-                    {twoFactorRequired && twoFactorVerified && (
+                    {twoFactorRequired && twoFactorProof && (
                         <div className="p-3 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 rounded-md flex items-center gap-2 text-sm">
                             <CheckCircle className="w-4 h-4" />
                             <span>2FA verified successfully</span>
@@ -137,12 +141,12 @@ export default function ResetPasswordForm({
                                 id="newPassword"
                                 type={showPassword ? 'text' : 'password'}
                                 required
-                                minLength={8}
+                                minLength={12}
                                 autoFocus
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
                                 className="block w-full pl-10 pr-10 rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2 dark:bg-gray-700 dark:text-white"
-                                placeholder="Minimum 8 characters"
+                                placeholder="Minimum 12 characters"
                             />
                             <button
                                 type="button"
@@ -156,6 +160,9 @@ export default function ResetPasswordForm({
                                 )}
                             </button>
                         </div>
+                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                            At least 12 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+                        </p>
                     </div>
 
                     <div>
@@ -170,7 +177,7 @@ export default function ResetPasswordForm({
                                 id="confirmPassword"
                                 type={showPassword ? 'text' : 'password'}
                                 required
-                                minLength={8}
+                                minLength={12}
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 className="block w-full pl-10 rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2 dark:bg-gray-700 dark:text-white"

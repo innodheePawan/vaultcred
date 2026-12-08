@@ -1,7 +1,7 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
-import { randomBytes } from 'crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
 import { hashPassword } from '@/lib/utils/password';
 import { validatePassword } from '@/lib/utils/password-policy';
 import { sendPasswordResetEmail } from '@/lib/email';
@@ -11,6 +11,24 @@ import { getClientIp } from '@/lib/utils/ip';
 
 import { logLoginActivity } from '@/lib/actions/login-activity';
 import { rateLimit } from '@/lib/rate-limit';
+
+// How long the user has to choose a new password after passing 2FA. An
+// authenticator code only lasts about 30 seconds, so it can't be checked twice.
+const TWO_FACTOR_PROOF_MS = 10 * 60 * 1000;
+
+function signTwoFactorProof(token: string, expiresAt: number): string {
+    return createHmac('sha256', process.env.MASTER_KEY!)
+        .update(`password-reset-2fa:${token}:${expiresAt}`)
+        .digest('hex');
+}
+
+function isTwoFactorProofValid(token: string, proof: string): boolean {
+    const [expiresAt, signature] = String(proof).split('.');
+    if (!signature || !(Number(expiresAt) > Date.now())) return false;
+    const expected = Buffer.from(signTwoFactorProof(token, Number(expiresAt)));
+    const actual = Buffer.from(signature);
+    return expected.length === actual.length && timingSafeEqual(expected, actual);
+}
 
 /**
  * Request a password reset email.
@@ -206,6 +224,7 @@ export async function validateResetToken(token: string) {
 
 /**
  * Verify 2FA code during password reset flow.
+ * On success returns a short-lived proof that resetPassword() requires.
  */
 export async function verifyResetTwoFactor(token: string, code: string) {
     const ip = await getClientIp();
@@ -214,6 +233,17 @@ export async function verifyResetTwoFactor(token: string, code: string) {
         const tokenResult = await validateResetToken(token);
         if (!tokenResult.valid) {
             return { verified: false, error: tokenResult.error };
+        }
+
+        // Codes can be guessed here just like on the sign-in page, so the same lockout applies
+        const security = await getSecurityState(tokenResult.email!, ip);
+        if (security.isIpPermanentBlocked) {
+            return { verified: false, error: 'This IP address is permanently blocked due to repeated security violations.' };
+        }
+        if (security.isIpBlocked || security.isUserLocked) {
+            const until = security.isIpBlocked ? security.blockedUntil : security.lockExpiresAt;
+            const retryMinutes = until ? Math.ceil((until.getTime() - Date.now()) / 60000) : 30;
+            return { verified: false, error: `Too many incorrect attempts. Please try again in ${retryMinutes} minute${retryMinutes > 1 ? 's' : ''}.` };
         }
 
         // Get user + 2FA secret
@@ -238,10 +268,12 @@ export async function verifyResetTwoFactor(token: string, code: string) {
         // Use top-level verify function from modular otplib v13
         const { verify } = await import('otplib');
 
-        const isValid = await verify({
+        const result = await verify({
             token: code,
             secret,
         });
+        // otplib v13 returns { valid: boolean }, which is always truthy
+        const isValid = typeof result === 'boolean' ? result : (result && (result as any).valid);
 
         if (!isValid) {
             await recordFailure(tokenResult.email!, ip);
@@ -257,7 +289,8 @@ export async function verifyResetTwoFactor(token: string, code: string) {
             return { verified: false, error: 'Invalid 2FA code. Please try again.' };
         }
 
-        return { verified: true };
+        const expiresAt = Date.now() + TWO_FACTOR_PROOF_MS;
+        return { verified: true, proof: `${expiresAt}.${signTwoFactorProof(token, expiresAt)}` };
     } catch (error) {
 
         return { verified: false, error: 'An unexpected error occurred.' };
@@ -265,12 +298,13 @@ export async function verifyResetTwoFactor(token: string, code: string) {
 }
 
 /**
- * Reset the password. Requires valid token and 2FA code (if enabled).
+ * Reset the password. Requires valid token and, if 2FA is enabled, the proof
+ * returned by verifyResetTwoFactor().
  */
 export async function resetPassword(
     token: string,
     newPassword: string,
-    twoFactorCode?: string
+    twoFactorProof?: string
 ) {
     const ip = await getClientIp();
     try {
@@ -280,16 +314,12 @@ export async function resetPassword(
             return { error: tokenResult.error };
         }
 
-        // If 2FA is required, verify code
-        if (tokenResult.twoFactorRequired) {
-            if (!twoFactorCode) {
-                return { error: 'Two-Factor Authentication code is required.' };
-            }
-
-            const twoFAResult = await verifyResetTwoFactor(token, twoFactorCode);
-            if (!twoFAResult.verified) {
-                return { error: twoFAResult.error };
-            }
+        // If 2FA is required, it must have been passed recently for this same link
+        if (tokenResult.twoFactorRequired && !isTwoFactorProofValid(token, twoFactorProof ?? '')) {
+            return {
+                error: 'Your verification has expired. Please enter a new code from your authenticator app.',
+                twoFactorExpired: true,
+            };
         }
 
         // Validate password strength (enterprise policy)

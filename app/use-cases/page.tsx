@@ -22,8 +22,8 @@ import { constructMetadata } from "@/lib/seo";
 import { SmoothScrollAnchor } from "@/components/marketing/SmoothScrollAnchor";
 
 export const metadata = constructMetadata({
-    title: "Enterprise Credential Management & Integration Use Cases",
-    description: "See how CredSecure helps organizations control credential access, reduce manual handling, connect applications through APIs, and maintain visibility across real operational workflows.",
+    title: "Credential Management Use Cases",
+    description: "See how CredSecure controls credential access, reduces manual handling and connects applications through APIs across real operational workflows.",
     path: "/use-cases",
 });
 
@@ -277,8 +277,8 @@ export default async function UseCasesPage() {
             title: "Automated Service Account Lifecycle Governance",
             stages: ["Govern", "Update", "Exchange", "Store"] as GuessStageName[],
             emphasis: ["Govern", "Update", "Exchange", "Store"],
-            desc: "Establishes systematic ownership, cryptographic rotation bounds, and access visibility for system-to-system interfaces across cloud and physical environments.",
-            outcomes: ["Sovereign ownership mapping for all active system accounts", "Automated rotation constraints with early expiry alerts", "Environment-isolated access policies with zero-trust RBAC"],
+            desc: "Establishes systematic ownership, expiry tracking, and access visibility for system-to-system interfaces across cloud and physical environments.",
+            outcomes: ["Sovereign ownership mapping for all active system accounts", "Expiry tracking with early alerts", "Environment-isolated access policies with least-privilege RBAC"],
         },
         {
             icon: Server,
@@ -290,11 +290,11 @@ export default async function UseCasesPage() {
         },
         {
             icon: FileSearch,
-            title: "Immutable Forensic Audit Preservation",
+            title: "Forensic Audit Preservation",
             stages: ["Govern", "Store", "Secure"] as GuessStageName[],
             emphasis: ["Govern", "Store", "Secure"],
-            desc: "Facilitates real-time compliance audits and post-incident forensic reviews through deterministic change tracking and tamper-proof event ledgers.",
-            outcomes: ["Immutable write-once operational audit trails", "Differential payload audit histories", "Activity reporting mapped to administrative custody indices"],
+            desc: "Facilitates real-time compliance audits and post-incident forensic reviews through deterministic change tracking and detailed event ledgers.",
+            outcomes: ["Complete operational audit trails", "Differential payload audit histories", "Activity reporting mapped to administrative custody indices"],
         },
         {
             icon: AlertTriangle,

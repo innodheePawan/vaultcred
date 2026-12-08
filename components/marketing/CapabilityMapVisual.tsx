@@ -41,7 +41,7 @@ export function CapabilityMapVisual() {
             color: "text-emerald-600 dark:text-emerald-400",
             badgeBg: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
             modules: ["Audit & Compliance", "Licensing & Governance", "Custom Branding"],
-            desc: "Tamper-evident event audit ledgers, license authority, and custom whitelabeling.",
+            desc: "Detailed event audit ledgers, license authority, and custom whitelabeling.",
         },
     ];
 
@@ -58,7 +58,7 @@ export function CapabilityMapVisual() {
                     <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
                     Capability Map
                 </span>
-                <span className="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
+                <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
                     Platform Structure
                 </span>
             </div>
@@ -70,7 +70,7 @@ export function CapabilityMapVisual() {
                     <span className="text-xs font-black tracking-widest font-mono text-white uppercase">
                         CREDSECURE
                     </span>
-                    <span className="text-[8px] font-mono text-indigo-300/80 uppercase tracking-wider">
+                    <span className="text-[10px] font-mono text-indigo-300/80 uppercase tracking-wider">
                         Platform Core
                     </span>
                 </div>

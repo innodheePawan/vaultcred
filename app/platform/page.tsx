@@ -240,7 +240,7 @@ export default async function PlatformPage() {
                                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Audit & Compliance</h2>
                             </div>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                                Immutable, tamper-evident audit trails across every operational action. Built for SOC 2 readiness, regulatory inquiries, and forensic investigations.
+                                Detailed audit trails across every operational action. Built for SOC 2 readiness, regulatory inquiries, and forensic investigations.
                             </p>
                             <div className="space-y-3">
                                 {[
@@ -315,7 +315,7 @@ export default async function PlatformPage() {
                             <div className="space-y-3">
                                 {[
                                     { tier: "STANDARD", desc: "OAuth 2.0 Client Credentials authentication", color: "text-blue-400", border: "border-l-blue-500/30" },
-                                    { tier: "SECURE", desc: "OAuth 2.0 + Mutual TLS certificate verification", color: "text-indigo-400", border: "border-l-indigo-500/30" },
+                                    { tier: "SECURE", desc: "OAuth 2.0 + client certificate (mTLS) binding", color: "text-indigo-400", border: "border-l-indigo-500/30" },
                                     { tier: "ENTERPRISE", desc: "OAuth 2.0 + mTLS + HMAC request signature validation", color: "text-purple-400", border: "border-l-purple-500/30" },
                                 ].map((t, idx) => (
                                     <div key={idx} className={`px-4 py-3 rounded-lg border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01] border-l-2 ${t.border}`}>
@@ -341,7 +341,7 @@ export default async function PlatformPage() {
                             </p>
                             <div className="space-y-3">
                                 {[
-                                    "Progressive user-level throttling: CAPTCHA → account lock",
+                                    "Progressive user-level protection: failed-attempt tracking → account lock",
                                     "Multi-tier IP blocking: temporary → extended → permanent ban",
                                     "Cross-functional enforcement across login, password reset, 2FA, and API flows",
                                     "Automatic failure counter reset on successful authentication",
@@ -359,7 +359,7 @@ export default async function PlatformPage() {
                             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Escalation Model</div>
                             <div className="space-y-0">
                                 {[
-                                    { level: "Level 1", action: "Adaptive CAPTCHA Challenge", trigger: "Suspicious login pattern detected", color: "text-amber-400", border: "border-amber-500/20" },
+                                    { level: "Level 1", action: "Failed-Attempt Tracking", trigger: "Each failed sign-in counted per account and IP", color: "text-amber-400", border: "border-amber-500/20" },
                                     { level: "Level 2", action: "Temporary Account Lock", trigger: "Repeated authentication failures", color: "text-orange-400", border: "border-orange-500/20" },
                                     { level: "Level 3", action: "Temporary IP Block", trigger: "Sustained abuse from single source", color: "text-rose-400", border: "border-rose-500/20" },
                                     { level: "Level 4", action: "Extended IP Block", trigger: "Repeated block within time window", color: "text-red-400", border: "border-red-500/20" },
@@ -367,7 +367,7 @@ export default async function PlatformPage() {
                                 ].map((esc, idx) => (
                                     <div key={idx} className="flex items-start gap-3">
                                         <div className="flex flex-col items-center">
-                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-[9px] font-mono font-bold ${esc.color}`}>
+                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-[10px] font-mono font-bold ${esc.color}`}>
                                                 {idx + 1}
                                             </div>
                                             {idx < 4 && <div className="w-px h-4 bg-slate-200 dark:bg-white/[0.06]" />}

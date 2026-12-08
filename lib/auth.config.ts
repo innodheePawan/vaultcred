@@ -35,6 +35,13 @@ function resolveAuthSecret(): string {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Short fingerprint of the password hash, kept in the (encrypted) session token so
+// a session stops working once the password it was signed in with is changed.
+async function passwordFingerprint(passwordHash: string | null): Promise<string> {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passwordHash ?? ''));
+    return Array.from(new Uint8Array(digest).slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export const authConfig = {
     pages: {
         signIn: '/login',
@@ -129,8 +136,18 @@ export const authConfig = {
                             accessExpiresAt: true,
                             vendorName: true,
                             role: true,
+                            passwordHash: true,
                         },
                     }) as any;
+
+                    if (dbUser) {
+                        const fingerprint = await passwordFingerprint(dbUser.passwordHash);
+                        // Sessions from before this check have no fingerprint: adopt the current one
+                        token.passwordFingerprint ??= fingerprint;
+                        if (token.passwordFingerprint !== fingerprint) {
+                            return null; // Password changed since sign-in: end this session
+                        }
+                    }
 
                     if (dbUser && dbUser.status === 'ACTIVE') {
                         token.twoFactorEnabled = dbUser.twoFactorEnabled;
@@ -163,6 +180,11 @@ export const authConfig = {
                 } catch (e) {
                     console.warn('[AuthConfig] DB error during session enrichment, continuing with cached token:', e);
                 }
+            }
+
+            // External access has ended: end the session, so the vendor goes to the normal sign-in page
+            if (token.isExternal && token.accessExpiresAt && new Date(token.accessExpiresAt as string) < new Date()) {
+                return null;
             }
 
             return token;

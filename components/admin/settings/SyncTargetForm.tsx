@@ -27,6 +27,11 @@ interface SyncTargetFormProps {
   canTest?: boolean;
 }
 
+// The error banner is at the top of a long form, but the buttons are at the bottom
+const scrollToBanner = (el: HTMLDivElement | null) => {
+  el?.scrollIntoView({ block: 'center' });
+};
+
 export default function SyncTargetForm({ initialTarget, canEdit = true, canTest = true }: SyncTargetFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -304,7 +309,7 @@ export default function SyncTargetForm({ initialTarget, canEdit = true, canTest 
 
       {/* Success/Error Alerts */}
       {formError && (
-        <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-md flex items-center gap-2 border border-red-200 dark:border-red-800/30">
+        <div ref={scrollToBanner} role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-md flex items-center gap-2 border border-red-200 dark:border-red-800/30">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span className="text-sm font-medium">{formError}</span>
         </div>

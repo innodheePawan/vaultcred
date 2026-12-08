@@ -30,7 +30,6 @@ const authHandler = auth((req) => {
     // Use optional chaining and defaults to avoid undefined issues in middleware
     const twoFactorEnabled = user?.twoFactorEnabled ?? false;
     const isExternal = user?.isExternal ?? false;
-    const accessExpiresAt = user?.accessExpiresAt; // ISO string
 
     const isRoot = path === '/';
     const isDashboard = path.startsWith('/dashboard');
@@ -44,16 +43,7 @@ const authHandler = auth((req) => {
         return NextResponse.redirect(new URL('/dashboard', req.url));
     }
 
-    // 1b. External User Expiry Check
-    if (isLoggedIn && isExternal && accessExpiresAt) {
-        const expiryDate = new Date(accessExpiresAt);
-        if (expiryDate < new Date()) {
-
-            return NextResponse.redirect(new URL('/signout', req.url));
-        }
-    }
-
-    // 1c. External User Restricted Access (Strictly Admin/Settings)
+    // 1b. External User Restricted Access (Strictly Admin/Settings)
     // External vendors can access /credentials (their new landing) and its sub-routes.
     const restrictedBasePaths = ['/admin', '/settings', '/one-time-secrets'];
     const isAttemptingRestricted = restrictedBasePaths.some(p => path.startsWith(p));

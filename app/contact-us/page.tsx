@@ -64,8 +64,8 @@ export default async function ContactUsPage() {
                                                         Response within 2 hours
                                                     </span>
                                                 </div>
-                                                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate">
-                                                    customer-support@getcredsecure.com
+                                                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-words">
+                                                    customer-support@<wbr />getcredsecure.com
                                                 </p>
                                                 <p className="text-xs text-slate-500 dark:text-slate-400">
                                                     Direct channel for inquiries, enterprise architecture & security support
@@ -187,7 +187,7 @@ export default async function ContactUsPage() {
                                 },
                                 {
                                     title: "Security Consultation",
-                                    desc: "Get expert advice on structuring zero-trust credential rotation and access traceability."
+                                    desc: "Get expert advice on least-privilege credential access, expiry management, and access traceability."
                                 },
                                 {
                                     title: "Full Confidentiality",

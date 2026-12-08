@@ -3,10 +3,42 @@
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
 import { createInvite, validateInvite, acceptInvite } from '@/lib/iam/invites';
-import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
+import { getUserAccessContext, canAccess, UserAccessContext } from '@/lib/iam/permissions';
+import { canActOnCredential, isAdminRole, isInCredentialScope } from '@/lib/iam/credential-access';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { clearRateLimit } from '@/lib/rate-limit';
+
+// Full admins manage every user. Everyone else who can manage users (Scoped
+// Admins) may only hand out access they hold themselves.
+function isFullAdmin(ctx: UserAccessContext): boolean {
+    return isAdminRole(ctx) || ctx.featurePermissions['ADMIN_USERS_GROUPS'] === 'ALL';
+}
+
+// Returns an error message when a requested scope exceeds the actor's own.
+function findScopeError(label: 'category' | 'environment', requested: string | null, allowed: string[]): string | null {
+    if (allowed.includes('*')) return null;
+    const values = (requested || '').split(',').filter(Boolean);
+    if (values.length === 0) {
+        return `Please select at least one ${label}. You can only give access that you have yourself (${allowed.join(', ') || 'none'}).`;
+    }
+    const denied = values.find(v => !allowed.includes(v));
+    return denied ? `You cannot give access to the ${label} '${denied}' because you do not have it yourself.` : null;
+}
+
+// Returns an error message when the actor may not share one of the credentials.
+async function findCredentialShareError(ctx: UserAccessContext, credentialIds: string[]): Promise<string | null> {
+    const ids = Array.from(new Set(credentialIds));
+    if (ids.length === 0) return null;
+    const credentials = await prisma.credentialMaster.findMany({
+        where: { id: { in: ids }, isPersonal: false },
+        select: { id: true, createdById: true, isPersonal: true, category: true, environment: true }
+    });
+    const shareable = credentials.filter(c => canActOnCredential(ctx, ctx.userId, c, 'VIEW'));
+    return shareable.length === ids.length
+        ? null
+        : 'You cannot share one or more of the selected credentials because you do not have access to them.';
+}
 
 export async function getUsersAndInvites(page = 1, limit = 10) {
     const session = await auth();
@@ -52,6 +84,9 @@ export async function getUsersAndInvites(page = 1, limit = 10) {
 
     const invites = await prisma.invite.findMany({
         where: { accepted: false },
+        // Never include `token`: this list is sent to the browser, and the token
+        // alone is enough to accept the invite.
+        select: { id: true, email: true, isExternal: true, vendorName: true },
         orderBy: { createdAt: 'desc' }
     });
 
@@ -110,7 +145,7 @@ export async function getAllCredentialsSummary() {
     if (session.user.role !== 'ADMIN' && !hasAdminAccess) return [];
 
     // Only fetch necessary fields for the dropdown
-    return prisma.credentialMaster.findMany({
+    const credentials = await prisma.credentialMaster.findMany({
         where: { isPersonal: false },
         select: {
             id: true,
@@ -121,6 +156,9 @@ export async function getAllCredentialsSummary() {
         },
         orderBy: { name: 'asc' }
     });
+
+    // Scoped Admins only see (and can only share) credentials in their own scope.
+    return isFullAdmin(ctx) ? credentials : credentials.filter(c => isInCredentialScope(ctx, c.category, c.environment));
 }
 
 export async function inviteUser(prevState: any, formData: FormData) {
@@ -140,7 +178,14 @@ export async function inviteUser(prevState: any, formData: FormData) {
     // New Logic: Handle System Role & Scopes
     const systemRole = formData.get('systemRole') as string; // 'SUPER_ADMIN' | 'ADMIN' | 'USER' | 'AUDITOR' | 'VIEWER'
 
-    let role = systemRole || 'USER';
+    const isExternal = formData.get('isExternal') === 'on';
+    // External vendors are always plain users (same rule as updateUser).
+    let role = isExternal ? 'USER' : (systemRole || 'USER');
+
+    if ((role === 'SUPER_ADMIN' || role === 'ADMIN') && !isFullAdmin(ctx)) {
+        return { error: 'Only Super Admins can invite another Super Admin. Please choose a scoped role instead.' };
+    }
+
     let targetGroupIds: string[] = [];
     let scopedCats: string | null = null;
     let scopedEnvs: string | null = null;
@@ -171,7 +216,6 @@ export async function inviteUser(prevState: any, formData: FormData) {
         if (env) scopedEnvs = env;
     }
 
-    const isExternal = formData.get('isExternal') === 'on';
     const vendorName = formData.get('vendorName') as string;
     const externalAccessType = formData.get('externalAccessType') as string;
     const accessExpiresAtRaw = formData.get('accessExpiresAt') as string;
@@ -189,6 +233,21 @@ export async function inviteUser(prevState: any, formData: FormData) {
         if (!hasScope && !hasSpecificCreds) {
             return { error: 'External vendors require either specific scope access (Category, Environment) or specific Credential selection.' };
         }
+    }
+
+    if (!isFullAdmin(ctx)) {
+        // View-only vendors have no scope of their own, only the selected credentials.
+        const isViewOnlyVendor = isExternal && externalAccessType === 'VIEW' && !scopedCats && !scopedEnvs;
+        if (!isViewOnlyVendor) {
+            const scopeError = findScopeError('category', scopedCats, ctx.allowedCategories)
+                || findScopeError('environment', scopedEnvs, ctx.allowedEnvironments);
+            if (scopeError) {
+                return { error: role === 'AUDITOR' ? 'Auditors can see every category and environment, so only an admin with full access can invite them.' : scopeError };
+            }
+        }
+
+        const shareError = await findCredentialShareError(ctx, credentialIds);
+        if (shareError) return { error: shareError };
     }
 
     try {
@@ -216,8 +275,7 @@ export async function inviteUser(prevState: any, formData: FormData) {
             return {
                 success: true,
                 warning: true,
-                message: `Invite generated for ${email}, but SMTP is not configured. The user will NOT receive an email.`,
-                token: invite.token
+                message: `Invite generated for ${email}, but SMTP is not configured. The user will NOT receive an email.`
             };
         }
 
@@ -225,8 +283,7 @@ export async function inviteUser(prevState: any, formData: FormData) {
             return {
                 success: true,
                 warning: true,
-                message: `Invite generated, but the email failed to send. Check your SMTP settings.`,
-                token: invite.token
+                message: `Invite generated, but the email failed to send. Check your SMTP settings.`
             };
         }
 
@@ -304,7 +361,7 @@ export async function updateUser(userId: string, formData: FormData) {
     try {
         const existingUser = await prisma.user.findUnique({
             where: { id: userId },
-            select: { isExternal: true, role: true, status: true }
+            select: { isExternal: true, role: true, status: true, allowedCredentialIds: true }
         });
 
         if (!existingUser) return { error: 'User not found' };
@@ -312,6 +369,9 @@ export async function updateUser(userId: string, formData: FormData) {
         // Role hierarchy validation: Only SUPER_ADMIN can edit SUPER_ADMIN
         if (existingUser.role === 'SUPER_ADMIN' && session.user.role !== 'SUPER_ADMIN') {
             return { error: 'Unauthorized: Only Super Admins can manage Super Admin users.' };
+        }
+        if (existingUser.role === 'ADMIN' && !isFullAdmin(ctx)) {
+            return { error: 'Only full administrators can change an Admin account.' };
         }
 
         // Target user scope validation for Scoped Admins
@@ -380,6 +440,12 @@ export async function updateUser(userId: string, formData: FormData) {
                     return { error: `Unauthorized: Cannot grant global Environment scope ('*') which you do not possess.` };
                 }
             }
+            if (!isFullAdmin(ctx)) {
+                // Credentials already shared by someone else may stay; only check new ones.
+                const alreadyShared = (existingUser.allowedCredentialIds || '').split(',');
+                const shareError = await findCredentialShareError(ctx, allowedCredentialIds.filter(id => !alreadyShared.includes(id)));
+                if (shareError) return { error: shareError };
+            }
             if (!vendorName) return { error: 'Vendor Name is required.' };
             if (!accessExpiresAtRaw) return { error: 'Expiry Date is required.' };
 
@@ -403,6 +469,9 @@ export async function updateUser(userId: string, formData: FormData) {
 
             if (newRole === 'SUPER_ADMIN' && session.user.role !== 'SUPER_ADMIN') {
                 return { error: 'Unauthorized: Only Super Admins can assign the Super Admin role.' };
+            }
+            if (newRole === 'ADMIN' && !isFullAdmin(ctx)) {
+                return { error: 'Unauthorized: Only Super Admins can assign the Admin role.' };
             }
 
             const roleToGroupName: Record<string, string> = {
@@ -561,6 +630,10 @@ export async function deleteUser(userId: string) {
             where: { id: userId },
             select: { role: true, status: true }
         });
+
+        if (user?.role === 'ADMIN' && !isFullAdmin(ctx)) {
+            return { error: 'Only full administrators can delete an Admin account.' };
+        }
 
         if (user?.role === 'SUPER_ADMIN') {
             if (session.user.role !== 'SUPER_ADMIN') {

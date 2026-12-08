@@ -125,7 +125,7 @@ export default async function LandingPage() {
                                                 CRED<span className="text-indigo-600 dark:text-indigo-400">SECURE</span>
                                             </span>
                                         </div>
-                                        <div className="text-[9px] text-indigo-600 dark:text-indigo-400 font-mono font-medium">Centralized governance &amp; control</div>
+                                        <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono font-medium">Centralized governance &amp; control</div>
                                     </div>
                                     {/* Down arrow */}
                                     <ArrowDown className="w-3.5 h-3.5 text-indigo-400 opacity-60" />
@@ -203,7 +203,7 @@ export default async function LandingPage() {
                 </section>
 
                 {/* ═══════════════════════════════════════════════════════════
-                    SECTION 2.5 — THE CREDENTIAL OPERATIONS MODEL (GUESS)
+                    SECTION 2.5 — THE CREDENTIAL OPERATIONS MODEL (GUARD)
                 ═══════════════════════════════════════════════════════════ */}
                 <GuessModelVisual showSectionHeader={true} />
 
@@ -212,7 +212,7 @@ export default async function LandingPage() {
                 ═══════════════════════════════════════════════════════════ */}
                 <section className="border-b border-slate-200 dark:border-white/[0.05] bg-slate-100/50 dark:bg-[#05080f] py-4">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <span className="text-[9px] font-mono uppercase tracking-wider text-slate-500 font-bold">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">
                             BUILT FOR CRITICAL WORKFLOWS:
                         </span>
                         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -223,7 +223,7 @@ export default async function LandingPage() {
                                 "Compliance Reviews",
                                 "Production Support",
                             ].map((item, idx) => (
-                                <span key={idx} className="text-[9px] px-2 py-0.5 rounded border border-slate-200 dark:border-white/5 bg-slate-100 dark:bg-[#0a0e17] text-slate-600 dark:text-slate-400 font-mono tracking-wider uppercase font-semibold">
+                                <span key={idx} className="text-[10px] px-2 py-0.5 rounded border border-slate-200 dark:border-white/5 bg-slate-100 dark:bg-[#0a0e17] text-slate-600 dark:text-slate-400 font-mono tracking-wider uppercase font-semibold">
                                     {item}
                                 </span>
                             ))}
@@ -236,7 +236,7 @@ export default async function LandingPage() {
                 ═══════════════════════════════════════════════════════════ */}
                 <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-16">
-                        <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Operational Risk</div>
+                        <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Operational Risk</div>
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                             Most credential risks begin after storage.
                         </h2>
@@ -269,7 +269,7 @@ export default async function LandingPage() {
                 <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05] bg-slate-100/50 dark:bg-[#05080f]">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-16">
-                            <div className="text-[9px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Governance Framework</div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Governance Framework</div>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                                 Built for Operational Credential Governance
                             </h2>
@@ -282,7 +282,7 @@ export default async function LandingPage() {
                             {[
                                 { title: "Credential Governance", desc: "Lifecycle control for application, database, API, and infrastructure credentials across environments.", icon: Database, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Ownership Tracking • Expiry Triggers • Version Tracking" },
                                 { title: "Access Governance", desc: "Scoped permissions, role-based controls, and time-limited vendor access. Vendor access windows expire within CredSecure and do not revoke credentials in connected systems.", icon: Fingerprint, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Time-Limited Vendor Access • Scoped RBAC • Masked Views" },
-                                { title: "Audit & Compliance", desc: "Immutable audit visibility across operational actions, access events, and credential lifecycle changes.", icon: FileSearch, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Immutable Event Trail • Differential Auditing • Access Attestation" },
+                                { title: "Audit & Compliance", desc: "Complete audit visibility across operational actions, access events, and credential lifecycle changes.", icon: FileSearch, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Detailed Event Trail • Differential Auditing • Access Attestation" },
                                 { title: "API Security", desc: "OAuth, mTLS, HMAC validation, and scoped API exposure controls with configurable rate governance.", icon: Server, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Cryptographic Handshake • Rate Throttling • Scope Restriction" },
                                 { title: "Threat Protection", desc: "Adaptive abuse prevention, IP escalation controls, and runtime enforcement across authentication flows.", icon: AlertTriangle, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "IP Block Lists • Throttling Escalation • Challenge Prompts" },
                                 { title: "Operational Infrastructure", desc: "Licensing integrity, schema governance, deployment monitoring, and system health observability.", icon: Activity, accent: "border-l-indigo-500/30 hover:border-l-indigo-400", meta: "Cryptographic Signature • Health Checks • Deployment Logs" },
@@ -295,7 +295,7 @@ export default async function LandingPage() {
                                             <p className="text-[11px] text-slate-600 dark:text-slate-500 leading-relaxed font-mono">{domain.desc}</p>
                                         </div>
                                     </div>
-                                    <div className="text-[9px] text-indigo-600 dark:text-indigo-400/80 font-mono tracking-wider uppercase mt-4 border-t border-slate-200 dark:border-white/[0.03] pt-2.5">
+                                    <div className="text-[10px] text-indigo-600 dark:text-indigo-400/80 font-mono tracking-wider uppercase mt-4 border-t border-slate-200 dark:border-white/[0.03] pt-2.5">
                                         {domain.meta}
                                     </div>
                                 </div>
@@ -316,7 +316,7 @@ export default async function LandingPage() {
                 <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05]">
                     <div className="max-w-5xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-16">
-                            <div className="text-[9px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Live Product Preview</div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Live Product Preview</div>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                                 Operational Visibility in One Place
                             </h2>
@@ -344,7 +344,7 @@ export default async function LandingPage() {
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                                    <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-semibold border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded">
+                                    <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-semibold border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded">
                                         Status: Protected
                                     </span>
                                 </div>
@@ -360,7 +360,7 @@ export default async function LandingPage() {
                                     <div key={idx} className="p-3.5 sm:p-4 text-center">
                                         <div className={`text-xl sm:text-2xl font-bold font-mono tracking-tight ${stat.color}`}>{stat.value}</div>
                                         <div className="text-[11px] sm:text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{stat.label}</div>
-                                        <div className="text-[9px] text-slate-500 font-mono hidden sm:block">{stat.sub}</div>
+                                        <div className="text-[10px] text-slate-500 font-mono hidden sm:block">{stat.sub}</div>
                                     </div>
                                 ))}
                             </div>
@@ -371,8 +371,8 @@ export default async function LandingPage() {
                                 {/* Col 1: Credential Health & Expiry (5 cols) */}
                                 <div className="p-5 space-y-4 md:col-span-5">
                                     <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/5 pb-2">
-                                        <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-bold">Credential Health & Expiry</div>
-                                        <span className="text-[8px] font-mono text-slate-400 uppercase">Sample Records</span>
+                                        <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Credential Health & Expiry</div>
+                                        <span className="text-[10px] font-mono text-slate-400 uppercase">Sample Records</span>
                                     </div>
                                     <div className="space-y-2.5">
                                         {[
@@ -404,7 +404,7 @@ export default async function LandingPage() {
                                                         <span className={`w-1.5 h-1.5 rounded-full ${item.iconColor} shrink-0`} />
                                                         <span className="text-[11px] font-semibold text-slate-900 dark:text-white truncate">{item.name}</span>
                                                     </div>
-                                                    <span className={`text-[8px] px-1.5 py-0.5 rounded font-mono uppercase font-bold border shrink-0 ${item.badgeStyle}`}>
+                                                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono uppercase font-bold border shrink-0 ${item.badgeStyle}`}>
                                                         {item.status}
                                                     </span>
                                                 </div>
@@ -419,8 +419,8 @@ export default async function LandingPage() {
                                 {/* Col 2: Recent Governance Activity (7 cols) */}
                                 <div className="p-5 space-y-4 md:col-span-7">
                                     <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/5 pb-2">
-                                        <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-bold">Recent Governance Activity</div>
-                                        <span className="text-[8px] font-mono text-slate-400 uppercase">Audit Stream</span>
+                                        <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Recent Governance Activity</div>
+                                        <span className="text-[10px] font-mono text-slate-400 uppercase">Audit Stream</span>
                                     </div>
                                     <div className="space-y-2 font-mono text-[10px] leading-relaxed">
                                         {[
@@ -432,7 +432,7 @@ export default async function LandingPage() {
                                         ].map((ev, idx) => (
                                             <div key={idx} className="flex items-start gap-2 pb-1.5 border-b border-slate-100 dark:border-white/[0.03] last:border-b-0">
                                                 <span className="text-slate-400 dark:text-slate-500 shrink-0">[{ev.time}]</span>
-                                                <span className={`text-[8px] font-bold px-1 rounded border shrink-0 ${ev.tagColor}`}>[{ev.tag}]</span>
+                                                <span className={`text-[10px] font-bold px-1 rounded border shrink-0 ${ev.tagColor}`}>[{ev.tag}]</span>
                                                 <span className="text-slate-700 dark:text-slate-300">{ev.text}</span>
                                             </div>
                                         ))}
@@ -441,7 +441,7 @@ export default async function LandingPage() {
                             </div>
 
                             {/* Dashboard Footer Info */}
-                            <div className="bg-slate-50 dark:bg-[#060a13] px-4 py-2.5 border-t border-slate-200 dark:border-white/[0.06] text-center text-[9px] font-mono text-slate-500 tracking-wider uppercase">
+                            <div className="bg-slate-50 dark:bg-[#060a13] px-4 py-2.5 border-t border-slate-200 dark:border-white/[0.06] text-center text-[10px] font-mono text-slate-500 tracking-wider uppercase">
                                 ILLUSTRATIVE GOVERNANCE PREVIEW • COUNTS, RECORDS, AND TIMESTAMPS SHOWN FOR DEMONSTRATION PURPOSES
                             </div>
                         </div>
@@ -455,7 +455,7 @@ export default async function LandingPage() {
                 <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05] bg-[#05080f] bg-slate-100/50 dark:bg-[#05080f]">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-16">
-                            <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">High-Trust Architecture</div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">High-Trust Architecture</div>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                                 Designed for High-Trust Operational Environments
                             </h2>
@@ -467,8 +467,8 @@ export default async function LandingPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                             {[
                                 { title: "Runtime-Only Decryption", desc: "Secrets decrypted only within secure server-memory execution contexts. Never persisted in plaintext at rest or in transit.", icon: Lock },
-                                { title: "Decoupled Secret Storage", desc: "Metadata and encrypted payloads architecturally isolated across separate storage layers for defense-in-depth.", icon: Database },
-                                { title: "Zero Trust Validation", desc: "Every request validated against dynamic RBAC scopes, session context, and feature-level access policies in real time.", icon: ShieldCheck },
+                                { title: "Separated Secret Storage", desc: "Secret values are stored apart from credential metadata and encrypted per record, so metadata alone reveals nothing.", icon: Database },
+                                { title: "Per-Request Access Validation", desc: "Every request validated against dynamic RBAC scopes, session context, and feature-level access policies in real time.", icon: ShieldCheck },
                                 { title: "Deterministic License Integrity", desc: "Cryptographically verified licensing prevents unauthorized operation and detects tampering without external dependencies.", icon: KeyRound },
                             ].map((card, idx) => (
                                 <div key={idx} className="p-6 rounded-lg border border-slate-200 dark:border-white/[0.05] bg-white/80 dark:bg-white/[0.01] hover:border-slate-300 dark:hover:border-white/[0.1] transition-all duration-150">
@@ -493,7 +493,7 @@ export default async function LandingPage() {
                 <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05]">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-16">
-                            <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Operational Workflows</div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Operational Workflows</div>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                                 Operational Workflows We Secure
                             </h2>
@@ -541,7 +541,7 @@ export default async function LandingPage() {
                 <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05] bg-slate-100/50 dark:bg-[#05080f]">
                     <div className="max-w-3xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-16">
-                            <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Platform Capabilities</div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Platform Capabilities</div>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
                                 Platform Capabilities
                             </h2>
@@ -566,7 +566,7 @@ export default async function LandingPage() {
                                 title="Authentication Security"
                                 items={[
                                     "Mandatory TOTP-based Two-Factor Authentication",
-                                    "Adaptive CAPTCHA triggered after suspicious activity",
+                                    "Account lockout after repeated failed sign-ins",
                                     "Configurable session timeout with automatic invalidation",
                                     "Multi-tier IP blocking with progressive escalation",
                                     "Enterprise password policy enforcement",
@@ -576,7 +576,7 @@ export default async function LandingPage() {
                                 title="API Gateway Security"
                                 items={[
                                     "OAuth 2.0 Client Credentials flow with encrypted secrets",
-                                    "Mutual TLS (mTLS) certificate verification",
+                                    "Client certificate (mTLS) binding via your TLS gateway",
                                     "HMAC request signature validation with timestamp windows",
                                     "Per-endpoint configurable rate limiting",
                                     "Global API access kill switch",
@@ -585,7 +585,7 @@ export default async function LandingPage() {
                             <ExpandableFeatureCard
                                 title="Audit & Compliance"
                                 items={[
-                                    "Immutable, tamper-evident audit logs for all operations",
+                                    "Detailed audit logs for all operations",
                                     "Differential auditing with structured change tracking",
                                     "Login activity logging with risk classification",
                                     "Structured JSON audit log output",
@@ -610,13 +610,13 @@ export default async function LandingPage() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-slate-200/60 dark:bg-white/[0.06] rounded-lg overflow-hidden">
                             {[
                                 { label: "Vendor Access Windows", val: "100%", desc: "Time-limited enforcement" },
-                                { label: "Immutable Audit Visibility", val: "Complete", desc: "Structured audit ready" },
+                                { label: "Audit Visibility", val: "Complete", desc: "Structured audit ready" },
                                 { label: "Runtime Payload Isolation", val: "Always-On", desc: "No plaintext persistence" },
-                                { label: "Access Scopes Computed", val: "Per-Request", desc: "Zero trust evaluation" },
+                                { label: "Access Scopes Computed", val: "Per-Request", desc: "Least-privilege evaluation" },
                                 { label: "External Support Enforced", val: "Controlled", desc: "Time & Space Scoped" },
                             ].map((metric, idx) => (
                                 <div key={idx} className="p-5 bg-slate-100/80 dark:bg-[#060a13] space-y-1">
-                                    <div className="text-[9px] font-mono text-slate-500 uppercase tracking-widest font-bold">{metric.label}</div>
+                                    <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold">{metric.label}</div>
                                     <div className="text-xl font-bold text-slate-900 dark:text-white tracking-tight font-sans">{metric.val}</div>
                                     <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono">{metric.desc}</div>
                                 </div>

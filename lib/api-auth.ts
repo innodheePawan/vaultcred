@@ -94,12 +94,45 @@ export function getApiDynamicBaseUrl(req: Request): string {
   return `${protocol}://${host}`;
 }
 
-export function verifyMTLSHeaders(req: Request): { isSuccess: boolean; thumbprint?: string; error?: string } {
-  const verifyHeader = req.headers.get("x-client-verify");
-  const thumbprint = req.headers.get("x-client-fingerprint") || undefined;
-  
-  if (verifyHeader === "SUCCESS") {
-    return { isSuccess: true, thumbprint };
+/**
+ * Client-certificate (mTLS) check for SECURE and ENTERPRISE clients.
+ *
+ * The app never sees the TLS certificate itself. A proxy in front of it must
+ * check the certificate and pass the result in x-client-verify and
+ * x-client-fingerprint. Any caller can send those headers too, so they are only
+ * believed when the request also carries x-mtls-proxy-secret matching the
+ * MTLS_PROXY_SECRET setting, which only that proxy knows. Without that setting,
+ * certificate-based clients are refused.
+ */
+export type ClientCertificateResult =
+  | { ok: true; thumbprint: string }
+  | { ok: false; status: number; error: string; reason: string };
+
+export function checkClientCertificate(req: Request, registeredThumbprint: string | null | undefined): ClientCertificateResult {
+  const proxySecret = process.env.MTLS_PROXY_SECRET?.trim();
+  if (!proxySecret) {
+    return { ok: false, status: 403, error: "This client requires a client certificate, but certificate checking is not set up on this server. Please contact your administrator.", reason: "MTLS_PROXY_SECRET is not configured" };
   }
-  return { isSuccess: false, error: "Missing or invalid x-client-verify header." };
+
+  const sent = Buffer.from(req.headers.get("x-mtls-proxy-secret") || "");
+  const expected = Buffer.from(proxySecret);
+  if (sent.length !== expected.length || !crypto.timingSafeEqual(sent, expected)) {
+    return { ok: false, status: 401, error: "Client certificate could not be verified.", reason: "Request did not come through the certificate-checking proxy" };
+  }
+  if (req.headers.get("x-client-verify") !== "SUCCESS") {
+    return { ok: false, status: 401, error: "Client certificate could not be verified.", reason: "Proxy reported the certificate as not verified" };
+  }
+
+  const clean = (v: string | null | undefined) => (v || "").replace(/:/g, "").trim().toLowerCase();
+  const thumbprint = clean(req.headers.get("x-client-fingerprint"));
+  if (!thumbprint) {
+    return { ok: false, status: 403, error: "Missing required client certificate.", reason: "No certificate fingerprint from proxy" };
+  }
+  if (!clean(registeredThumbprint)) {
+    return { ok: false, status: 403, error: "This client has no registered certificate.", reason: "Client lacks a registered thumbprint" };
+  }
+  if (thumbprint !== clean(registeredThumbprint)) {
+    return { ok: false, status: 403, error: "Invalid client certificate.", reason: "Certificate fingerprint mismatch" };
+  }
+  return { ok: true, thumbprint };
 }

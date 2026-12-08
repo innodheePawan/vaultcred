@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
-import { sendDemoRequestEmails } from "@/lib/email";
+import { sendDemoRequestEmails } from "@/lib/actions/public-forms";
 import { MathCaptcha } from "@/components/shared/MathCaptcha";
 
 const ROLES = [
@@ -85,8 +85,9 @@ export function RequestDemoForm() {
     return (
         <form onSubmit={handleSubmit} className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white dark:bg-white/[0.02] p-6 sm:p-8 space-y-5">
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Full Name</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="demo-name">Full Name</label>
                 <input
+                    id="demo-name"
                     type="text"
                     required
                     value={form.name}
@@ -97,8 +98,9 @@ export function RequestDemoForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Work Email</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="demo-email">Work Email</label>
                 <input
+                    id="demo-email"
                     type="email"
                     required
                     value={form.email}
@@ -109,8 +111,9 @@ export function RequestDemoForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Company</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="demo-company">Company</label>
                 <input
+                    id="demo-company"
                     type="text"
                     required
                     value={form.company}
@@ -121,8 +124,9 @@ export function RequestDemoForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Role</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="demo-role">Role</label>
                 <select
+                    id="demo-role"
                     required
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
@@ -136,8 +140,9 @@ export function RequestDemoForm() {
             </div>
 
             <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Primary Use Case</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5" htmlFor="demo-usecase">Primary Use Case</label>
                 <select
+                    id="demo-usecase"
                     required
                     value={form.useCase}
                     onChange={(e) => setForm({ ...form, useCase: e.target.value })}

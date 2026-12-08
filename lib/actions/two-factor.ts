@@ -56,9 +56,6 @@ export async function requestTwoFactorResetDuringLogin(formData: FormData) {
             return { error: 'Two-Factor Authentication is not enabled for this account.' };
         }
 
-        // Credentials valid — reset failure state for this phase
-        await recordSuccess(email, ip);
-
         // 3. Generate and Store Token
         const token = crypto.randomBytes(32).toString('hex');
         const expirationDate = new Date();
@@ -190,6 +187,17 @@ export async function generateTwoFactorSetup() {
 
 
     try {
+        // Never overwrite an active 2FA secret: doing so would let anyone holding
+        // a session silently re-bind the account to their own authenticator.
+        // Reconfiguration must go through the emailed reconfigure-2fa flow.
+        const existing = await prisma.user.findUnique({
+            where: { id: session.user.id },
+            select: { twoFactorEnabled: true },
+        });
+        if (existing?.twoFactorEnabled) {
+            return { error: 'Two-Factor Authentication is already active on your account. To move it to a new device, use "Reconfigure 2FA" on your Profile page and we will email you a secure link.' };
+        }
+
         // Generate a new secret
         const secret = otp.generateSecret();
 

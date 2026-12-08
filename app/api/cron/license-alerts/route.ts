@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
     // Basic Cron Security: Require an Authorization header matching a cron secret
     const authHeader = request.headers.get('authorization');
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
         // Return 401 Unauthorized if missing or incorrect
         return new NextResponse('Unauthorized', { status: 401 });
     }

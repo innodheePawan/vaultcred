@@ -104,7 +104,7 @@ export default async function CredentialDetailsPage(props: { params: Promise<{ i
                                     Edit
                                 </Button>
                             </Link>
-                            <DeleteCredentialButton id={credential.id} />
+                            <DeleteCredentialButton id={credential.id} name={credential.name} />
                         </>
                     )}
                 </div>

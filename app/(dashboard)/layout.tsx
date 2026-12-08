@@ -16,6 +16,7 @@ import { getLicenseState } from "@/lib/license-enforcement";
 import { LicenseWarningBanner } from "@/components/layout/LicenseWarningBanner";
 import { redirect } from 'next/navigation';
 import ForceLogout from '@/components/auth/ForceLogout';
+import SessionGuard from '@/components/auth/SessionGuard';
 
 export const metadata: Metadata = {
     robots: {
@@ -37,8 +38,10 @@ export default async function DashboardLayout({
     }
     const session = await auth();
 
-    // Catch invalidated sessions (e.g. user was deleted or disabled while logged in)
-    if (session?.user && session.user.isActive === false) {
+    // Catch invalidated sessions (e.g. user was deleted or disabled while logged in, or
+    // the password was changed: then there is no session here, but middleware still
+    // accepts the cookie, so redirecting to /login would loop)
+    if (!session?.user || session.user.isActive === false) {
         return <ForceLogout />;
     }
 
@@ -46,7 +49,9 @@ export default async function DashboardLayout({
     if (process.env.DATABASE_URL && session?.user?.id) {
         try {
             currentUser = await prisma.user.findUnique({
-                where: { id: session.user.id }
+                where: { id: session.user.id },
+                // Header is a client component: everything selected here is sent to the browser.
+                select: { name: true, email: true, role: true, profileImage: true },
             });
         } catch (e) {
             // Silently swallow fetch failure on dashboard layout if DB is unreachable
@@ -88,24 +93,34 @@ export default async function DashboardLayout({
     try {
         licenseInfo = await getLicenseState();
 
-        // Robust Node.js Server-Side Enforcement (bypassing Edge middleware network issues)
-        if (licenseInfo?.state === 'UNACTIVATED' || licenseInfo?.state === 'COMPROMISED') {
-            redirect('/activation');
-        }
-
-        if (licenseInfo?.state === 'LOCKED') {
-            const isSuperUser = session?.user?.role === 'ADMIN';
-            if (!isSuperUser) {
-                redirect('/activation');
-            }
+        // The cached state can be out of date (e.g. activated on another server
+        // instance), so confirm with the database before blocking anyone.
+        if (licenseInfo.state !== 'VALID' && licenseInfo.state !== 'GRACE') {
+            licenseInfo = await getLicenseState(true);
         }
     } catch (e) {
         // Fallback for missing DB
     }
 
+    // Robust Node.js Server-Side Enforcement (bypassing Edge middleware network issues)
+    // Must stay outside the try/catch: redirect() works by throwing.
+    if (licenseInfo && !licenseInfo.checkFailed) {
+        if (licenseInfo.state === 'UNACTIVATED' || licenseInfo.state === 'COMPROMISED') {
+            redirect('/activation');
+        }
+
+        if (licenseInfo.state === 'LOCKED') {
+            const isSuperUser = session?.user?.role === 'ADMIN' || session?.user?.role === 'SUPER_ADMIN';
+            if (!isSuperUser) {
+                redirect('/activation');
+            }
+        }
+    }
+
     return (
         <LayoutProvider>
             <SessionTimeout />
+            <SessionGuard />
             <div className="h-screen flex flex-col overflow-hidden">
                 <LicenseWarningBanner licenseInfo={licenseInfo} />
                 {/* Pass currentUser which contains profileImage */}

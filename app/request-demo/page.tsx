@@ -78,8 +78,8 @@ export default async function RequestDemoPage() {
                                     desc: "Many-to-many IAM mapping, scopes enforcement, and user context validation."
                                 },
                                 {
-                                    title: "Immutable Audits",
-                                    desc: "Tamper-evident activity trails recording every view, creation, and modification."
+                                    title: "Complete Audits",
+                                    desc: "Detailed activity trails recording every view, creation, and modification."
                                 }
                             ].map((item, idx) => (
                                 <div key={idx} className="p-5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02]">

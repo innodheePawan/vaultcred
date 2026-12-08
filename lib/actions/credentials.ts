@@ -124,7 +124,7 @@ const toString = (buf: Buffer | null | undefined, encoding: 'utf-8' | 'base64' =
 
 export async function createCredential(prevState: any, formData: FormData) {
     const session = await auth();
-    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Session invalid' } };
+    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Your session has expired. Please sign in again.' } };
 
     const rawData = Object.fromEntries(formData.entries());
     const validation = CredentialSchema.safeParse(rawData);
@@ -324,6 +324,19 @@ export async function createCredential(prevState: any, formData: FormData) {
 }
 
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
+import { canActOnCredential, isAdminRole, isInCredentialScope } from '@/lib/iam/credential-access';
+
+const MASKED_VALUE = '••••••••';
+const MASKED_DETAIL_FIELDS = ['password', 'clientSecret', 'apiKey', 'privateKey', 'passphrase', 'token', 'note', 'fileContent', 'customParameters'];
+
+function maskCredentialDetails(details: Record<string, any>): Record<string, any> {
+    const masked: Record<string, any> = { ...details };
+    for (const field of MASKED_DETAIL_FIELDS) {
+        if (masked[field] === undefined || masked[field] === null || masked[field] === '') continue;
+        masked[field] = field === 'customParameters' ? [] : MASKED_VALUE;
+    }
+    return masked;
+}
 
 export async function getCredentials(params?: {
     query?: string;
@@ -497,15 +510,15 @@ export async function getCredentialById(id: string) {
 
     // IAM Access Check
     const accessContext = await getUserAccessContext(session.user.id, session.user);
-    const hasAccess = canAccess(accessContext, 'CREDENTIALS', 'VIEW');
     const isOwner = credential.createdById === session.user.id;
 
-    if (credential.isPersonal) {
-        if (!isOwner) return null; // STRICT: Only owner sees personal
-    } else {
-        // Shared
-        if (accessContext.role !== 'ADMIN' && accessContext.role !== 'SUPER_ADMIN' && !isOwner && !hasAccess) return null;
-    }
+    // STRICT: personal → owner only; shared → admin, explicit share, or RBAC scope.
+    if (!canActOnCredential(accessContext, session.user.id, credential, 'VIEW')) return null;
+
+    // VIEW_MASKED users may see metadata but never secret values.
+    const mustMask = !isOwner
+        && !isAdminRole(accessContext)
+        && accessContext.featurePermissions?.['CREDENTIALS'] === 'VIEW_MASKED';
 
     await logAudit({
         action: 'VIEW_CREDENTIAL',
@@ -605,24 +618,21 @@ export async function getCredentialById(id: string) {
 
     return {
         ...credential,
-        details
+        details: mustMask ? maskCredentialDetails(details) : details
     };
 }
 
 export async function deleteCredential(id: string) {
     const session = await auth();
-    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Session invalid' } };
+    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Your session has expired. Please sign in again.' } };
 
     const credential = await prisma.credentialMaster.findUnique({ where: { id } });
-    if (!credential) return { error: 'Not found' };
+    if (!credential) return { error: 'This credential no longer exists. It may already have been deleted.' };
 
     // Check permission logic
     const accessContext = await getUserAccessContext(session.user.id, session.user);
-    const hasAccess = canAccess(accessContext, 'CREDENTIALS', 'DELETE');
-    const isOwner = credential.createdById === session.user.id;
-
-    if (!isOwner && accessContext.role !== 'ADMIN' && accessContext.role !== 'SUPER_ADMIN' && !hasAccess) {
-        return { success: false, error: { code: 'FORBIDDEN', message: 'Access denied' } };
+    if (!canActOnCredential(accessContext, session.user.id, credential, 'DELETE')) {
+        return { success: false, error: { code: 'FORBIDDEN', message: "You don't have permission to delete this credential. Contact your administrator if you need access." } };
     }
 
     const master = await prisma.$transaction(async (tx) => {
@@ -633,8 +643,8 @@ export async function deleteCredential(id: string) {
 
     await logAudit({
         action: 'DELETE_CREDENTIAL',
-        credentialId: id,
-        details: `Deleted credential '${credential.name}'`,
+        // No credentialId: the record is gone, so the foreign key would reject the log entry.
+        details: `Deleted credential '${credential.name}' (ID: ${id})`,
         userId: session.user.id,
         isPersonal: credential.isPersonal
     });
@@ -647,7 +657,7 @@ export async function deleteCredential(id: string) {
 
 export async function updateCredential(id: string, prevState: any, formData: FormData) {
     const session = await auth();
-    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Session invalid' } };
+    if (!session?.user || session.user.isActive === false) return { success: false, error: { code: 'UNAUTHORIZED', message: 'Your session has expired. Please sign in again.' } };
 
     const rawData = Object.fromEntries(formData.entries());
 
@@ -664,16 +674,15 @@ export async function updateCredential(id: string, prevState: any, formData: For
         }
     });
 
-    if (!credential) return { error: 'Not found' };
+    if (!credential) return { error: 'This credential no longer exists. It may already have been deleted.' };
 
     // PERMISSIONS
     const { getUserAccessContext, canAccess } = await import('@/lib/iam/permissions');
     const accessContext = await getUserAccessContext(session.user.id, session.user);
-    const hasAccess = canAccess(accessContext, 'CREDENTIALS', 'EDIT');
     const isOwner = credential.createdById === session.user.id;
 
-    if (!isOwner && accessContext.role !== 'ADMIN' && accessContext.role !== 'SUPER_ADMIN' && !hasAccess) {
-        return { success: false, error: { code: 'FORBIDDEN', message: 'Access denied' } };
+    if (!canActOnCredential(accessContext, session.user.id, credential, 'EDIT')) {
+        return { success: false, error: { code: 'FORBIDDEN', message: "You don't have permission to edit this credential. Contact your administrator if you need access." } };
     }
 
     // 1. BACKEND ENFORCEMENT OF IMMUTABLE FIELDS
@@ -699,6 +708,12 @@ export async function updateCredential(id: string, prevState: any, formData: For
         const targetEnv = env || credential.environment;
         if (!targetCat || !targetEnv) {
             return { error: 'Category and Environment are required for Shared credentials.' };
+        }
+        // Scoped editors cannot move a credential outside their own scope.
+        if (!isOwner && !isAdminRole(accessContext)
+            && accessContext.featurePermissions?.['CREDENTIALS'] !== 'ALL'
+            && !isInCredentialScope(accessContext, targetCat, targetEnv)) {
+            return { success: false, error: { code: 'FORBIDDEN', message: `You can only save credentials in a category and environment you have access to. '${targetCat} / ${targetEnv}' is outside your access.` } };
         }
         finalCategory = targetCat;
         finalEnvironment = targetEnv;

@@ -8,14 +8,13 @@ import { AlertCircle, CheckCircle, Mail } from 'lucide-react';
 const initialState = {
     message: null,
     error: null,
-    token: null,
 };
 
 export default function InvitePage() {
     const [state, formAction, isPending] = useActionState(async (prev: any, formData: FormData) => {
         const result = await inviteUser(prev, formData);
-        if (result.error) return { ...prev, error: result.error, message: null, token: null };
-        if (result.success) return { ...prev, message: 'Invitation email sent successfully!', token: result.token, error: null };
+        if (result.error) return { ...prev, error: result.error, message: null };
+        if (result.success) return { ...prev, message: 'Invitation email sent successfully!', error: null };
         return prev;
     }, initialState);
 

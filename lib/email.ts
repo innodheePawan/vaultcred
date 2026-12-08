@@ -1,5 +1,6 @@
-'use server';
-
+// Server-only helpers. Not marked 'use server': that would let a browser call
+// sendEmail and the other senders directly. The public forms go through
+// lib/actions/public-forms.ts, which adds rate limits.
 import nodemailer from 'nodemailer';
 import { prisma } from '@/lib/prisma';
 import { decrypt } from '@/lib/crypto';
@@ -311,6 +312,17 @@ export async function sendOneTimeSecretEmail(
 /**
  * Sends a demo request confirmation email to the user and a lead notification to the admin.
  */
+/**
+ * The confirmation emails go to whatever address the visitor typed, so text
+ * they typed is only repeated back when it is short and has nothing that
+ * looks like a link; otherwise a neutral fallback is used.
+ */
+function echoSafe(value: string, fallback: string): string {
+    const text = String(value || '').trim();
+    const looksLikeLink = /:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,}/i.test(text);
+    return text && text.length <= 80 && !looksLikeLink ? text : fallback;
+}
+
 export async function sendDemoRequestEmails(data: {
     name: string;
     email: string;
@@ -334,8 +346,8 @@ export async function sendDemoRequestEmails(data: {
         const confirmationHtml = getDemoRequestConfirmationEmailTemplate({
             appName,
             logoUrl,
-            name,
-            useCase,
+            name: echoSafe(name, 'there'),
+            useCase: echoSafe(useCase, 'your demo request'),
         });
         await sendEmail(email, `Demo Request Received - ${appName}`, confirmationHtml);
 
@@ -387,8 +399,8 @@ export async function sendContactUsEmails(data: {
         const confirmationHtml = getContactUsConfirmationEmailTemplate({
             appName,
             logoUrl,
-            name,
-            subject,
+            name: echoSafe(name, 'there'),
+            subject: echoSafe(subject, 'your enquiry'),
         });
         await sendEmail(email, `We received your message - ${appName}`, confirmationHtml);
 

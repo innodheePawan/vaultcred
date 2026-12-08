@@ -8,7 +8,7 @@ import CredentialFilters from '@/components/credentials/CredentialFilters';
 import { PaginationControls } from '@/components/ui/PaginationControls';
 import { auth } from '@/lib/auth';
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
-import { redirect } from 'next/navigation';
+import ForceLogout from '@/components/auth/ForceLogout';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +76,8 @@ export default async function CredentialsPage(props: {
     }>
 }) {
     const session = await auth();
-    if (!session?.user) redirect('/login');
+    // Middleware sends /login back here while the cookie is still there, so redirecting would loop
+    if (!session?.user) return <ForceLogout />;
 
     const searchParams = await props.searchParams;
     const { q, type, category, environment, sort, order, page, limit } = searchParams;

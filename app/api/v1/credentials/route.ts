@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { verifyApiJwt, validateApiHmacContext } from "@/lib/api-auth";
+import { verifyApiJwt, validateApiHmacContext, checkClientCertificate } from "@/lib/api-auth";
 import { checkGlobalApiAccess, STANDARD_404_HTML } from "@/lib/api-pipeline";
 import { rateLimitApi } from "@/lib/api-rate-limit";
 import { decrypt } from "@/lib/crypto";
@@ -99,6 +99,15 @@ export async function GET(req: Request) {
 
         const mode = client.securityMode || "BASIC";
         const authType = mode === "ENTERPRISE" ? "OAUTH_CERT_VALIDATION" : mode === "SECURE" ? "OAUTH_CERT" : "OAUTH_ONLY";
+
+        // This endpoint previously skipped the certificate check that the other endpoints do
+        if (mode === "SECURE" || mode === "ENTERPRISE") {
+            const cert = checkClientCertificate(req, client.certificateThumbprint);
+            if (!cert.ok) {
+                await logActivity({ apiClientId: client.id, clientName: client.name, authType, responseStatus: "FAILURE", httpStatusCode: cert.status, errorMessage: cert.reason });
+                return NextResponse.json({ error: cert.error }, { status: cert.status });
+            }
+        }
 
         if (mode === "ENTERPRISE") {
             const signature = req.headers.get("x-api-signature");

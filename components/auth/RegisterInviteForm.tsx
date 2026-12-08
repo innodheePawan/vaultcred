@@ -92,11 +92,11 @@ export default function RegisterInviteForm({ token, email }: { token: string, em
                         type="password"
                         autoComplete="new-password"
                         required
-                        minLength={6}
+                        minLength={8}
                         className="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2"
                     />
                 </div>
-                <p className="mt-1 text-xs text-gray-500">Must be at least 6 characters</p>
+                <p className="mt-1 text-xs text-gray-500">Must be at least 8 characters</p>
             </div>
 
             <div>
@@ -110,7 +110,7 @@ export default function RegisterInviteForm({ token, email }: { token: string, em
                         type="password"
                         autoComplete="new-password"
                         required
-                        minLength={6}
+                        minLength={8}
                         className="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2"
                     />
                 </div>

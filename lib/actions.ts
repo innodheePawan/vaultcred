@@ -62,7 +62,7 @@ export async function authenticate(
 
     } catch (error) {
         if (error instanceof AuthError) {
-            await recordFailure(email, ip);
+            // The failed attempt was already recorded in authorize() (lib/auth.ts)
             switch (error.type) {
                 case 'CredentialsSignin':
                     return { error: 'Invalid credentials.' };
@@ -134,9 +134,9 @@ export async function registerUser(token: string, formData: FormData) {
         return { error: 'Security challenge required.', requiresCaptcha: true };
     }
 
-    if (!name || !password || password.length < 6) {
+    if (!name || !password || password.length < 8) {
         await recordFailure(null, ip);
-        return { error: 'Invalid name or password (min 6 chars)' };
+        return { error: 'Please enter your full name and a password of at least 8 characters.' };
     }
 
     const confirmPassword = formData.get('confirmPassword') as string;

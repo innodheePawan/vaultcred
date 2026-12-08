@@ -33,6 +33,18 @@ export async function getSystemSettings() {
             (settings as any).smtpPass = '******';
         }
 
+        // This action is also reachable from public pages (marketing, login,
+        // activation). Only callers allowed to view Settings receive the full
+        // record; everyone else gets branding only, so new columns stay private
+        // by default.
+        if (!(await canViewSettings())) {
+            return {
+                applicationName: settings.applicationName,
+                companyName: settings.companyName,
+                logoUrl: settings.logoUrl,
+            };
+        }
+
         return settings;
     } catch (error) {
         // Log the specific error to help with debugging (e.g. 500 error cause)
@@ -41,7 +53,27 @@ export async function getSystemSettings() {
     }
 }
 
+async function canViewSettings(): Promise<boolean> {
+    try {
+        const session = await auth();
+        if (!session?.user?.id) return false;
+        const { getSafeUserContext, canAccess } = await import('@/lib/iam/permissions');
+        const ctx = await getSafeUserContext(session.user.id);
+        return canAccess(ctx, 'FEATURE:SETTINGS', 'VIEW');
+    } catch {
+        return false;
+    }
+}
+
 export async function getDatabaseInfo() {
+    // Same guard as lib/actions/database.ts#getDatabaseInfo — never expose
+    // connection details to unauthenticated callers.
+    const session = await auth();
+    if (!session?.user?.id) return { configured: false, error: 'Unauthorized' };
+    const { getSafeUserContext, canAccess } = await import('@/lib/iam/permissions');
+    const ctx = await getSafeUserContext(session.user.id);
+    if (!canAccess(ctx, 'FEATURE:SETTINGS', 'VIEW')) return { configured: false, error: 'Unauthorized' };
+
     const dbUrl = process.env.DATABASE_URL;
 
     if (!dbUrl) {

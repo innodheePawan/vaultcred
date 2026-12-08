@@ -18,15 +18,8 @@ export default function robots(): MetadataRoute.Robots {
         "/api$",
         "/api/",
         "/api?",
-        "/setup$",
-        "/setup/",
-        "/setup?",
-        "/debug-env$",
-        "/debug-env/",
-        "/debug-env?",
-        "/env-value$",
-        "/env-value/",
-        "/env-value?",
+        // Internal pages (setup, environment checks) are deliberately not listed here:
+        // they are blocked or redirected by the app, and listing them would advertise them.
       ],
     },
     sitemap: "https://getcredsecure.com/sitemap.xml",

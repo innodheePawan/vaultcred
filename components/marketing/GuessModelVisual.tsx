@@ -56,8 +56,8 @@ const guessStages: GuessStage[] = [
         icon: RotateCw,
     },
     {
-        letter: "E",
-        title: "Exchange",
+        letter: "A",
+        title: "Access",
         tagline: "Share or deliver credentials securely through authorized methods",
         description: "Share credentials with authorized team members, deliver them to applications through APIs, or provision them to connected systems — all through controlled, traceable channels.",
         keyActions: ["API credential delivery", "Vendor access control", "System provisioning"],
@@ -70,11 +70,11 @@ const guessStages: GuessStage[] = [
         icon: ArrowLeftRight,
     },
     {
-        letter: "S",
-        title: "Store",
+        letter: "R",
+        title: "Retain",
         tagline: "Keep credentials protected in one managed location",
-        description: "Credentials are stored securely in one place, encrypted at rest. Metadata and encrypted payloads are architecturally separated for defense-in-depth. No plaintext at rest.",
-        keyActions: ["Encrypted credential storage", "Decoupled architecture", "Multiple credential types"],
+        description: "Credentials are kept in one place and encrypted at rest, each secret with its own random IV. Secret values are stored separately from credential metadata. No plaintext at rest.",
+        keyActions: ["Encrypted credential storage", "Secrets separate from metadata", "Multiple credential types"],
         accentColor: "text-violet-600 dark:text-violet-400",
         bgLight: "bg-violet-500/10 dark:bg-violet-500/15",
         borderLight: "border-violet-500/40 dark:border-violet-500/50",
@@ -84,8 +84,8 @@ const guessStages: GuessStage[] = [
         icon: Database,
     },
     {
-        letter: "S",
-        title: "Secure",
+        letter: "D",
+        title: "Defend",
         tagline: "Protect credentials with access controls and security measures",
         description: "Continuous security through mandatory two-factor authentication, session controls, configurable rate limiting, and a complete audit trail of all credential activity.",
         keyActions: ["Mandatory 2FA", "Full audit trail", "Session & rate controls"],
@@ -108,7 +108,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
     const [isUserHovering, setIsUserHovering] = useState(false);
     const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-    // Default to automatic cycle: advance through G-U-E-S-S stages every 3.8 seconds
+    // Default to automatic cycle: advance through G-U-A-R-D stages every 3.8 seconds
     // Temporarily pauses while user is hovering to allow comfortable reading
     useEffect(() => {
         if (isUserHovering) {
@@ -156,12 +156,12 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                 {/* Subtitle Bar: Center aligned */}
                 <div className="flex items-center justify-center mb-6 pb-4 border-b border-slate-200/90 dark:border-white/[0.08] text-center">
                     <span className="text-sm sm:text-base font-mono font-black tracking-wider uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800/60 shadow-2xs">
-                        G.U.E.S.S. Framework Flow
+                        G.U.A.R.D. Framework Flow
                     </span>
                 </div>
 
                 {/* Sliding Expandable Pillar Columns (Accordion Track) - Fixed desktop height to eliminate vertical bottom expansion */}
-                <div className="flex flex-col md:flex-row gap-3 md:h-[390px] w-full items-stretch">
+                <div className="flex flex-col lg:flex-row gap-3 lg:h-[460px] xl:h-[390px] w-full items-stretch">
                     {guessStages.map((stage, idx) => {
                         const isActive = activeIndex === idx;
                         const Icon = stage.icon;
@@ -182,8 +182,8 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                     }
                                 }}
                                 className={`relative rounded-2xl border transition-[flex-grow,flex-shrink,border-color,background-color,box-shadow] duration-500 ease-out cursor-pointer overflow-hidden p-5 sm:p-6 flex flex-col justify-between select-none h-full ${isActive
-                                    ? `md:flex-[3.5] ${stage.borderLight} bg-white dark:bg-[#0b101d] shadow-xl ${stage.glowColor} ring-1 ring-black/[0.04] dark:ring-white/10`
-                                    : "md:flex-1 border-slate-200/70 dark:border-white/[0.06] bg-white/70 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/[0.12] hover:bg-white dark:hover:bg-white/[0.04] opacity-80 hover:opacity-100"
+                                    ? `lg:flex-[3.5] ${stage.borderLight} bg-white dark:bg-[#0b101d] shadow-xl ${stage.glowColor} ring-1 ring-black/[0.04] dark:ring-white/10`
+                                    : "lg:flex-1 border-slate-200/70 dark:border-white/[0.06] bg-white/70 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/[0.12] hover:bg-white dark:hover:bg-white/[0.04] opacity-80 hover:opacity-100"
                                     }`}
                             >
                                 {/* Top Progress Bar Indicator on Active Pillar */}
@@ -201,8 +201,8 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
 
                                 <div className="flex flex-col h-full justify-between w-full">
                                     {/* Pillar Header Bar */}
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2.5 sm:gap-3">
+                                    <div className={`flex justify-between ${isActive ? "items-center" : "items-center lg:flex-col lg:items-start lg:gap-2"}`}>
+                                        <div className={`flex gap-2.5 sm:gap-3 ${isActive ? "items-center" : "items-center lg:flex-col lg:items-start lg:gap-1"}`}>
                                             <span
                                                 className={`font-mono text-3xl sm:text-4xl font-black transition-colors ${isActive ? stage.accentColor : "text-slate-400 dark:text-slate-500"
                                                     }`}
@@ -212,7 +212,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                             <span
                                                 className={`font-mono font-bold text-sm uppercase tracking-wider transition-colors ${isActive
                                                     ? "text-slate-900 dark:text-white"
-                                                    : "text-slate-600 dark:text-slate-400"
+                                                    : "text-slate-600 dark:text-slate-400 lg:hidden xl:inline xl:text-xs"
                                                     }`}
                                             >
                                                 {stage.title}
@@ -222,7 +222,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                         <div
                                             className={`p-2 rounded-xl transition-all ${isActive
                                                 ? `${stage.bgLight} ${stage.accentColor}`
-                                                : "bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500"
+                                                : "bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 lg:hidden"
                                                 }`}
                                         >
                                             <Icon className="w-5 h-5" />
@@ -245,7 +245,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                             </div>
 
                                             {/* Key Capabilities Pills Grid - displaying complete text without truncation */}
-                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                                            <div className="grid grid-cols-1 xl:grid-cols-3 gap-2.5 pt-2">
                                                 {stage.keyActions.map((action, i) => (
                                                     <div
                                                         key={i}
@@ -259,8 +259,8 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                         </div>
                                     ) : (
                                         /* Collapsed Preview in Inactive State */
-                                        <div className="my-auto hidden md:block">
-                                            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-wider line-clamp-2">
+                                        <div className="my-auto hidden xl:block">
+                                            <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug break-words line-clamp-3">
                                                 {stage.tagline}
                                             </div>
                                             <div className="mt-4 text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -272,7 +272,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
 
                                     {/* Pillar Footer Bar - Active Stage badge removed */}
                                     {!isActive && (
-                                        <div className="mt-4 flex items-center justify-end text-[10px] font-mono text-slate-400 dark:text-slate-500 md:hidden pt-2 border-t border-slate-200/50 dark:border-white/[0.04]">
+                                        <div className="mt-4 flex items-center justify-end text-[10px] font-mono text-slate-400 dark:text-slate-500 lg:hidden pt-2 border-t border-slate-200/50 dark:border-white/[0.04]">
                                             Tap to view
                                         </div>
                                     )}

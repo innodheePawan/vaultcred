@@ -1,12 +1,13 @@
 import { auth } from '@/lib/auth';
 import { getDashboardStats } from '@/lib/actions/dashboard';
 import DashboardGrid from '@/components/dashboard/DashboardGrid';
-import { redirect } from 'next/navigation';
+import ForceLogout from '@/components/auth/ForceLogout';
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
 
 export default async function DashboardPage() {
   const session = await auth();
-  if (!session?.user?.id) redirect('/login');
+  // Middleware sends /login back here while the cookie is still there, so redirecting would loop
+  if (!session?.user?.id) return <ForceLogout />;
 
   const stats = await getDashboardStats();
 

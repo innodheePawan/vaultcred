@@ -238,6 +238,6 @@ export async function syncDatabaseAction() {
         return { error: 'Unauthorized' };
     }
 
-    const { syncDatabase } = await import('@/lib/actions/setup');
+    const { runDatabaseSync: syncDatabase } = await import('@/lib/db-sync');
     return syncDatabase();
 }

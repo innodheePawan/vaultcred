@@ -19,14 +19,15 @@ interface SlotDefinition {
 const SLOTS: SlotDefinition[] = [
     { id: "Govern", letter: "G", title: "Govern" },
     { id: "Update", letter: "U", title: "Update" },
-    { id: "Exchange", letter: "E", title: "Exchange" },
-    { id: "Store", letter: "S", title: "Store" },
-    { id: "Secure", letter: "S", title: "Secure" },
+    { id: "Exchange", letter: "A", title: "Access" },
+    { id: "Store", letter: "R", title: "Retain" },
+    { id: "Secure", letter: "D", title: "Defend" },
 ];
 
 /**
  * Lightweight stage indicator tag for Use Cases & Platform Features.
- * Accurately maps the 5 operational lifecycle stages (Govern, Update, Exchange, Store, Secure).
+ * Maps the 5 G.U.A.R.D. lifecycle stages (Govern, Update, Access, Retain, Defend).
+ * Stage ids keep their original names (Exchange, Store, Secure) so page data is unchanged.
  */
 export function GuessStageBadge({
     stages = [],
@@ -36,14 +37,14 @@ export function GuessStageBadge({
 
     const isSlotActive = (slot: SlotDefinition): boolean => {
         // Direct string match against full title (e.g. "Govern", "Store", "Secure")
-        if (stages.some((s) => s.toLowerCase() === slot.title.toLowerCase())) {
+        if (stages.some((s) => s.toLowerCase() === slot.id.toLowerCase() || s.toLowerCase() === slot.title.toLowerCase())) {
             return true;
         }
 
         // Direct match on short code for non-ambiguous stages
         if (slot.letter === "G" && stages.includes("G")) return true;
         if (slot.letter === "U" && stages.includes("U")) return true;
-        if (slot.letter === "E" && stages.includes("E")) return true;
+        if (slot.id === "Exchange" && stages.includes("E")) return true;
 
         // Fallback for short code "S":
         // If "S" is in stages without explicit "Store" or "Secure", check emphasis or fallback
@@ -53,10 +54,10 @@ export function GuessStageBadge({
 
             // If no explicit Store/Secure, default behavior based on emphasis
             if (!hasExplicitStore && !hasExplicitSecure) {
-                if (slot.title === "Secure" && emphasis.some((e) => e.toLowerCase() === "secure")) {
+                if (slot.id === "Secure" && emphasis.some((e) => e.toLowerCase() === "secure")) {
                     return true;
                 }
-                if (slot.title === "Store" && emphasis.some((e) => e.toLowerCase() === "store")) {
+                if (slot.id === "Store" && emphasis.some((e) => e.toLowerCase() === "store")) {
                     return true;
                 }
             }
@@ -66,7 +67,7 @@ export function GuessStageBadge({
     };
 
     const isSlotEmphasized = (slot: SlotDefinition): boolean => {
-        return emphasis.some((e) => e.toLowerCase() === slot.title.toLowerCase());
+        return emphasis.some((e) => e.toLowerCase() === slot.id.toLowerCase() || e.toLowerCase() === slot.title.toLowerCase());
     };
 
     const activeStageTitles = SLOTS.filter(isSlotActive).map((s) => s.title);
@@ -78,8 +79,8 @@ export function GuessStageBadge({
                 compact ? "" : ""
             }`}
         >
-            <span className="text-[8px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-1.5 border-r border-slate-200 dark:border-white/[0.07]">
-                GUESS
+            <span className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-1.5 border-r border-slate-200 dark:border-white/[0.07]">
+                GUARD
             </span>
 
             <div className="flex items-center gap-[3px]">

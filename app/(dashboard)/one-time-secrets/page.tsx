@@ -25,7 +25,7 @@ type Secret = {
     createdAt: Date;
     sharedVia: string;
     recipientEmail: string | null;
-    token: string;
+    token: string | null; // only set for secrets you created
     createdBy: {
         name: string | null;
         email: string;
@@ -181,13 +181,15 @@ export default function OneTimeSecretsPage() {
                                             <div className="flex items-center justify-end gap-2">
                                                 {secret.status === 'ACTIVE' && (
                                                     <>
-                                                        <button
-                                                            onClick={() => copyLink(secret.token)}
-                                                            className="p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
-                                                            title="Copy Link"
-                                                        >
-                                                            <Copy className="w-4 h-4" />
-                                                        </button>
+                                                        {secret.token && (
+                                                            <button
+                                                                onClick={() => copyLink(secret.token!)}
+                                                                className="p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                                                                title="Copy Link"
+                                                            >
+                                                                <Copy className="w-4 h-4" />
+                                                            </button>
+                                                        )}
                                                         <button
                                                             onClick={() => handleRevoke(secret.id)}
                                                             className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
@@ -255,14 +257,16 @@ export default function OneTimeSecretsPage() {
                                     </span>
                                     {secret.status === 'ACTIVE' && (
                                         <div className="flex gap-2">
-                                            <button
-                                                onClick={() => copyLink(secret.token)}
-                                                className="px-2.5 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded border border-indigo-200 dark:border-indigo-800 flex items-center gap-1"
-                                                title="Copy Link"
-                                            >
-                                                <Copy className="w-3.5 h-3.5" />
-                                                Copy
-                                            </button>
+                                            {secret.token && (
+                                                <button
+                                                    onClick={() => copyLink(secret.token!)}
+                                                    className="px-2.5 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded border border-indigo-200 dark:border-indigo-800 flex items-center gap-1"
+                                                    title="Copy Link"
+                                                >
+                                                    <Copy className="w-3.5 h-3.5" />
+                                                    Copy
+                                                </button>
+                                            )}
                                             <button
                                                 onClick={() => handleRevoke(secret.id)}
                                                 className="px-2.5 py-1.5 text-xs font-semibold text-red-605 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded border border-red-200 dark:border-red-800 flex items-center gap-1"

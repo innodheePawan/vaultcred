@@ -132,7 +132,7 @@ export default function UserTable({ users, invites, groups, credentials, inviteU
                 <div className="w-full sm:w-auto">
                     {/* Only show Invite button if authorized (System Admin or Scoped Admin) */}
                     {inviteUserAction && (canInvite || isSystemAdmin) && (
-                        <InviteUserDialog groups={groups} credentials={credentials} action={inviteUserAction} />
+                        <InviteUserDialog groups={groups} credentials={credentials} action={inviteUserAction} isSystemAdmin={isSystemAdmin} />
                     )}
                 </div>
             </div>
