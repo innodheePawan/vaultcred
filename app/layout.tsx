@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://getcredsecure.com/og-image.png",
+        url: "https://getcredsecure.com/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "CredSecure — Operational Credential Governance Platform",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://getcredsecure.com/og-image.png"],
+    images: ["https://getcredsecure.com/og-image.png?v=2"],
   },
 };
 
