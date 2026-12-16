@@ -63,7 +63,7 @@ export function constructMetadata({
       type: "website",
       images: [
         {
-          url: "https://getcredsecure.com/og-image.png",
+          url: "https://getcredsecure.com/og-image.png?v=2",
           width: 1200,
           height: 630,
           alt: "CredSecure — Operational Credential Governance Platform",
@@ -74,7 +74,7 @@ export function constructMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: metaDescription,
-      images: ["https://getcredsecure.com/og-image.png"],
+      images: ["https://getcredsecure.com/og-image.png?v=2"],
     },
     ...(shouldNoIndex && {
       robots: {
