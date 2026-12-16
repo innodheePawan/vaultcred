@@ -45,7 +45,7 @@ const guessStages: GuessStage[] = [
         letter: "U",
         title: "Update",
         tagline: "Keep credential information current and maintain change history",
-        description: "Manage credential updates and maintain version history in one place. Track what changed, when it changed, and keep credentials current across your operations.",
+        description: "Manage credential updates and keep every update versioned and logged in one place. See who changed a credential and when, and keep credentials current across your operations.",
         keyActions: ["Version tracking", "Change history", "Lifecycle visibility"],
         accentColor: "text-blue-600 dark:text-blue-400",
         bgLight: "bg-blue-500/10 dark:bg-blue-500/15",

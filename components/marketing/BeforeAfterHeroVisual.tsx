@@ -136,7 +136,7 @@ export function BeforeAfterHeroVisual() {
                             </div>
                             {[
                                 { answer: "Controlled Access", detail: "Role-Based Access" },
-                                { answer: "Version History", detail: "Single Source of Truth" },
+                                { answer: "Versioned & Logged", detail: "Single Source of Truth" },
                                 { answer: "Expiry Tracking", detail: "Automated Alerts" },
                                 { answer: "Complete Audit Trail", detail: "Every Change Recorded" },
                             ].map((ans, idx) => (

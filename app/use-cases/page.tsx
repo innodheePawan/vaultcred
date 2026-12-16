@@ -45,7 +45,7 @@ export default async function UseCasesPage() {
                 "Expiry & Lifecycle Risk: Credentials may approach expiry without sufficient operational visibility, potentially affecting integrations.",
                 "Limited Traceability: Changes and access activity may be difficult to correlate across the credential lifecycle.",
             ],
-            solution: "CredSecure provides a governed location for managing SAP-related credentials with ownership, environment and category context. Administrators can control access using roles and scopes, monitor credential lifecycle and expiry, maintain version history, and trace credential activity through centralized audit records.",
+            solution: "CredSecure provides a governed location for managing SAP-related credentials with ownership, environment and category context. Administrators can control access using roles and scopes, monitor credential lifecycle and expiry, track credential versions, and trace credential activity through centralized audit records.",
             beforeAfterData: {
                 traditional: {
                     flow: ["SAP Systems / Integrations", "Multiple Teams", "Shared Credential Stores", "Manual Tracking"],
@@ -70,7 +70,7 @@ export default async function UseCasesPage() {
                 { step: "Assign Ownership", desc: "Associate the credential with the responsible team or operational owner." },
                 { step: "Govern Access", desc: "Apply role- and scope-based access rules for authorized users." },
                 { step: "Monitor Lifecycle", desc: "Track status, expiry and relevant credential lifecycle information." },
-                { step: "Manage Changes", desc: "Maintain credential updates and version history through CredSecure." },
+                { step: "Manage Changes", desc: "Maintain credential updates with versioning and an audit trail of who changed which credential and when, through CredSecure." },
                 { step: "Audit", desc: "Review access and change activity through centralized audit records." },
             ],
             outcomeHeadline: "Know which SAP credentials exist, who owns them, who can access them, and when they need attention.",
