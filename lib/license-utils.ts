@@ -1,5 +1,6 @@
 import { createHmac } from 'crypto';
 import * as openpgp from 'openpgp';
+import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 import { headers } from 'next/headers';
 
 /**
@@ -55,7 +56,9 @@ export async function verifyLicenseServerSignature(signatureArmored: string, pay
         const verificationResult = await openpgp.verify({
             message,
             signature,
-            verificationKeys: publicKey
+            verificationKeys: publicKey,
+            // Allow up to 5 minutes of clock skew for signatures dated in the future
+            date: new Date(Date.now() + 5 * 60 * 1000)
         });
 
         const { verified, keyID } = verificationResult.signatures[0];
@@ -64,16 +67,64 @@ export async function verifyLicenseServerSignature(signatureArmored: string, pay
             return true;
         } catch (e: any) {
             console.error("OpenPGP Verification Exception:", e.message);
-            // Allow minor clock skew (up to 5 minutes) by ignoring 'Signature was created in the future' errors if that is the only reason.
-            if (e.message && e.message.includes('future') && e.message.includes('time')) {
-                console.warn("Ignoring openpgp.js future clock skew exception.");
-                return true;
-            }
             return false;
         }
     } catch (error: any) {
         console.error("OpenPGP Parsing Exception:", error.message);
         return false;
+    }
+}
+
+/**
+ * Verifies an ML-DSA-65 signature (base64) over the exact payload string.
+ * @param publicKeyBase64 The ML-DSA-65 public key, base64 encoded.
+ */
+export function verifyMlDsaSignature(signatureBase64: string, payloadString: string, publicKeyBase64: string): boolean {
+    try {
+        return ml_dsa65.verify(
+            new Uint8Array(Buffer.from(signatureBase64, 'base64')),
+            new TextEncoder().encode(payloadString),
+            new Uint8Array(Buffer.from(publicKeyBase64, 'base64'))
+        );
+    } catch (error: any) {
+        console.error("ML-DSA Verification Exception:", error.message);
+        return false;
+    }
+}
+
+export interface LicenseV2Data {
+    licenseId: string;
+    domain: string;
+    validityTill: string;
+    gracePeriodDays: number;
+    activeUsers: number;
+    issuedAt: string;
+}
+
+/**
+ * Parses a licence format 2 payload. Returns null if it is not a well-formed format 2 licence.
+ * Only call this on a payload whose signatures have been verified.
+ */
+export function parseLicenseV2Payload(payload: string): LicenseV2Data | null {
+    try {
+        const p = JSON.parse(payload);
+        if (p?.format !== 'credsecure-license-v2' ||
+            typeof p.licenseId !== 'string' || typeof p.domain !== 'string' || !p.domain ||
+            typeof p.validityTill !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.validityTill) ||
+            !Number.isInteger(p.gracePeriodDays) || !Number.isInteger(p.activeUsers) ||
+            typeof p.issuedAt !== 'string') {
+            return null;
+        }
+        return {
+            licenseId: p.licenseId,
+            domain: p.domain,
+            validityTill: p.validityTill,
+            gracePeriodDays: p.gracePeriodDays,
+            activeUsers: p.activeUsers,
+            issuedAt: p.issuedAt,
+        };
+    } catch {
+        return null;
     }
 }
 
