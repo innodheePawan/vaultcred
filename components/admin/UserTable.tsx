@@ -57,7 +57,7 @@ const getGroupColor = (name: string) => {
     return GROUP_COLORS[index];
 };
 
-export default function UserTable({ users, invites, groups, credentials, inviteUserAction, isSystemAdmin, canInvite, currentUserId, currentUserRole }: any) {
+export default function UserTable({ users, invites, groups, credentials, inviteUserAction, isSystemAdmin, canInvite, currentUserId, currentUserRole, sso }: any) {
     const router = useRouter();
     const [search, setSearch] = useState('');
     const [editingUser, setEditingUser] = useState<any>(null);
@@ -132,7 +132,7 @@ export default function UserTable({ users, invites, groups, credentials, inviteU
                 <div className="w-full sm:w-auto">
                     {/* Only show Invite button if authorized (System Admin or Scoped Admin) */}
                     {inviteUserAction && (canInvite || isSystemAdmin) && (
-                        <InviteUserDialog groups={groups} credentials={credentials} action={inviteUserAction} isSystemAdmin={isSystemAdmin} />
+                        <InviteUserDialog groups={groups} credentials={credentials} action={inviteUserAction} isSystemAdmin={isSystemAdmin} sso={sso} />
                     )}
                 </div>
             </div>
@@ -375,6 +375,7 @@ export default function UserTable({ users, invites, groups, credentials, inviteU
                     open={!!editingUser}
                     onOpenChange={(open: boolean) => !open && setEditingUser(null)}
                     currentUserId={currentUserId}
+                    sso={sso}
                 />
             )}
 

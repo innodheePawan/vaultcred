@@ -107,7 +107,7 @@ export async function authenticate(
     }
 }
 
-import { acceptInvite } from '@/lib/iam/invites';
+import { acceptInvite, inviteUsesSso, validateInvite } from '@/lib/iam/invites';
 
 // ... (authenticate remains same)
 
@@ -132,6 +132,12 @@ export async function registerUser(token: string, formData: FormData) {
     const isCaptchaVerified = formData.get('captcha_verified') === 'true';
     if (security.requiresCaptcha && !isCaptchaVerified) {
         return { error: 'Security challenge required.', requiresCaptcha: true };
+    }
+
+    // An SSO invite is completed by signing in at the identity provider (see beginSsoInvite), never here
+    const invite = await validateInvite(token);
+    if (invite && await inviteUsesSso(invite)) {
+        return { error: 'This invitation is completed by signing in with single sign-on.' };
     }
 
     if (!name || !password || password.length < 8) {
@@ -159,4 +165,27 @@ export async function registerUser(token: string, formData: FormData) {
         // Registration failed
         return { error: error.message || 'Registration failed' };
     }
+}
+
+/**
+ * SSO invite: keeps the invite and the entered name in a sealed, short-lived cookie and sends the
+ * browser to the identity provider. The account is created in the SSO callback, and only if the
+ * identity provider returns the invited email address (lib/sso/complete.ts).
+ */
+export async function beginSsoInvite(token: string, formData: FormData) {
+    const name = ((formData.get('name') as string | null) ?? '').trim();
+    if (!name) return { error: 'Please enter your full name.' };
+    if (name.length > 100) return { error: 'The name can be at most 100 characters.' };
+
+    const invite = await validateInvite(token);
+    if (!invite || !(await inviteUsesSso(invite))) {
+        return { error: 'This invite link is invalid, expired, or has already been used.' };
+    }
+
+    const { sealPayload, INVITE_COOKIE, INVITE_COOKIE_TTL_SECONDS, INVITE_COOKIE_OPTIONS } = await import('@/lib/sso/config');
+    const { cookies } = await import('next/headers');
+    (await cookies()).set(INVITE_COOKIE, sealPayload({ token, name }, INVITE_COOKIE_TTL_SECONDS), {
+        ...INVITE_COOKIE_OPTIONS, maxAge: INVITE_COOKIE_TTL_SECONDS,
+    });
+    return { redirect: '/api/sso/start' };
 }

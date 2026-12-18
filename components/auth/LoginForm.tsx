@@ -4,18 +4,31 @@ import { useState, useTransition, useRef } from 'react';
 import { authenticate } from '@/lib/actions';
 import { preLoginCheck } from '@/lib/actions/auth-check';
 import { requestTwoFactorResetDuringLogin } from '@/lib/actions/two-factor';
-import { AlertCircle, Loader2, ArrowLeft, ShieldCheck, Mail, CheckCircle, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Loader2, ArrowLeft, ShieldCheck, Mail, CheckCircle, Eye, EyeOff, LogIn } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { SecurityChallenge } from './SecurityChallenge';
 
-export default function LoginForm() {
+const SSO_ERRORS: Record<string, string> = {
+    not_invited: 'There is no CredSecure account for this email. Ask an administrator for an invitation.',
+    inactive: 'Your account is inactive. Contact your administrator.',
+    expired: 'Your access has expired. Please contact your administrator to extend it.',
+    idp_denied: 'Sign-in was cancelled or refused by your identity provider.',
+    expired_request: 'The sign-in request expired. Please try again.',
+    invalid_response: 'The identity provider’s response could not be verified. Please try again or contact your administrator.',
+    idp_unreachable: 'The identity provider could not be reached. Please try again later.',
+    disabled: 'Single sign-on is not enabled.',
+    password_user: 'Your account signs in with email and password. Use the form below.',
+    invite_invalid: 'This invitation is invalid, expired, or has already been used.',
+};
+
+export default function LoginForm({ sso, ssoError }: { sso?: { enabled: boolean; displayName: string }; ssoError?: string } = {}) {
     const router = useRouter();
     const [step, setStep] = useState<'credentials' | '2fa'>('credentials');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [twoFactorCode, setTwoFactorCode] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(ssoError ? (SSO_ERRORS[ssoError] ?? 'Single sign-on failed. Please try again.') : null);
     const [showCaptcha, setShowCaptcha] = useState(false);
     const [captchaVerified, setCaptchaVerified] = useState(false);
     const [isPending, startTransition] = useTransition();
@@ -150,6 +163,25 @@ export default function LoginForm() {
 
     return (
         <>
+            {step === 'credentials' && sso?.enabled && (
+                <div className="mb-8">
+                    <a
+                        href="/api/sso/start"
+                        className="flex w-full items-center justify-center gap-2 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all active:scale-[0.98]"
+                    >
+                        <LogIn className="w-4 h-4" /> Sign in with {sso.displayName}
+                    </a>
+                    <div className="relative mt-8">
+                        <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                            <div className="w-full border-t border-gray-200 dark:border-gray-700" />
+                        </div>
+                        <p className="relative flex justify-center text-xs">
+                            <span className="bg-gray-50 dark:bg-gray-900 px-2 text-gray-500 dark:text-gray-400">Or sign in with email and password</span>
+                        </p>
+                    </div>
+                </div>
+            )}
+
             {step === 'credentials' && (
                 <form onSubmit={handleCredentialsSubmit} className="space-y-6">
                     <div>

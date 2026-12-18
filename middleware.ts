@@ -28,7 +28,8 @@ const authHandler = auth((req) => {
     const user = req.auth?.user as any;
 
     // Use optional chaining and defaults to avoid undefined issues in middleware
-    const twoFactorEnabled = user?.twoFactorEnabled ?? false;
+    // Single sign-on sessions rely on the identity provider's MFA, so they skip the app's TOTP setup
+    const twoFactorEnabled = (user?.twoFactorEnabled ?? false) || user?.sso === true;
     const isExternal = user?.isExternal ?? false;
 
     const isRoot = path === '/';

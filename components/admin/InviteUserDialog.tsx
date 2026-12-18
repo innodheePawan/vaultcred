@@ -13,7 +13,7 @@ import {
 import { Plus } from 'lucide-react';
 import InviteUserForm from '@/components/admin/InviteUserForm';
 
-export default function InviteUserDialog({ groups, credentials, action, isSystemAdmin }: { groups: any[], credentials: any[], action: any, isSystemAdmin: boolean }) {
+export default function InviteUserDialog({ groups, credentials, action, isSystemAdmin, sso }: { groups: any[], credentials: any[], action: any, isSystemAdmin: boolean, sso?: { enabled: boolean; displayName: string } }) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -32,7 +32,7 @@ export default function InviteUserDialog({ groups, credentials, action, isSystem
                     </DialogDescription>
                 </DialogHeader>
                 <div className="mt-4">
-                    <InviteUserForm groups={groups} credentials={credentials} action={action} isSystemAdmin={isSystemAdmin} />
+                    <InviteUserForm groups={groups} credentials={credentials} action={action} isSystemAdmin={isSystemAdmin} sso={sso} />
                 </div>
             </DialogContent>
         </Dialog>

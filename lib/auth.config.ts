@@ -106,6 +106,8 @@ export const authConfig = {
                 token.accessExpiresAt = (user as any).accessExpiresAt || null;
                 token.vendorName = (user as any).vendorName || null;
                 token.externalAccessType = (user as any).externalAccessType || null;
+                // Signed in through the identity provider: MFA is the IdP's job, not the app's TOTP
+                token.sso = (user as any).sso === true;
                 token.lastActivity = now; // Initialize heartbeat on login
             } else if (trigger === "update" && session) {
                 // Client-side session override
@@ -205,6 +207,7 @@ export const authConfig = {
                 session.user.externalAccessType = token.externalAccessType as string | null;
                 // @ts-ignore
                 session.user.isActive = token.isActive as boolean | undefined;
+                session.user.sso = token.sso === true;
                 // @ts-ignore
                 session.user.rbac = token.rbac;
             }

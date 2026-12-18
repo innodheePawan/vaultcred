@@ -34,6 +34,9 @@ model User {
   twoFactorSecret      String?   @map("two_factor_secret") @db.Text
   twoFactorEnabled     Boolean   @default(false) @map("two_factor_enabled")
 
+  // How this user signs in while single sign-on is enabled: PASSWORD (password + TOTP) or SSO
+  loginMethod          String    @default("PASSWORD") @map("login_method")
+
   // External Vendor Fields
   isExternal           Boolean   @default(false) @map("is_external")
   vendorName           String?   @map("vendor_name")
@@ -112,6 +115,9 @@ model Invite {
   externalAccessType   String?   @map("external_access_type") // e.g., 'API', 'PORTAL'
   accessExpiresAt      DateTime? @map("access_expires_at")
   targetCredentialIds  String?   @map("target_credential_ids") @db.Text
+
+  // Login method the invited user gets: PASSWORD or SSO
+  loginMethod          String    @default("PASSWORD") @map("login_method")
 
   @@map("user_invites")
 }
@@ -465,6 +471,30 @@ model SystemSettings {
   lastAlertEvaluationAt DateTime? @map("last_alert_evaluation_at")
 
   @@map("system_settings")
+}
+
+// Single sign-on (one row, id = 1). Only a SUPER_ADMIN can change it.
+// When enabled, User.loginMethod decides how each user signs in; SUPER_ADMIN may always use a password.
+model SsoConfiguration {
+  id           Int      @id @default(1)
+  enabled      Boolean  @default(false)
+  protocol     String   @default("OIDC") // OIDC | SAML
+  displayName  String   @default("Single Sign-On") @map("display_name") // label on the login button
+
+  // OIDC
+  oidcIssuer       String? @map("oidc_issuer") @db.Text
+  oidcClientId     String? @map("oidc_client_id") @db.Text
+  oidcClientSecret String? @map("oidc_client_secret") @db.Text // AES-256-GCM encrypted (lib/crypto)
+
+  // SAML (CredSecure is the service provider)
+  samlEntryPoint String? @map("saml_entry_point") @db.Text // IdP single sign-on URL
+  samlIdpIssuer  String? @map("saml_idp_issuer") @db.Text  // IdP entity ID (optional check)
+  samlIdpCert    String? @map("saml_idp_cert") @db.Text    // IdP signing certificate (PEM)
+
+  updatedAt DateTime @updatedAt @map("updated_on")
+  updatedBy String?  @map("updated_by")
+
+  @@map("sso_configuration")
 }
 
 model PasswordResetToken {

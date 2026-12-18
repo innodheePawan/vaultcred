@@ -25,7 +25,8 @@ export async function createInvite(
     externalAccessType: string | null = null,
     accessExpiresAt: Date | null = null,
     vendorName: string | null = null,
-    targetCredentialIds: string[] = []
+    targetCredentialIds: string[] = [],
+    loginMethod: 'PASSWORD' | 'SSO' = 'PASSWORD'
 ) {
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({ where: { email } });
@@ -67,7 +68,8 @@ export async function createInvite(
             externalAccessType,
             accessExpiresAt,
             vendorName,
-            targetCredentialIds: targetCredentialIds.length > 0 ? targetCredentialIds.join(',') : null
+            targetCredentialIds: targetCredentialIds.length > 0 ? targetCredentialIds.join(',') : null,
+            loginMethod
         } as any
     });
 
@@ -106,13 +108,26 @@ export async function validateInvite(token: string) {
 }
 
 /**
- * Accepts an invite, creates the user, and assigns groups.
+ * True when the invited person will sign in with SSO, so registration needs no password.
+ * Falls back to the password flow if single sign-on has been switched off since the invite.
  */
-export async function acceptInvite(token: string, name: string, passwordPlain: string) {
+export async function inviteUsesSso(invite: { loginMethod?: string | null }) {
+    if (invite.loginMethod !== 'SSO') return false;
+    const { getSsoConfig } = await import('@/lib/sso/config');
+    return !!(await getSsoConfig())?.enabled;
+}
+
+/**
+ * Accepts an invite, creates the user, and assigns groups.
+ * `passwordPlain` is null only for an SSO invite (see inviteUsesSso).
+ */
+export async function acceptInvite(token: string, name: string, passwordPlain: string | null) {
     const invite = await validateInvite(token);
     if (!invite) throw new Error('Invalid or expired invite');
 
-    const hashedPassword = await hashPassword(passwordPlain);
+    const usesSso = await inviteUsesSso(invite);
+    if (!usesSso && !passwordPlain) throw new Error('A password is required.');
+    const hashedPassword = usesSso ? null : await hashPassword(passwordPlain!);
 
     // --- License Limit Check ---
     const { getLicenseState } = await import('@/lib/license-enforcement');
@@ -145,6 +160,7 @@ export async function acceptInvite(token: string, name: string, passwordPlain: s
                 email: invite.email,
                 name,
                 passwordHash: hashedPassword,
+                loginMethod: usesSso ? 'SSO' : 'PASSWORD',
                 status: 'ACTIVE',
                 role: finalRole,
                 inviteToken: token, // Link for audit

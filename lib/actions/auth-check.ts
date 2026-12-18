@@ -6,6 +6,7 @@ import { getSecurityState, recordFailure, recordSuccess } from '@/lib/security';
 
 import { getClientIp } from '@/lib/utils/ip';
 import { logLoginActivity } from '@/lib/actions/login-activity';
+import { isPasswordLoginAllowed } from '@/lib/sso/config';
 
 /**
  * Pre-login check: validates credentials without creating a session.
@@ -89,6 +90,8 @@ export async function preLoginCheck(
                 twoFactorEnabled: true,
                 isExternal: true,
                 accessExpiresAt: true,
+                role: true,
+                loginMethod: true,
             },
         });
 
@@ -132,6 +135,20 @@ export async function preLoginCheck(
                 ipAddress: ip
             });
             return { error: 'Invalid email or password.' };
+        }
+
+        // Users whose login method is SSO must sign in through the identity provider
+        if (!(await isPasswordLoginAllowed(user))) {
+            await logLoginActivity({
+                email,
+                outcome: 'BLOCKED',
+                category: 'AUTHENTICATION',
+                reasonCode: 'AUTH_SSO_REQUIRED',
+                reasonMessage: 'Password sign-in refused: single sign-on is required.',
+                authMethod: 'CREDENTIALS',
+                ipAddress: ip
+            });
+            return { error: 'Your account uses single sign-on. Use the sign-in button above.' };
         }
 
         if (user.isExternal && user.accessExpiresAt && user.accessExpiresAt < new Date()) {

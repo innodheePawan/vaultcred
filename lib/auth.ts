@@ -11,6 +11,7 @@ import { logLoginActivity } from "@/lib/actions/login-activity";
 import { headers } from "next/headers";
 import { getSecurityState, recordFailure } from "@/lib/security";
 import { getClientIp } from "@/lib/utils/ip";
+import { isPasswordLoginAllowed, openPayload } from "@/lib/sso/config";
 
 // OTP instance for verification
 const otp = new OTP();
@@ -29,6 +30,7 @@ declare module "next-auth" {
             vendorName: string | null;
             externalAccessType: string | null;
             isActive?: boolean;
+            sso?: boolean;
             rbac?: {
                 featurePermissions: Record<string, string>;
                 allowedCategories: string[];
@@ -49,6 +51,7 @@ declare module "@auth/core/jwt" {
         vendorName: string | null;
         externalAccessType: string | null;
         isActive?: boolean;
+        sso?: boolean;
         rbac?: any;
     }
 }
@@ -150,6 +153,19 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
 
 
 
+                    // Users whose login method is SSO must sign in through the identity provider
+                    if (!(await isPasswordLoginAllowed(user))) {
+                        await logLoginActivity({
+                            email,
+                            outcome: 'BLOCKED',
+                            category: 'AUTHENTICATION',
+                            reasonCode: 'AUTH_SSO_REQUIRED',
+                            reasonMessage: 'Password sign-in refused: single sign-on is required.',
+                            authMethod: 'CREDENTIALS'
+                        });
+                        return null;
+                    }
+
                     // 2FA Verification
                     // @ts-ignore - Prisma types may be stale
                     if (user.twoFactorEnabled) {
@@ -225,6 +241,24 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
                 }
 
                 return null;
+            },
+        }),
+        // Completes a single sign-on login. The ticket is created by lib/sso/complete.ts after the
+        // identity provider's answer has been verified, and is sealed with MASTER_KEY.
+        Credentials({
+            id: "sso",
+            name: "Single Sign-On",
+            credentials: { ticket: {} },
+            async authorize(credentials) {
+                const ticket = openPayload<{ uid: string; protocol: string }>((credentials as any)?.ticket);
+                if (!ticket?.uid) return null;
+                const user = await prisma.user.findUnique({ where: { id: ticket.uid } });
+                if (!user || user.status !== 'ACTIVE') return null;
+                return {
+                    ...user,
+                    sso: true,
+                    accessExpiresAt: user.accessExpiresAt?.toISOString() || null,
+                } as any;
             },
         }),
     ],

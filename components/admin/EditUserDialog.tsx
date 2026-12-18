@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { updateUser } from '@/lib/actions/admin';
 import { AlertCircle, Check } from 'lucide-react';
+import LoginMethodField from './LoginMethodField';
 import { useRouter } from 'next/navigation';
 
 const initialState: any = {
@@ -28,7 +29,7 @@ interface EditUserDialogProps {
 }
 
 
-export default function EditUserDialog({ user, groups, credentials, open, onOpenChange, currentUserId }: any) {
+export default function EditUserDialog({ user, groups, credentials, open, onOpenChange, currentUserId, sso }: any) {
     const router = useRouter();
     const [state, formAction, isPending] = useActionState(
         async (prev: any, formData: FormData) => {
@@ -39,6 +40,7 @@ export default function EditUserDialog({ user, groups, credentials, open, onOpen
 
     const isExternal = user.isExternal;
     const isSelfEdit = user.id === currentUserId;
+    const [loginMethod, setLoginMethod] = useState<'PASSWORD' | 'SSO'>(user.loginMethod === 'SSO' && !user.isExternal ? 'SSO' : 'PASSWORD');
 
     // Initial values for Internal Users (Group Based)
     const assignedGroupIds = user.userGroups?.map((ug: any) => ug.groupId) || [];
@@ -53,7 +55,7 @@ export default function EditUserDialog({ user, groups, credentials, open, onOpen
     const initialCats = isExternal ? externalCats : (internalMapping?.scopedCategories ? internalMapping.scopedCategories.split(',') : []);
     const initialEnvs = isExternal ? externalEnvs : (internalMapping?.scopedEnvironments ? internalMapping.scopedEnvironments.split(',') : []);
 
-    const isSuper = user.role === 'SUPER_ADMIN' || user.role === 'ADMIN';
+    const isSuper = user.role === 'SUPER_ADMIN';
     const [roleCategory, setRoleCategory] = useState<'SUPER_ADMIN' | 'SCOPED'>(isSuper ? 'SUPER_ADMIN' : 'SCOPED');
     const [scopedRole, setScopedRole] = useState<string>(!isSuper && user.role ? user.role : 'USER');
 
@@ -115,6 +117,10 @@ export default function EditUserDialog({ user, groups, credentials, open, onOpen
                             </select>
                         </div>
                     </div>
+
+                    {sso?.enabled && !isSelfEdit && (
+                        <LoginMethodField value={loginMethod} onChange={setLoginMethod} ssoLabel={sso.displayName} locked={isExternal} />
+                    )}
 
                     {isSelfEdit && (
                         <div className="rounded-md bg-yellow-50 p-4 border border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
@@ -363,6 +369,7 @@ export default function EditUserDialog({ user, groups, credentials, open, onOpen
                                             disabled={isSelfEdit}
                                             className="w-full text-black p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 disabled:opacity-50"
                                         >
+                                            {user.role === 'ADMIN' && <option value="ADMIN">Admin</option>}
                                             <option value="SCOPED_ADMIN">Administrator</option>
                                             <option value="USER">User</option>
                                             <option value="VIEWER">Viewer</option>

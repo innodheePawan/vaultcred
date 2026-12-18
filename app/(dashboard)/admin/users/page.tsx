@@ -3,6 +3,7 @@ import { getSafeUserContext, canAccess } from '@/lib/iam/permissions';
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import UserTable from '@/components/admin/UserTable';
+import { getPublicSsoStatus } from '@/lib/sso/config';
 
 export default async function UserManagementPage(props: {
     searchParams: Promise<{ page?: string; limit?: string }>;
@@ -18,6 +19,7 @@ export default async function UserManagementPage(props: {
     const { users, invites, isSystemAdmin, canInvite, currentUserRole } = await getUsersAndInvites(pageNum, limitNum);
     const groups = await getAllGroups();
     const credentials = await getAllCredentialsSummary();
+    const sso = await getPublicSsoStatus();
 
     return (
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -42,6 +44,7 @@ export default async function UserManagementPage(props: {
                 canInvite={canInvite}
                 currentUserId={session?.user?.id}
                 currentUserRole={currentUserRole}
+                sso={sso}
             />
         </div>
     );
