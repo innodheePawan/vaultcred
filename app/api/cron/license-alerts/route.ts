@@ -107,7 +107,7 @@ export async function GET(request: Request) {
 
         // Fetch superusers
         const superUsers = await prisma.user.findMany({
-            where: { role: 'ADMIN', status: 'ACTIVE' },
+            where: { role: { in: ['ADMIN', 'SUPER_ADMIN'] }, status: 'ACTIVE' },
             select: { email: true, name: true }
         });
 
