@@ -8,6 +8,7 @@ import { canActOnCredential, isAdminRole, isInCredentialScope } from '@/lib/iam/
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { clearRateLimit } from '@/lib/rate-limit';
+import { getSsoConfig, normalizeLoginMethod } from '@/lib/sso/config';
 
 // Full admins manage every user. Everyone else who can manage users (Scoped
 // Admins) may only hand out access they hold themselves.
@@ -65,6 +66,7 @@ export async function getUsersAndInvites(page = 1, limit = 10) {
             createdAt: true,
             lastLogin: true,
             twoFactorEnabled: true,
+            loginMethod: true,
             // External Vendor Fields
             isExternal: true,
             vendorName: true,
@@ -179,6 +181,11 @@ export async function inviteUser(prevState: any, formData: FormData) {
     const systemRole = formData.get('systemRole') as string; // 'SUPER_ADMIN' | 'ADMIN' | 'USER' | 'AUDITOR' | 'VIEWER'
 
     const isExternal = formData.get('isExternal') === 'on';
+    // External vendors always sign in with email and password
+    const loginMethod = isExternal ? 'PASSWORD' : normalizeLoginMethod(formData.get('loginMethod'));
+    if (loginMethod === 'SSO' && !(await getSsoConfig())?.enabled) {
+        return { error: 'Single sign-on is not enabled, so this user must use a password.' };
+    }
     // External vendors are always plain users (same rule as updateUser).
     let role = isExternal ? 'USER' : (systemRole || 'USER');
 
@@ -262,7 +269,8 @@ export async function inviteUser(prevState: any, formData: FormData) {
             externalAccessType,
             accessExpiresAt,
             vendorName,
-            credentialIds
+            credentialIds,
+            loginMethod
         );
 
         const { isSmtpConfigured } = await import('@/lib/email');
@@ -361,7 +369,7 @@ export async function updateUser(userId: string, formData: FormData) {
     try {
         const existingUser = await prisma.user.findUnique({
             where: { id: userId },
-            select: { isExternal: true, role: true, status: true, allowedCredentialIds: true }
+            select: { isExternal: true, role: true, status: true, allowedCredentialIds: true, loginMethod: true }
         });
 
         if (!existingUser) return { error: 'User not found' };
@@ -406,6 +414,19 @@ export async function updateUser(userId: string, formData: FormData) {
         }
 
         let updateData: any = { status };
+
+        // Login method: only sent when single sign-on is enabled (the field is hidden otherwise)
+        if (formData.has('loginMethod') || existingUser.isExternal) {
+            // External vendors always sign in with email and password
+            const loginMethod = existingUser.isExternal ? 'PASSWORD' : normalizeLoginMethod(formData.get('loginMethod'));
+            if (loginMethod !== existingUser.loginMethod) {
+                if (loginMethod === 'SSO' && !(await getSsoConfig())?.enabled) {
+                    return { error: 'Single sign-on is not enabled, so this user must use a password.' };
+                }
+                updateData.loginMethod = loginMethod;
+            }
+        }
+
         let groupsToAssign: { groupId: string; categories: string | null; environments: string | null }[] = [];
 
         if (existingUser.isExternal) {

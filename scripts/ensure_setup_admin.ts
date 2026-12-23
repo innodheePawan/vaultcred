@@ -14,6 +14,16 @@ if (!SETUP_ADMIN_PASSWORD || SETUP_ADMIN_PASSWORD.length < 12) {
     process.exit(1);
 }
 
+async function addToSuperAdminGroup(userId: string) {
+    const group = await prisma.userGroup.findUnique({ where: { name: 'Super Admin' } });
+    if (!group) return;
+    await prisma.userGroupMapping.upsert({
+        where: { userId_groupId: { userId, groupId: group.id } },
+        update: {},
+        create: { userId, groupId: group.id, assignedBy: 'SYSTEM' }
+    });
+}
+
 async function main() {
     console.log(`Checking for user: ${SETUP_ADMIN_EMAIL}...`);
 
@@ -22,32 +32,34 @@ async function main() {
     });
 
     if (existingUser) {
-        console.log('User already exists. Updating password and ensuring ADMIN role...');
+        console.log('User already exists. Updating password and ensuring SUPER_ADMIN role...');
         const hashedPassword = await hash(SETUP_ADMIN_PASSWORD!, 12);
 
-        await prisma.user.update({
+        const user = await prisma.user.update({
             where: { email: SETUP_ADMIN_EMAIL },
             data: {
                 passwordHash: hashedPassword,
-                role: 'ADMIN',
+                role: 'SUPER_ADMIN',
                 status: 'ACTIVE',
                 name: 'Setup Administrator'
             }
         });
+        await addToSuperAdminGroup(user.id);
         console.log('User updated successfully.');
     } else {
         console.log('User not found. Creating new Setup Admin...');
         const hashedPassword = await hash(SETUP_ADMIN_PASSWORD!, 12);
 
-        await prisma.user.create({
+        const user = await prisma.user.create({
             data: {
                 email: SETUP_ADMIN_EMAIL,
                 passwordHash: hashedPassword,
                 name: 'Setup Administrator',
-                role: 'ADMIN',
+                role: 'SUPER_ADMIN',
                 status: 'ACTIVE'
             }
         });
+        await addToSuperAdminGroup(user.id);
         console.log('User created successfully.');
     }
 }

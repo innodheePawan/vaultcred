@@ -4,6 +4,7 @@ import { getSystemSettings } from '@/lib/actions/settings';
 import LoginForm from '@/components/auth/LoginForm';
 import { getLicenseState } from '@/lib/license-enforcement';
 import Link from 'next/link';
+import { getPublicSsoStatus } from '@/lib/sso/config';
 
 export const metadata: Metadata = {
     title: 'Sign In',
@@ -17,13 +18,14 @@ export const metadata: Metadata = {
 export default async function LoginPage({
     searchParams,
 }: {
-    searchParams?: Promise<{ error?: string }>;
+    searchParams?: Promise<{ error?: string; sso_error?: string }>;
 }) {
     const resolvedParams = await searchParams;
     const errorParam = resolvedParams?.error;
     const isConfigError = errorParam === 'configuration';
 
     const settings = await getSystemSettings();
+    const sso = await getPublicSsoStatus();
     const logoUrl = settings?.logoUrl;
     const applicationName = settings?.applicationName || 'CredSecure';
 
@@ -114,7 +116,7 @@ export default async function LoginPage({
                     </div>
                 ) : (
                     <>
-                        <LoginForm />
+                        <LoginForm sso={sso} ssoError={resolvedParams?.sso_error} />
                         <p className="mt-10 text-center text-sm text-gray-500">
                             Received an invite code?{' '}
                             <a href="/invite" className="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">

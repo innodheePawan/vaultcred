@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { decrypt } from '@/lib/crypto';
-import { verifyLicenseServerSignature, resolveCurrentDomain } from '@/lib/license-utils';
-import { LICENCE_PUBLIC_KEY } from '@/lib/public-key';
+import { verifyLicenseServerSignature, verifyMlDsaSignature, parseLicenseV2Payload, resolveCurrentDomain } from '@/lib/license-utils';
+import { LICENCE_PUBLIC_KEY, LICENCE_MLDSA_PUBLIC_KEY } from '@/lib/public-key';
 
 export type LicenseState = 'UNACTIVATED' | 'COMPROMISED' | 'VALID' | 'GRACE' | 'LOCKED';
 
@@ -15,6 +15,7 @@ export interface LicenseInfo {
     signatureVerified?: boolean;
     installationDomain?: string;
     checkFailed?: boolean; // the database could not be read, so the state is unknown
+    licenseFormat?: 1 | 2; // 2 = signed with both PGP and ML-DSA, domain included in the signed data
 }
 
 // Global cache for Node.js runtime to ensure <200ms checks
@@ -109,11 +110,53 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
             }
         }
 
+        // Read the limits from the signed data, not from the separate rows, so editing a row has no effect
+        let signedValidityTill = validityTillStr;
+        let signedGraceDays = graceDaysStr;
+        let signedActiveUsers = activeUsersStr;
+        let signedDomain: string | undefined;
+        let licenseFormat: 1 | 2 = 1;
+
+        const v2Payload = data['LIC2_PAYLOAD'];
+        if (v2Payload) {
+            // Format 2: both signatures must be present and valid (row names stay <= 17 chars to fit reg_key once encrypted)
+            const v2PgpSig = data['LIC2_PGP_SIG'];
+            const v2MlDsaSig = data['LIC2_MLDSA_SIG'];
+            const pgpOk = !!v2PgpSig && (!LICENCE_PUBLIC_KEY || await verifyLicenseServerSignature(v2PgpSig, v2Payload, LICENCE_PUBLIC_KEY));
+            const mlDsaOk = !!v2MlDsaSig && (!LICENCE_MLDSA_PUBLIC_KEY || verifyMlDsaSignature(v2MlDsaSig, v2Payload, LICENCE_MLDSA_PUBLIC_KEY));
+            const v2 = pgpOk && mlDsaOk ? parseLicenseV2Payload(v2Payload) : null;
+            if (!v2) {
+                CACHED_LICENSE_INFO = { state: 'COMPROMISED' };
+                return CACHED_LICENSE_INFO;
+            }
+            signedValidityTill = v2.validityTill;
+            signedGraceDays = String(v2.gracePeriodDays);
+            signedActiveUsers = String(v2.activeUsers);
+            signedDomain = v2.domain;
+            licenseFormat = 2;
+        } else {
+            // Format 1: the signed RAW_PAYLOAD is the full reply or only its entitlements
+            try {
+                const parsed = JSON.parse(rawPayload);
+                const ent = parsed?.entitlements ?? parsed;
+                if (ent && /^\d{4}-\d{2}-\d{2}$/.test(String(ent.validityTill)) &&
+                    Number.isFinite(parseInt(ent.gracePeriodDays, 10)) && Number.isFinite(parseInt(ent.activeUsers, 10))) {
+                    signedValidityTill = String(ent.validityTill);
+                    signedGraceDays = String(ent.gracePeriodDays);
+                    signedActiveUsers = String(ent.activeUsers);
+                } else {
+                    console.warn('[License] Signed payload has no readable entitlements; using stored values.');
+                }
+            } catch {
+                console.warn('[License] Signed payload is not JSON; using stored values.');
+            }
+        }
+
         // Parse Dates - strictly using UTC to avoid local timezone drift
         // Assuming validityTillStr is in format YYYY-MM-DD
-        const validityTill = new Date(`${validityTillStr}T23:59:59Z`);
-        const gracePeriodDays = parseInt(graceDaysStr, 10);
-        const activeUsers = parseInt(activeUsersStr, 10);
+        const validityTill = new Date(`${signedValidityTill}T23:59:59Z`);
+        const gracePeriodDays = parseInt(signedGraceDays, 10);
+        const activeUsers = parseInt(signedActiveUsers, 10);
 
         const graceEnd = new Date(validityTill.getTime());
         graceEnd.setUTCDate(graceEnd.getUTCDate() + gracePeriodDays);
@@ -131,7 +174,8 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
         }
 
         // Perform domain validation only after existing license activation and signature verification have completed
-        let installationDomain = data['INSTALL_DOM'];
+        // Format 2 licences carry their domain in the signed data; format 1 uses the stored domain
+        let installationDomain = signedDomain ?? data['INSTALL_DOM'];
         const currentDomain = await resolveCurrentDomain();
 
         if (!installationDomain) {
@@ -180,7 +224,8 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
             activeUsers,
             rawPayload,
             signatureVerified: true,
-            installationDomain
+            installationDomain,
+            licenseFormat
         };
 
         // Log state transition if we had a previous state (requires audit log implementation later)

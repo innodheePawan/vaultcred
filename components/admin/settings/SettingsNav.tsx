@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Building, Mail, ShieldCheck, Database, Key, RefreshCw, Bell } from 'lucide-react';
+import { Building, Mail, ShieldCheck, Database, Key, RefreshCw, Bell, LogIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const tabs = [
@@ -19,6 +19,9 @@ export default function SettingsNav({ role }: { role?: string }) {
     const visibleTabs = [...tabs];
     if (role === 'ADMIN' || role === 'SUPER_ADMIN') {
         visibleTabs.push({ name: 'License', href: '/settings/license', icon: Key });
+    }
+    if (role === 'SUPER_ADMIN') {
+        visibleTabs.push({ name: 'Single Sign-On', href: '/settings/sso', icon: LogIn });
     }
 
     return (

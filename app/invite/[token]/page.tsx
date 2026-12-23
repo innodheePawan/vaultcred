@@ -1,12 +1,14 @@
-import { validateInvite } from '@/lib/iam/invites';
+import { inviteUsesSso, validateInvite } from '@/lib/iam/invites';
+import { getPublicSsoStatus } from '@/lib/sso/config';
 import { registerUser } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Shield } from 'lucide-react';
 import Link from 'next/link';
 // import RegisterForm from '@/components/auth/RegisterForm'; // Removed unused import
 
-export default async function InvitePage(props: { params: Promise<{ token: string }> }) {
+export default async function InvitePage(props: { params: Promise<{ token: string }>; searchParams?: Promise<{ sso_error?: string }> }) {
     const params = await props.params;
+    const ssoError = (await props.searchParams)?.sso_error;
     const token = params.token;
     const invite = await validateInvite(token);
 
@@ -33,6 +35,9 @@ export default async function InvitePage(props: { params: Promise<{ token: strin
             </div>
         );
     }
+
+    const usesSso = await inviteUsesSso(invite);
+    const ssoLabel = usesSso ? (await getPublicSsoStatus()).displayName : null;
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
@@ -65,7 +70,7 @@ export default async function InvitePage(props: { params: Promise<{ token: strin
                            Better to use a client component for the form to handle useActionState.
                        */}
                     </form>
-                    <RegisterInviteForm token={token} email={invite.email} />
+                    <RegisterInviteForm token={token} email={invite.email} ssoLabel={ssoLabel} ssoError={ssoError} />
                 </div>
             </div>
         </div>
