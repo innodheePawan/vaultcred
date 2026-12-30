@@ -59,3 +59,71 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Public website only: use more of the width on large external displays */
+@media (min-width: 1700px) {
+  html:has([data-marketing-site]) {
+    font-size: 112.5%;
+    --container-5xl: 76rem;
+    --container-6xl: 82rem;
+    --container-7xl: 88rem;
+  }
+}
+
+@media (min-width: 2400px) {
+  html:has([data-marketing-site]) {
+    font-size: 125%;
+    --container-5xl: 86rem;
+    --container-6xl: 93rem;
+    --container-7xl: 100rem;
+  }
+}
+
+/* Public website only: the hero slides up on load, later sections fade in as they are scrolled into view.
+   Browsers without scroll-driven animations, printouts and "reduce motion" users get the static page.
+   A parent with overflow: hidden stops the scroll effect; use overflow: clip instead. */
+@keyframes marketingReveal {
+  from { opacity: 0; transform: perspective(1200px) rotateX(-14deg) translateY(50px); }
+}
+
+@keyframes marketingHero {
+  from { transform: translateY(24px); }
+}
+
+/* 3D hero card (components/marketing/Tilt3D.tsx): sways gently at rest and follows the mouse */
+@keyframes marketingSway {
+  from { rotate: y -9deg; }
+  to { rotate: y 3deg; }
+}
+
+.tilt-3d {
+  perspective: 1100px;
+}
+
+.tilt-3d-card {
+  transform-style: preserve-3d;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tilt-3d-card {
+    transform: rotateX(var(--tilt-x, 3deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.3s ease-out;
+    animation: marketingSway 5s ease-in-out infinite alternate;
+  }
+
+  .tilt-3d:hover .tilt-3d-card {
+    animation-play-state: paused;
+  }
+
+  html:has([data-marketing-site]) main > section:first-of-type > * {
+    animation: marketingHero 0.6s ease-out;
+  }
+
+  @supports (animation-timeline: view()) {
+    html:has([data-marketing-site]) main section:not(section section, main > section:first-of-type) > * {
+      transform-origin: 50% 0;
+      animation: marketingReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;
+    }
+  }
+}

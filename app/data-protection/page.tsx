@@ -97,10 +97,8 @@ export default async function DataProtectionPage() {
                     <p>RI Elegance, Parappana Agrahara Main Rd, Sai Sree Layout, Parappana Agrahara,</p>
                     <p>Bengaluru, Karnataka 560100, India</p>
                     <p className="pt-2">
-                        Contact Email:{" "}
-                        <a href="mailto:customer-support@getcredsecure.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">
-                            customer-support@<wbr />getcredsecure.com
-                        </a>
+                        Contact:{" "}
+                        <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
                     </p>
                 </div>
             </section>

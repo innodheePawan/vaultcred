@@ -5,6 +5,7 @@ import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { FloatingCredentialWidget } from "@/components/shared/FloatingCredentialWidget";
 import { SecurityLayersVisual } from "@/components/marketing/SecurityLayersVisual";
+import { Tilt3D } from "@/components/marketing/Tilt3D";
 import { Button } from "@/components/ui/button";
 import {
     ArrowRight,
@@ -113,7 +114,7 @@ export default async function SecurityPage() {
 
                         {/* Right Column: Concentric Security Protection Layers Visual */}
                         <div className="lg:col-span-5">
-                            <SecurityLayersVisual />
+                            <Tilt3D><SecurityLayersVisual /></Tilt3D>
                         </div>
 
                     </div>

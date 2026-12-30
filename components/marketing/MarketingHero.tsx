@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { SmoothScrollAnchor } from "@/components/marketing/SmoothScrollAnchor";
+import { Tilt3D } from "@/components/marketing/Tilt3D";
 
 export type MarketingHeroProps = {
     eyebrow: {
@@ -112,7 +113,7 @@ export function MarketingHero({
 
                 {/* Right Column: Visual */}
                 <div className="lg:col-span-5">
-                    {visual}
+                    <Tilt3D>{visual}</Tilt3D>
                 </div>
             </div>
         </section>

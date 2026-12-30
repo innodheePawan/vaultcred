@@ -176,7 +176,7 @@ export default async function IntegrationsPage() {
                                 </div>
 
                                 <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
-                                    <Link href="/use-cases#application-credential-provisioning" className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 uppercase tracking-wider transition-colors">
+                                    <Link href="/use-cases/application-credential-provisioning" className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 uppercase tracking-wider transition-colors">
                                         See Application Provisioning Use Case <ChevronRight className="w-3.5 h-3.5" />
                                     </Link>
                                 </div>

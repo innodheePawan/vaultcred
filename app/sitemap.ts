@@ -5,8 +5,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Stable, accurate modification dates for release content
   // Prevents sitemap lastmod from changing on every HTTP request
-  const SITE_RELEASE_DATE = new Date("2026-09-06T10:00:00.000Z");
-  const LEGAL_UPDATE_DATE = new Date("2026-09-06T10:00:00.000Z");
+  // Update a page's date here when its content changes
+  const SITE_RELEASE_DATE = new Date("2026-12-07T10:00:00.000Z");
+  const GUIDES_DATE = new Date("2026-12-30T10:00:00.000Z");
+  const LEGAL_UPDATE_DATE = new Date("2026-09-11T10:00:00.000Z");
 
   const routes: Array<{
     path: string;
@@ -17,8 +19,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "", lastModified: SITE_RELEASE_DATE, changeFrequency: "weekly", priority: 1.0 },
     { path: "/platform", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
     { path: "/features", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
-    { path: "/integrations", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
-    { path: "/use-cases", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/integrations", lastModified: GUIDES_DATE, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/use-cases", lastModified: new Date("2026-12-16T10:00:00.000Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/use-cases/application-credential-provisioning", lastModified: GUIDES_DATE, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/what-is-credential-governance", lastModified: GUIDES_DATE, changeFrequency: "monthly", priority: 0.8 },
+    { path: "/guides/sap-credential-store-vs-credsecure", lastModified: GUIDES_DATE, changeFrequency: "monthly", priority: 0.8 },
     { path: "/security", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
     { path: "/contact-us", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },
     { path: "/request-demo", lastModified: SITE_RELEASE_DATE, changeFrequency: "monthly", priority: 0.8 },

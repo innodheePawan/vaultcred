@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, Linkedin } from "lucide-react";
+import { Phone, Linkedin } from "lucide-react";
 
 interface MarketingFooterProps {
     applicationName: string;
@@ -82,6 +82,30 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                             </li>
                             <li>
                                 <Link
+                                    href="/use-cases/application-credential-provisioning"
+                                    className="text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+                                >
+                                    Application Credentials
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/guides/what-is-credential-governance"
+                                    className="text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+                                >
+                                    Credential Governance Guide
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/guides/sap-credential-store-vs-credsecure"
+                                    className="text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+                                >
+                                    SAP Credential Store Guide
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
                                     href="/request-demo"
                                     className="text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
                                 >
@@ -97,18 +121,6 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                             Contact Us
                         </h4>
                         <ul className="space-y-3">
-                            <li className="flex items-start gap-2.5">
-                                <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-                                <div className="text-sm min-w-0">
-                                    <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Email</span>
-                                    <a
-                                        href="mailto:customer-support@getcredsecure.com"
-                                        className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium text-xs sm:text-[13px] xl:text-sm whitespace-nowrap block"
-                                    >
-                                        customer-support@getcredsecure.com
-                                    </a>
-                                </div>
-                            </li>
                             <li className="flex items-start gap-2.5">
                                 <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                                 <div className="text-sm">

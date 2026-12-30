@@ -4,6 +4,10 @@ import { NextResponse } from "next/server";
 
 const { auth } = NextAuth(authConfig);
 
+// Signed-in areas: signed-out visitors go to /login. Any other unlisted address gets a 404.
+// A new private page missing from this list stays unreachable when signed out, never exposed.
+const PRIVATE_AREAS = ['dashboard', 'credentials', 'admin', 'settings', 'one-time-secrets', 'profile', 'vendor', 'register', 'signout'];
+
 const authHandler = auth((req) => {
     const path = req.nextUrl.pathname;
     const isApi = path.startsWith('/api') || path.startsWith('/_next') || path.match(/\.(png|jpg|jpeg|gif|ico|svg|css|js|json|xml|txt)$/);
@@ -21,7 +25,7 @@ const authHandler = auth((req) => {
     const isShare = path.startsWith('/share');
     const isActivation = path.startsWith('/activation');
     const isPublicAuth = isLogin || isInvite || isForgotPassword || isResetPassword || isEnvValue_auth || isReconfigure2fa || isShare || isActivation;
-    const isMarketing = path.startsWith('/platform') || path.startsWith('/features') || path.startsWith('/integrations') || path.startsWith('/use-cases') || path.startsWith('/security') || path.startsWith('/request-demo') || path.startsWith('/contact-us') || path.startsWith('/privacy') || path.startsWith('/cookies') || path.startsWith('/data-protection') || path.startsWith('/responsible-disclosure') || path.startsWith('/subprocessors') || path.startsWith('/dpa') || path.startsWith('/terms');
+    const isMarketing = path.startsWith('/platform') || path.startsWith('/features') || path.startsWith('/integrations') || path.startsWith('/use-cases') || path.startsWith('/guides/') || path.startsWith('/security') || path.startsWith('/request-demo') || path.startsWith('/contact-us') || path.startsWith('/privacy') || path.startsWith('/cookies') || path.startsWith('/data-protection') || path.startsWith('/responsible-disclosure') || path.startsWith('/subprocessors') || path.startsWith('/dpa') || path.startsWith('/terms');
 
     // Auth Session
     const isLoggedIn = !!req.auth;
@@ -73,6 +77,9 @@ const authHandler = auth((req) => {
     if (!isLoggedIn && !isPublicAuth && !isApi && !isSetup && !isRoot && !isSetup2fa && !isMarketing) {
         // Avoid redirect loop if already at /login (though isLogin check above handles it)
         if (!isLogin) {
+            if (!PRIVATE_AREAS.includes(path.split('/')[1])) {
+                return NextResponse.rewrite(new URL('/_not-found', req.url));
+            }
             return NextResponse.redirect(new URL('/login', req.url));
         }
     }
@@ -203,6 +210,7 @@ export default async function middleware(req: any) {
             path.startsWith('/integrations') ||
             path.startsWith('/platform') ||
             path.startsWith('/use-cases') ||
+            path.startsWith('/guides/') ||
             path.startsWith('/security') ||
             path.startsWith('/privacy') ||
             path.startsWith('/terms') ||
