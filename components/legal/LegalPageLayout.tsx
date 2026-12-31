@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Shield, ArrowLeft, Calendar, Building2, ExternalLink, Globe } from 'lucide-react';
+import { Shield, ArrowLeft, Calendar, Building2, Mail, ExternalLink, Globe } from 'lucide-react';
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { FloatingCredentialWidget } from '@/components/shared/FloatingCredentialWidget';
@@ -103,7 +103,26 @@ export function LegalPageLayout({
                                                 </p>
                                             </div>
                                         </div>
-
+                                        <div className="pt-3 border-t border-slate-200 dark:border-white/[0.06] flex items-start gap-3">
+                                            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                <Mail className="w-4 h-4" />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <span className="font-semibold text-slate-900 dark:text-slate-200 block text-xs">
+                                                    Contact Email
+                                                </span>
+                                                <a
+                                                    href="mailto:credsecure@innodhee.com"
+                                                    title="credsecure@innodhee.com"
+                                                    className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-xs whitespace-nowrap block mt-0.5 transition-colors"
+                                                >
+                                                    credsecure@innodhee.com
+                                                </a>
+                                                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 whitespace-nowrap">
+                                                    Enterprise &amp; compliance inquiries
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 

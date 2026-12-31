@@ -84,8 +84,8 @@ export default async function DPAPage() {
                     5. Contact &amp; Execution
                 </h2>
                 <p className="text-xs sm:text-sm">
-                    To request a formal DPA execution schedule for a specialized enterprise engagement, please use our{" "}
-                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
+                    To request a formal DPA execution schedule for a specialized enterprise engagement, please contact{" "}
+                    <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>.
                 </p>
             </section>
         </LegalPageLayout>
