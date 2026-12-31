@@ -87,10 +87,8 @@ export default async function SubprocessorsPage() {
                     5. Contact
                 </h2>
                 <p className="text-xs sm:text-sm">
-                    Inquiries regarding subprocessor governance should be sent to{" "}
-                    <a href="mailto:customer-support@getcredsecure.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">
-                        customer-support@<wbr />getcredsecure.com
-                    </a>.
+                    Inquiries regarding subprocessor governance should be sent through our{" "}
+                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
                 </p>
             </section>
         </LegalPageLayout>

@@ -42,14 +42,14 @@ export default async function LandingPage() {
     const settings = await getSystemSettings();
 
     return (
-        <div className="relative min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-50 selection:bg-indigo-500/30 overflow-x-hidden font-sans">
+        <div className="relative min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-50 selection:bg-indigo-500/30 overflow-x-clip font-sans">
             {/* Navbar */}
             <MarketingNavbar
                 applicationName={settings.applicationName || "CredSecure"}
                 isLoggedIn={!!session?.user}
             />
 
-            <main className="relative z-10 w-full overflow-x-hidden pt-16">
+            <main className="relative z-10 w-full overflow-x-clip pt-16">
 
                 {/* ═══════════════════════════════════════════════════════════
                     SECTION 1 — HERO
@@ -83,13 +83,13 @@ export default async function LandingPage() {
                         href: "/integrations",
                     }}
                     visual={
-                        <div className="opacity-95 hover:opacity-100 transition-opacity duration-200">
-                            <div className="relative border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#0b0f19] p-6 shadow-2xl min-h-[460px] flex flex-col justify-between select-none">
+                        <div className="transform-3d">
+                            <div className="relative border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#0b0f19] p-6 shadow-2xl min-h-[460px] flex flex-col justify-between select-none transform-3d">
                                 {/* Ambient Background Glow */}
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
                                 {/* Header */}
-                                <div className="relative z-10 flex flex-col items-center justify-center border-b border-slate-100 dark:border-white/[0.06] pb-3 space-y-1.5">
+                                <div className="relative z-10 translate-z-6 flex flex-col items-center justify-center border-b border-slate-100 dark:border-white/[0.06] pb-3 space-y-1.5">
                                     <div className="flex items-center justify-center gap-2.5">
                                         <img src="/shield-logo.png" alt="CredSecure Shield Logo" className="h-7 w-7 object-contain" />
                                         <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white font-mono uppercase">
@@ -102,7 +102,7 @@ export default async function LandingPage() {
                                 </div>
 
                                 {/* Central Connection Diagram */}
-                                <div className="relative z-10 flex flex-col items-center gap-2 py-3">
+                                <div className="relative z-10 translate-z-8 transform-3d flex flex-col items-center gap-2 py-3">
                                     {/* Top: Teams & Admins */}
                                     <div className="flex gap-2 justify-center">
                                         <div className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] text-[10px] font-mono text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
@@ -118,7 +118,7 @@ export default async function LandingPage() {
                                         <ArrowDown className="w-3.5 h-3.5 text-indigo-400 opacity-60" />
                                     </div>
                                     {/* Center: CredSecure Hub with Logo */}
-                                    <div className="px-5 py-2.5 rounded-xl border-2 border-indigo-500/40 dark:border-indigo-400/40 bg-indigo-50/90 dark:bg-indigo-950/40 text-center shadow-md flex flex-col items-center justify-center gap-1">
+                                    <div className="translate-z-10 px-5 py-2.5 rounded-xl border-2 border-indigo-500/40 dark:border-indigo-400/40 bg-indigo-50/90 dark:bg-indigo-950/40 text-center shadow-md flex flex-col items-center justify-center gap-1">
                                         <div className="flex items-center justify-center gap-2">
                                             <img src="/shield-logo.png" alt="CredSecure Logo" className="h-5 w-5 object-contain" />
                                             <span className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
@@ -141,7 +141,7 @@ export default async function LandingPage() {
                                 </div>
 
                                 {/* Bottom Strip: Manage • Connect • Control with icons */}
-                                <div className="relative z-10 p-2.5 rounded-xl border border-indigo-500/20 dark:border-indigo-400/20 bg-indigo-500/5 dark:bg-indigo-500/10 flex items-center justify-around gap-2">
+                                <div className="relative z-10 translate-z-6 p-2.5 rounded-xl border border-indigo-500/20 dark:border-indigo-400/20 bg-indigo-500/5 dark:bg-indigo-500/10 flex items-center justify-around gap-2">
                                     <div className="flex items-center gap-1.5 font-mono text-[11px] font-extrabold tracking-wider text-indigo-700 dark:text-indigo-300 uppercase">
                                         <Sliders className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                                         <span>Manage</span>
@@ -630,7 +630,7 @@ export default async function LandingPage() {
                 {/* ═══════════════════════════════════════════════════════════
                     SECTION 11 — FINAL CTA
                 ═══════════════════════════════════════════════════════════ */}
-                <section className="py-24 relative overflow-hidden">
+                <section className="py-24 relative overflow-clip">
                     <div className="max-w-2xl mx-auto px-4 relative z-10 text-center">
                         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Operational Security Requires More Than Vaulting.

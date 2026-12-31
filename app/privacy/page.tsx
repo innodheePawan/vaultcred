@@ -141,10 +141,8 @@ export default async function PrivacyPolicyPage() {
                     Depending on applicable data-protection law, you may have rights to request access, correction, deletion, restriction, objection, portability, or withdrawal of consent where applicable.
                 </p>
                 <p>
-                    Requests concerning website data managed by Innodhee may be submitted to{" "}
-                    <a href="mailto:customer-support@getcredsecure.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">
-                        customer-support@<wbr />getcredsecure.com
-                    </a>.
+                    Requests concerning website data managed by Innodhee may be submitted through our{" "}
+                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
                 </p>
             </section>
 
@@ -172,13 +170,11 @@ export default async function PrivacyPolicyPage() {
                 </h2>
                 <div className="text-xs sm:text-sm space-y-1">
                     <p className="font-semibold text-slate-900 dark:text-white">Innodhee Services Pvt. Ltd.</p>
-                    <p>RI Elegance, Parappana Agrahara Main Rd, Sai Sree Layout, Parappana Agrahara,</p>
-                    <p>Bengaluru, Karnataka 560100, India</p>
+                    <p>Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd, Kodihalli,</p>
+                    <p>Bangalore, Karnataka 560008, India</p>
                     <p className="pt-2">
-                        Contact Email:{" "}
-                        <a href="mailto:customer-support@getcredsecure.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">
-                            customer-support@<wbr />getcredsecure.com
-                        </a>
+                        Contact:{" "}
+                        <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
                     </p>
                     <p>Phone: +91-7406663433</p>
                 </div>

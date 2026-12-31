@@ -4,7 +4,7 @@ import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ContactUsForm } from "./ContactUsForm";
 import { FloatingCredentialWidget } from "@/components/shared/FloatingCredentialWidget";
-import { Mail, Phone, Linkedin, ExternalLink, ShieldCheck, Clock, MessageSquare, Building2, ArrowUpRight } from "lucide-react";
+import { Phone, Linkedin, ExternalLink, ShieldCheck, Clock, MessageSquare, Building2 } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
@@ -44,41 +44,7 @@ export default async function ContactUsPage() {
 
                             {/* Direct Contact Cards */}
                             <div className="space-y-3 pt-1">
-                                {/* Email Us - Featured Primary Channel */}
-                                <a
-                                    href="mailto:customer-support@getcredsecure.com"
-                                    className="group relative block p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] hover:bg-blue-50/40 dark:hover:bg-white/[0.04] hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-200 shadow-xs hover:shadow-md"
-                                >
-                                    <div className="flex items-start justify-between gap-3">
-                                        <div className="flex items-start gap-3.5 min-w-0">
-                                            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                                                <Mail className="w-5 h-5" />
-                                            </div>
-                                            <div className="min-w-0 space-y-1">
-                                                <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                                        Email Us
-                                                    </span>
-                                                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                                        Response within 2 hours
-                                                    </span>
-                                                </div>
-                                                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-words">
-                                                    customer-support@<wbr />getcredsecure.com
-                                                </p>
-                                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                    Direct channel for inquiries, enterprise architecture & security support
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.05] flex items-center justify-center text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:bg-blue-500/10 transition-colors shrink-0 mt-0.5">
-                                            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                        </div>
-                                    </div>
-                                </a>
-
-                                {/* Secondary Contact Options: Call & LinkedIn */}
+                                {/* Call & LinkedIn */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <a
                                         href="tel:+917406663433"

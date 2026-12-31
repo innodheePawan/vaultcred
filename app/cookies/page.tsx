@@ -109,10 +109,8 @@ export default async function CookiePolicyPage() {
                     6. Contact
                 </h2>
                 <p>
-                    Questions regarding website technologies may be sent to{" "}
-                    <a href="mailto:customer-support@getcredsecure.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">
-                        customer-support@<wbr />getcredsecure.com
-                    </a>.
+                    Questions regarding website technologies may be sent through our{" "}
+                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
                 </p>
             </section>
         </LegalPageLayout>

@@ -32,7 +32,7 @@ export default function CreateOneTimeSecretPage() {
         });
 
         if (result.error) {
-            setError(result.error);
+            setError(typeof result.error === 'string' ? result.error : result.error.message);
             setLoading(false);
         } else {
             // Success

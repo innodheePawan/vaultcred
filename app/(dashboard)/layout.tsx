@@ -119,7 +119,7 @@ export default async function DashboardLayout({
 
     return (
         <LayoutProvider>
-            <SessionTimeout />
+            <SessionTimeout isPrivate />
             <SessionGuard />
             <div className="h-screen flex flex-col overflow-hidden">
                 <LicenseWarningBanner licenseInfo={licenseInfo} />

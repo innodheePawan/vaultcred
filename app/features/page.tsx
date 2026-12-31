@@ -4,6 +4,7 @@ import { getSystemSettings } from "@/lib/actions/settings";
 import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { CapabilityMapVisual } from "@/components/marketing/CapabilityMapVisual";
+import { Tilt3D } from "@/components/marketing/Tilt3D";
 import { FeaturesSection, FeatureModuleData } from "@/components/marketing/FeaturesSection";
 import { FloatingCredentialWidget } from "@/components/shared/FloatingCredentialWidget";
 import { Button } from "@/components/ui/button";
@@ -290,7 +291,7 @@ export default async function FeaturesPage() {
 
                         {/* Right Column: Capability Map Visual */}
                         <div className="lg:col-span-5">
-                            <CapabilityMapVisual />
+                            <Tilt3D><CapabilityMapVisual /></Tilt3D>
                         </div>
 
                     </div>

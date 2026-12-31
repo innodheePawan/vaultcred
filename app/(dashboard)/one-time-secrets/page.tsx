@@ -47,7 +47,7 @@ export default function OneTimeSecretsPage() {
         const data = await getMySecrets(page, limit);
 
         // If the user is external, getMySecrets returns an error object, check for it
-        if (data && 'error' in data && data.error === 'Unauthorized') {
+        if (data && 'error' in data && data.error) {
             router.push('/dashboard');
             return;
         }

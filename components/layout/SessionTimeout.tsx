@@ -9,15 +9,32 @@ import { logUserLogout } from '@/lib/actions/login-activity';
 interface SessionTimeoutProps {
     timeoutMs?: number; // Default 15 minutes (900000 ms)
     warningMs?: number; // Show warning this many ms before expiry (default 60000 = 1 min)
+    isPrivate?: boolean; // Set by the dashboard layout, where the server has already checked the session
 }
 
-export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000 }: SessionTimeoutProps) {
-    const { data: session, status } = useSession();
+// Last activity is shared between tabs, so an idle tab doesn't sign out one that is in use
+const ACTIVITY_KEY = 'cs_last_activity';
+// While the user is active, tell the server this often, so its own 15 minute limit stays in step
+const KEEP_ALIVE_MS = 60000;
+
+function readSharedActivity(): number {
+    try {
+        const value = Number(localStorage.getItem(ACTIVITY_KEY)) || 0;
+        return value <= Date.now() ? value : 0; // Ignore future times (the computer clock was changed)
+    } catch {
+        return 0;
+    }
+}
+
+export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000, isPrivate = false }: SessionTimeoutProps) {
+    const { status } = useSession();
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [timeLeft, setTimeLeft] = useState<number>(timeoutMs);
     const [showWarning, setShowWarning] = useState(false);
+    const [isSigningOut, setIsSigningOut] = useState(false);
     const lastActivityRef = useRef<number>(Date.now());
+    const lastKeepAliveRef = useRef<number>(Date.now());
     const logoutCalledRef = useRef(false);
 
     // Determine effective timeout
@@ -28,31 +45,59 @@ export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000 }: Sessio
     const handleLogout = useCallback(async () => {
         if (logoutCalledRef.current) return; // Prevent double-call
         logoutCalledRef.current = true;
+        setIsSigningOut(true);
+
+        // Leave the page even if the server can't be reached (e.g. the network is still down after sleep)
+        setTimeout(() => window.location.replace('/login?reason=timeout'), 15000);
 
         try {
-            if (status === 'authenticated') {
+            if (isPrivate || status === 'authenticated') {
+                // Must finish before signOut: a late reply would set the session cookie again
                 await logUserLogout();
             }
         } catch (e) {
             // Auto-logout log failed
         } finally {
-            signOut({ callbackUrl: '/login?reason=timeout' });
+            signOut({ callbackUrl: '/login?reason=timeout' }).catch(() => { });
         }
-    }, [status]);
+    }, [status, isPrivate]);
 
-    const resetTimer = useCallback(() => {
+    const getLastActivity = useCallback(
+        () => isPrivate ? Math.max(lastActivityRef.current, readSharedActivity()) : lastActivityRef.current,
+        [isPrivate]
+    );
+
+    // Activity only counts while the session is still valid. After the computer sleeps, the first
+    // mouse move can arrive before the timer runs, and must not bring an expired session back.
+    const recordActivity = useCallback(() => {
+        if (logoutCalledRef.current) return;
+        if (Date.now() - getLastActivity() >= effectiveTimeout) {
+            handleLogout();
+            return;
+        }
         lastActivityRef.current = Date.now();
         setShowWarning(false);
-        logoutCalledRef.current = false;
-    }, []);
+    }, [getLastActivity, effectiveTimeout, handleLogout]);
 
     useEffect(() => {
-        const canRun = status === 'authenticated' || (status === 'unauthenticated' && isRestrictedRoute);
-        if (!canRun) return;
+        if (!isPrivate && !isRestrictedRoute) return;
+
+        const keepAlive = async () => {
+            lastKeepAliveRef.current = Date.now();
+            try {
+                const res = await fetch('/api/auth/session');
+                // Only act on a clear answer; a network or server error must not sign anyone out
+                if (res.ok && !(await res.json())) handleLogout();
+            } catch {
+                // Try again at the next interval
+            }
+        };
 
         const checkTimer = () => {
+            if (logoutCalledRef.current) return;
             const now = Date.now();
-            const elapsed = now - lastActivityRef.current;
+            const lastActivity = getLastActivity();
+            const elapsed = now - lastActivity;
             const remaining = effectiveTimeout - elapsed;
 
             if (remaining <= 0) {
@@ -60,16 +105,23 @@ export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000 }: Sessio
             } else {
                 setTimeLeft(remaining);
                 // Show warning when less than warningMs remaining
-                if (remaining <= warningMs && !isRestrictedRoute) {
-                    setShowWarning(true);
+                if (!isRestrictedRoute) {
+                    setShowWarning(remaining <= warningMs);
+                }
+                if (isPrivate) {
+                    if (lastActivityRef.current === lastActivity) {
+                        try { localStorage.setItem(ACTIVITY_KEY, String(lastActivity)); } catch { }
+                    }
+                    if (lastActivityRef.current > lastKeepAliveRef.current && now - lastKeepAliveRef.current >= KEEP_ALIVE_MS) {
+                        keepAlive();
+                    }
                 }
             }
         };
 
         const updateActivity = () => {
             if (isRestrictedRoute) return; // Restricted routes have fixed expiration
-            lastActivityRef.current = Date.now();
-            setShowWarning(false);
+            recordActivity();
         };
 
         // Events to detect activity
@@ -98,13 +150,22 @@ export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000 }: Sessio
             events.forEach(event => window.removeEventListener(event, onUserActivity));
             document.removeEventListener('visibilitychange', onVisibilityChange);
         };
-    }, [status, effectiveTimeout, isRestrictedRoute, handleLogout, warningMs]);
+    }, [isPrivate, effectiveTimeout, isRestrictedRoute, handleLogout, getLastActivity, recordActivity, warningMs]);
 
     // Format time for display
     const displayTime = Math.max(0, timeLeft);
     const minutes = Math.floor(displayTime / 60000);
     const seconds = Math.floor((displayTime % 60000) / 1000);
     const timeDisplay = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+    // Cover the page (it may be showing a credential) until the login page opens
+    if (isSigningOut) {
+        return (
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-white dark:bg-gray-900">
+                <p className="text-gray-500 font-medium">Your session has expired. Taking you to the login page...</p>
+            </div>
+        );
+    }
 
     // Restricted route badge (MFA/2FA setup)
     if (isRestrictedRoute) {
@@ -158,7 +219,7 @@ export function SessionTimeout({ timeoutMs = 900000, warningMs = 60000 }: Sessio
 
                 {/* Action button */}
                 <button
-                    onClick={resetTimer}
+                    onClick={recordActivity}
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                     <MousePointerClick className="w-4 h-4" />

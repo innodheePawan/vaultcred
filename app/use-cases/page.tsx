@@ -5,6 +5,7 @@ import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { FloatingCredentialWidget } from "@/components/shared/FloatingCredentialWidget";
 import { UseCaseWorkflowVisual } from "@/components/marketing/UseCaseWorkflowVisual";
+import { Tilt3D } from "@/components/marketing/Tilt3D";
 import { UseCasesSection } from "@/components/marketing/UseCasesSection";
 import { Tier1UseCaseData } from "@/components/marketing/ExpandableUseCaseCard";
 import { GuessStageBadge, GuessStageName } from "@/components/marketing/GuessStageBadge";
@@ -388,7 +389,7 @@ export default async function UseCasesPage() {
 
                         {/* Right Column: Where CredSecure Fits Visual */}
                         <div className="lg:col-span-5">
-                            <UseCaseWorkflowVisual />
+                            <Tilt3D><UseCaseWorkflowVisual /></Tilt3D>
                         </div>
 
                     </div>

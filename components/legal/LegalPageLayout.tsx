@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Shield, ArrowLeft, Calendar, Building2, Mail, ExternalLink, Globe } from 'lucide-react';
+import { Shield, ArrowLeft, Calendar, Building2, ExternalLink, Globe } from 'lucide-react';
 import { MarketingNavbar } from '@/components/marketing/MarketingNavbar';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { FloatingCredentialWidget } from '@/components/shared/FloatingCredentialWidget';
@@ -97,33 +97,13 @@ export function LegalPageLayout({
                                                     Innodhee Services Pvt. Ltd.
                                                 </span>
                                                 <p className="mt-1 text-slate-500 dark:text-slate-400 leading-relaxed text-[11px]">
-                                                    RI Elegance, Parappana Agrahara Main Rd,<br />
-                                                    Sai Sree Layout, Parappana Agrahara,<br />
-                                                    Bengaluru, Karnataka 560100, India
+                                                    Unit 101, Oxford Towers, 139/88,<br />
+                                                    HAL Old Airport Rd, Kodihalli,<br />
+                                                    Bangalore, Karnataka 560008, India
                                                 </p>
                                             </div>
                                         </div>
 
-                                        <div className="pt-3 border-t border-slate-200 dark:border-white/[0.06] flex items-start gap-3">
-                                            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
-                                                <Mail className="w-4 h-4" />
-                                            </div>
-                                            <div className="min-w-0">
-                                                <span className="font-semibold text-slate-900 dark:text-slate-200 block text-xs">
-                                                    Contact Email
-                                                </span>
-                                                <a
-                                                    href="mailto:customer-support@getcredsecure.com"
-                                                    title="customer-support@getcredsecure.com"
-                                                    className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-xs whitespace-nowrap block mt-0.5 transition-colors"
-                                                >
-                                                    customer-support@getcredsecure.com
-                                                </a>
-                                                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 whitespace-nowrap">
-                                                    Enterprise &amp; compliance inquiries
-                                                </p>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
 
