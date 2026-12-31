@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, Linkedin } from "lucide-react";
+import { Mail, MapPin, Phone, Linkedin } from "lucide-react";
 
 interface MarketingFooterProps {
     applicationName: string;
@@ -157,6 +157,17 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                     >
                                         Innodhee Services
                                     </a>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-2.5">
+                                <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                                <div className="text-sm">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Registered Office</span>
+                                    <address className="not-italic text-slate-700 dark:text-slate-300 font-medium">
+                                        Unit 101, Oxford Towers, 139/88,<br />
+                                        HAL Old Airport Rd, Kodihalli,<br />
+                                        Bangalore, Karnataka 560008, India
+                                    </address>
                                 </div>
                             </li>
                         </ul>
