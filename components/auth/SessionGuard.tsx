@@ -2,13 +2,15 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { signOut } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 
 // The dashboard layout isn't re-run when moving between pages, so without this a user
 // whose session has ended (password changed, account disabled) would see empty pages
-// instead of the sign-in page.
+// instead of the sign-in page. It also checks again when the session changes in another tab
+// (signed out or timed out there), so an open credential doesn't stay on screen here.
 export default function SessionGuard() {
     const pathname = usePathname();
+    const { status } = useSession();
 
     useEffect(() => {
         fetch('/api/auth/session')
@@ -21,7 +23,7 @@ export default function SessionGuard() {
                 }
             })
             .catch(() => {});
-    }, [pathname]);
+    }, [pathname, status]);
 
     return null;
 }

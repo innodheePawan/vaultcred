@@ -5,7 +5,6 @@ import { authenticate } from '@/lib/actions';
 import { preLoginCheck } from '@/lib/actions/auth-check';
 import { requestTwoFactorResetDuringLogin } from '@/lib/actions/two-factor';
 import { AlertCircle, Loader2, ArrowLeft, ShieldCheck, Mail, CheckCircle, Eye, EyeOff, LogIn } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 import { SecurityChallenge } from './SecurityChallenge';
 
 const SSO_ERRORS: Record<string, string> = {
@@ -22,7 +21,6 @@ const SSO_ERRORS: Record<string, string> = {
 };
 
 export default function LoginForm({ sso, ssoError }: { sso?: { enabled: boolean; displayName: string }; ssoError?: string } = {}) {
-    const router = useRouter();
     const [step, setStep] = useState<'credentials' | '2fa'>('credentials');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -109,8 +107,9 @@ export default function LoginForm({ sso, ssoError }: { sso?: { enabled: boolean;
         }
 
         if (result?.success) {
-            router.refresh();
-            router.push('/dashboard');
+            // Full page load: with a client-side move the browser never learns that the user is
+            // signed in, so the session timeout and signing out from another tab would not work
+            window.location.href = '/dashboard';
         }
     };
 
