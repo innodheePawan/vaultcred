@@ -338,6 +338,20 @@ function maskCredentialDetails(details: Record<string, any>): Record<string, any
     return masked;
 }
 
+// Sent to the browser instead of a secret. The real value is fetched with revealCredentialSecret.
+const WITHHELD_VALUE = '__withheld__';
+
+function withholdSecrets(details: Record<string, any>): Record<string, any> {
+    const withheld: Record<string, any> = { ...details };
+    for (const field of MASKED_DETAIL_FIELDS) {
+        if (!withheld[field]) continue;
+        withheld[field] = field === 'customParameters'
+            ? withheld[field].map((p: any) => ({ name: p.name, location: p.location, value: WITHHELD_VALUE }))
+            : WITHHELD_VALUE;
+    }
+    return withheld;
+}
+
 export async function getCredentials(params?: {
     query?: string;
     type?: string;
@@ -489,9 +503,10 @@ export async function getCredentials(params?: {
 }
 
 
-export async function getCredentialById(id: string) {
+// Loads and decrypts a credential the signed-in user may view. Not exported: callers decide what to log and return.
+async function loadCredential(id: string) {
     const session = await auth();
-    if (!session?.user) return null;
+    if (!session?.user || session.user.isActive === false) return null;
 
     const credential = await prisma.credentialMaster.findUnique({
         where: { id },
@@ -519,14 +534,6 @@ export async function getCredentialById(id: string) {
     const mustMask = !isOwner
         && !isAdminRole(accessContext)
         && accessContext.featurePermissions?.['CREDENTIALS'] === 'VIEW_MASKED';
-
-    await logAudit({
-        action: 'VIEW_CREDENTIAL',
-        credentialId: credential.id,
-        details: `Viewed credential '${credential.name}'`,
-        userId: session.user.id,
-        isPersonal: credential.isPersonal
-    });
 
     let details: any = {};
 
@@ -616,10 +623,72 @@ export async function getCredentialById(id: string) {
         };
     }
 
-    return {
-        ...credential,
-        details: mustMask ? maskCredentialDetails(details) : details
-    };
+    return { credential, details, mustMask, userId: session.user.id };
+}
+
+async function logCredentialView(credential: { id: string; name: string; isPersonal: boolean }, userId: string) {
+    await logAudit({
+        action: 'VIEW_CREDENTIAL',
+        credentialId: credential.id,
+        details: `Viewed credential '${credential.name}'`,
+        userId,
+        isPersonal: credential.isPersonal
+    });
+}
+
+/** Includes the real secret values: for the edit form only. */
+export async function getCredentialById(id: string) {
+    const loaded = await loadCredential(id);
+    if (!loaded) return null;
+    const { credential, details, mustMask, userId } = loaded;
+
+    await logCredentialView(credential, userId);
+    return { ...credential, details: mustMask ? maskCredentialDetails(details) : details };
+}
+
+/** For the details page: secrets are left out until the user asks to show, copy or download one. */
+export async function getCredentialForDisplay(id: string) {
+    const loaded = await loadCredential(id);
+    if (!loaded) return null;
+    const { credential, details, mustMask, userId } = loaded;
+
+    await logCredentialView(credential, userId);
+    return { ...credential, details: mustMask ? maskCredentialDetails(details) : withholdSecrets(details) };
+}
+
+const SECRET_ACTIONS = {
+    SHOW: { action: 'SHOW_SECRET', verb: 'Showed' },
+    COPY: { action: 'COPY_SECRET', verb: 'Copied' },
+    DOWNLOAD: { action: 'DOWNLOAD_SECRET', verb: 'Downloaded' },
+} as const;
+
+/** Returns one secret value, after checking the session and access again, and records it in the activity log. */
+export async function revealCredentialSecret(
+    id: string,
+    field: string,
+    purpose: keyof typeof SECRET_ACTIONS,
+    paramIndex?: number
+): Promise<{ value?: string; error?: string }> {
+    const secretAction = Object.hasOwn(SECRET_ACTIONS, purpose) ? SECRET_ACTIONS[purpose] : null;
+    if (!secretAction || !MASKED_DETAIL_FIELDS.includes(field)) return { error: 'Invalid request.' };
+
+    const loaded = await loadCredential(id);
+    if (!loaded || loaded.mustMask) return { error: 'You no longer have access to this secret.' };
+    const { credential, details, userId } = loaded;
+
+    const param = field === 'customParameters' ? details.customParameters?.[paramIndex ?? -1] : null;
+    const value = field === 'customParameters' ? param?.value : details[field];
+    if (!value) return { error: 'This secret has changed. Refresh the page and try again.' };
+
+    await logAudit({
+        action: secretAction.action,
+        credentialId: credential.id,
+        details: `${secretAction.verb} ${param ? `custom parameter '${param.name}'` : field} of credential '${credential.name}'`,
+        userId,
+        isPersonal: credential.isPersonal
+    });
+
+    return { value: String(value) };
 }
 
 export async function deleteCredential(id: string) {

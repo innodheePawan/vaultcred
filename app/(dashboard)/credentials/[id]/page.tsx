@@ -1,4 +1,4 @@
-import { getCredentialById } from '@/lib/actions/credentials';
+import { getCredentialForDisplay } from '@/lib/actions/credentials';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,7 @@ export default async function CredentialDetailsPage(props: { params: Promise<{ i
     const params = await props.params;
 
     const session = await auth();
-    const credential = await getCredentialById(params.id);
+    const credential = await getCredentialForDisplay(params.id);
 
     if (!credential) {
         notFound();
@@ -120,7 +120,7 @@ export default async function CredentialDetailsPage(props: { params: Promise<{ i
 
             {/* Secrets & Details Component */}
             <div className="bg-white dark:bg-slate-950/20 rounded-xl border border-slate-200 dark:border-slate-800/80 p-6 shadow-sm">
-                <CredentialSecrets type={credential.type} data={credential.details} />
+                <CredentialSecrets credentialId={credential.id} type={credential.type} data={credential.details} />
             </div>
 
             {/* Footer Audit Row */}

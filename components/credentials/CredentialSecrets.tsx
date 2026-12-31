@@ -1,12 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Copy, Check, Download, ChevronRight, Pencil, Trash2, Shield, Key, Lock, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { revealCredentialSecret } from '@/lib/actions/credentials';
 
 // Value the server substitutes for secrets when the viewer only has VIEW_MASKED access.
 const MASKED_VALUE = '••••••••';
 const isMasked = (value: unknown) => value === MASKED_VALUE;
+
+// Shown secrets are hidden again after this long.
+const AUTO_HIDE_MS = 60000;
+const DOTS = '••••••••••••••••';
 
 const MaskedValue = ({ compact = false }: { compact?: boolean }) => (
     <div className={`flex items-center gap-2 w-full rounded-md border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 ${compact ? 'px-3 py-2.5 text-xs' : 'px-3 py-2 text-sm'}`}>
@@ -15,26 +20,90 @@ const MaskedValue = ({ compact = false }: { compact?: boolean }) => (
     </div>
 );
 
-export default function CredentialSecrets({ type, data }: { type: string, data: any }) {
-    const [visibleFields, setVisibleFields] = useState<Record<string, boolean>>({});
-    const [visibleParams, setVisibleParams] = useState<Record<number, boolean>>({});
+// Secrets are not part of the page: `data` only holds a placeholder for them. Each Show, Copy or
+// Download asks the server, which checks the session and access again and records it.
+export default function CredentialSecrets({ credentialId, type, data }: { credentialId: string, type: string, data: any }) {
+    const [shown, setShown] = useState<Record<string, string>>({}); // Real values of the secrets on screen
     const [copied, setCopied] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const hideTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
-    const toggleVisibility = (field: string) => {
-        setVisibleFields(prev => ({ ...prev, [field]: !prev[field] }));
+    useEffect(() => {
+        const timers = hideTimers.current;
+        return () => Object.values(timers).forEach(clearTimeout);
+    }, []);
+
+    const fetchSecret = async (fieldKey: string, purpose: 'SHOW' | 'COPY' | 'DOWNLOAD'): Promise<string> => {
+        const paramIndex = fieldKey.startsWith('custom_param_') ? Number(fieldKey.slice('custom_param_'.length)) : undefined;
+        const field = paramIndex === undefined ? fieldKey : 'customParameters';
+        const result = await revealCredentialSecret(credentialId, field, purpose, paramIndex).catch(() => undefined);
+        if (result?.value) return result.value;
+
+        // null means the session has ended; undefined means the server couldn't be reached
+        const session = await fetch('/api/auth/session').then(res => res.ok ? res.json() : undefined).catch(() => undefined);
+        if (session === null) window.location.href = '/login?reason=session_ended';
+        throw new Error(result?.error || "Couldn't get this secret. Check your connection and try again.");
     };
 
-    const toggleParamVisibility = (idx: number) => {
-        setVisibleParams(prev => ({ ...prev, [idx]: !prev[idx] }));
+    const hide = (fieldKey: string) => {
+        clearTimeout(hideTimers.current[fieldKey]);
+        setShown(({ [fieldKey]: _hidden, ...rest }) => rest);
+    };
+
+    const toggleVisibility = async (fieldKey: string) => {
+        if (fieldKey in shown) return hide(fieldKey);
+        setError(null);
+        try {
+            const value = await fetchSecret(fieldKey, 'SHOW');
+            setShown(prev => ({ ...prev, [fieldKey]: value }));
+            clearTimeout(hideTimers.current[fieldKey]);
+            hideTimers.current[fieldKey] = setTimeout(() => hide(fieldKey), AUTO_HIDE_MS);
+        } catch (err) {
+            setError((err as Error).message);
+        }
     };
 
     const copyToClipboard = async (text: string, label: string) => {
         try {
             await navigator.clipboard.writeText(text);
-            setCopied(label);
-            setTimeout(() => setCopied(null), 2000);
+            markCopied(label);
         } catch (err) {
             // Failed to copy
+        }
+    };
+
+    const copySecret = async (fieldKey: string) => {
+        setError(null);
+        // Checked first, so the log never records a copy the browser can't make
+        if (!navigator.clipboard) {
+            setError('Copying needs a secure (https) address. Use Show instead.');
+            return;
+        }
+        let failure: Error | null = null;
+        try {
+            // The clipboard is given a promise: Safari refuses to copy once the click is over
+            const text = fetchSecret(fieldKey, 'COPY').then(
+                value => new Blob([value], { type: 'text/plain' }),
+                err => { failure = err; throw err; }
+            );
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+            markCopied(fieldKey);
+        } catch (err) {
+            setError((failure as Error | null)?.message || "The browser didn't allow copying. Try again.");
+        }
+    };
+
+    const markCopied = (label: string) => {
+        setCopied(label);
+        setTimeout(() => setCopied(null), 2000);
+    };
+
+    const downloadSecret = async (fieldKey: string, filename: string) => {
+        setError(null);
+        try {
+            downloadFile(await fetchSecret(fieldKey, 'DOWNLOAD'), filename);
+        } catch (err) {
+            setError((err as Error).message);
         }
     };
 
@@ -54,7 +123,8 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
     // Custom Styled Field to match input-box-style fields with copy/eye icons
     const StyledField = ({ label, value, isSecret = false, fieldKey }: { label: string, value: string, isSecret?: boolean, fieldKey: string }) => {
         if (!value) return null;
-        const isVisible = !isSecret || visibleFields[fieldKey];
+        const isVisible = !isSecret || fieldKey in shown;
+        const displayValue = isSecret ? shown[fieldKey] ?? DOTS : value;
 
         if (isMasked(value)) {
             return (
@@ -70,8 +140,8 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                 <label className="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">{label}</label>
                 <div className="relative flex items-center">
                     <input
-                        type={isVisible ? "text" : "password"}
-                        value={value}
+                        type="text"
+                        value={displayValue}
                         readOnly
                         className="block w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-slate-950/40 dark:border-slate-800 dark:text-gray-200 rounded-lg px-3 py-2.5 text-xs font-mono select-all pr-20"
                     />
@@ -93,7 +163,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                             type="button" 
                             variant="ghost" 
                             size="sm" 
-                            onClick={() => copyToClipboard(value, fieldKey)} 
+                            onClick={() => isSecret ? copySecret(fieldKey) : copyToClipboard(value, fieldKey)} 
                             aria-label={copied === fieldKey ? `${label} copied` : `Copy ${label}`}
                             title={copied === fieldKey ? 'Copied' : 'Copy'}
                             className="h-8 w-8 p-0 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:hover:bg-slate-800/50 dark:text-gray-400 dark:hover:text-gray-200"
@@ -109,7 +179,8 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
     const Field = ({ label, value, isSecret = false, fieldKey, isMultiline = false }: any) => {
         if (!value) return null;
 
-        const isVisible = !isSecret || visibleFields[fieldKey];
+        const isVisible = !isSecret || fieldKey in shown;
+        const displayValue = isSecret ? shown[fieldKey] ?? DOTS : value;
 
         if (isMasked(value)) {
             return (
@@ -126,11 +197,11 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                 <div className="relative">
                     {isMultiline ? (
                         <div className={`block w-full rounded-md border border-slate-200 dark:border-gray-600 px-3 py-2 text-sm bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-gray-200 font-mono whitespace-pre-wrap break-all ${!isVisible ? 'h-10 truncate' : ''}`}>
-                            {isVisible ? value : '••••••••••••••••••••••••'}
+                            {displayValue}
                         </div>
                     ) : (
                         <div className={`block w-full rounded-md border border-slate-200 dark:border-gray-600 px-3 py-2 text-sm bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-gray-200 font-mono break-all ${!isVisible ? 'truncate' : ''}`}>
-                            {isVisible ? value : '••••••••••••••••'}
+                            {displayValue}
                         </div>
                     )}
 
@@ -141,7 +212,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                 <span className="sr-only">{isVisible ? 'Hide' : 'Show'}</span>
                             </Button>
                         )}
-                        <Button type="button" variant="ghost" size="sm" onClick={() => copyToClipboard(value, fieldKey)} title={copied === fieldKey ? 'Copied' : 'Copy'} className="h-7 w-7 p-0 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
+                        <Button type="button" variant="ghost" size="sm" onClick={() => isSecret ? copySecret(fieldKey) : copyToClipboard(value, fieldKey)} title={copied === fieldKey ? 'Copied' : 'Copy'} className="h-7 w-7 p-0 text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-gray-200">
                             {copied === fieldKey ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
                             <span className="sr-only">{copied === fieldKey ? 'Copied' : 'Copy'}</span>
                         </Button>
@@ -169,6 +240,9 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                     <Shield className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
                     <p>You have <span className="font-semibold">masked view</span> access to this credential. Secret values are hidden; ask an administrator if you need them revealed.</p>
                 </div>
+            )}
+            {error && (
+                <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400">{error}</div>
             )}
             {/* PASSWORD TYPE */}
             {type === 'PASSWORD' && (
@@ -307,14 +381,14 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                         </thead>
                                         <tbody className="divide-y divide-slate-100 dark:divide-slate-850">
                                             {data.customParameters.map((param: any, idx: number) => {
-                                                const isParamVisible = visibleParams[idx];
                                                 const copyKey = `custom_param_${idx}`;
+                                                const isParamVisible = copyKey in shown;
                                                 return (
                                                     <tr key={idx} className="hover:bg-slate-100/50 dark:hover:bg-slate-900/20 font-mono">
                                                         <td className="py-3 px-3 text-slate-900 dark:text-gray-200 font-semibold">{param.name}</td>
                                                         <td className="py-3 px-3">
                                                             <span className="break-all">
-                                                                {isParamVisible ? param.value : '••••••••••••••••'}
+                                                                {isParamVisible ? shown[copyKey] : DOTS}
                                                             </span>
                                                         </td>
                                                         <td className="py-3 px-3">
@@ -333,7 +407,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                                                 {/* Reveal Eye Icon */}
                                                                 <button
                                                                     type="button"
-                                                                    onClick={() => toggleParamVisibility(idx)}
+                                                                    onClick={() => toggleVisibility(copyKey)}
                                                                     className="p-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-gray-200 transition-colors"
                                                                 >
                                                                     {isParamVisible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -341,7 +415,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                                                 {/* Copy Icon */}
                                                                 <button
                                                                     type="button"
-                                                                    onClick={() => copyToClipboard(param.value, copyKey)}
+                                                                    onClick={() => copySecret(copyKey)}
                                                                     className="p-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-gray-200 transition-colors"
                                                                 >
                                                                     {copied === copyKey ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
@@ -438,7 +512,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => downloadFile(data.privateKey, data.privateKeyFileName || `${data.name ? data.name.replace(/\s+/g, '_') : 'private'}-private.pem`)}
+                                    onClick={() => downloadSecret('privateKey', data.privateKeyFileName || `${data.name ? data.name.replace(/\s+/g, '_') : 'private'}-private.pem`)}
                                     className="h-7 text-xs flex items-center gap-1"
                                     title="Download Private Key"
                                 >
@@ -505,7 +579,7 @@ export default function CredentialSecrets({ type, data }: { type: string, data: 
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => downloadFile(data.fileContent, data.fileName || `${data.name ? data.name.replace(/\s+/g, '_') : 'file'}.txt`)}
+                                    onClick={() => downloadSecret('fileContent', data.fileName || `${data.name ? data.name.replace(/\s+/g, '_') : 'file'}.txt`)}
                                     className="h-7 text-xs flex items-center gap-1"
                                     title="Download File"
                                 >
