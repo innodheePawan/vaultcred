@@ -10,9 +10,9 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
     return (
         <footer className="border-t border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-[#020617]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
-                    {/* Brand Column */}
-                    <div className="space-y-4 lg:col-span-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] gap-8 lg:gap-12 xl:gap-20">
+                    {/* Brand Column: as tall as the link columns, so the address ends level with the last link */}
+                    <div className="flex flex-col justify-between gap-4 lg:gap-2">
                         <div className="flex items-center">
                             <img
                                 src="/full-logo.png"
@@ -20,13 +20,23 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                 className="h-[58px] sm:h-[68px] object-contain"
                             />
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed font-normal">
+                        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed font-normal">
                             Operational credential governance infrastructure for enterprises managing application credentials, service accounts, and integration ecosystems.
                         </p>
+                        <div className="flex items-start gap-2.5">
+                            <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                            <div className="text-sm">
+                                <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Registered Office</span>
+                                <address className="not-italic text-slate-700 dark:text-slate-300 font-medium">
+                                    Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd,{" "}<br className="hidden sm:block" />
+                                    Kodihalli, Bangalore, Karnataka 560008, India
+                                </address>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Product Links */}
-                    <div className="space-y-3 lg:col-span-2">
+                    <div className="space-y-3">
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             Product
                         </h4>
@@ -67,7 +77,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                     </div>
 
                     {/* Solutions Links */}
-                    <div className="space-y-3 lg:col-span-2">
+                    <div className="space-y-3">
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             Solutions
                         </h4>
@@ -116,7 +126,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                     </div>
 
                     {/* Contact Us Column */}
-                    <div className="space-y-3 lg:col-span-4">
+                    <div className="space-y-3">
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             Contact Us
                         </h4>
@@ -159,36 +169,20 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                     </a>
                                 </div>
                             </li>
-                            <li className="flex items-start gap-2.5">
-                                <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-                                <div className="text-sm">
-                                    <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Registered Office</span>
-                                    <address className="not-italic text-slate-700 dark:text-slate-300 font-medium">
-                                        Unit 101, Oxford Towers, 139/88,<br />
-                                        HAL Old Airport Rd, Kodihalli,<br />
-                                        Bangalore, Karnataka 560008, India
-                                    </address>
-                                </div>
-                            </li>
                         </ul>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
                 <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/[0.06]">
-                    <div className="flex flex-col lg:flex-row justify-between items-start lg:items-start gap-4">
-                        {/* Copyright */}
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium pt-0.5">
-                            &copy; {new Date().getFullYear()} {companyName || "Innodhee Services Pvt. Ltd."} All rights reserved.
-                        </p>
-
-                        {/* Tagline & Aligned Legal Links (Starting at exact pixel of Credential Governance) */}
-                        <div className="flex flex-col items-start space-y-2">
+                    <div className="flex flex-col lg:flex-row-reverse justify-between items-start gap-4">
+                        {/* Tagline & Legal Links */}
+                        <div className="flex flex-col items-start lg:items-end space-y-2">
                             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono">
                                 Credential Governance &middot; Access Traceability &middot; Operational Security
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
+                            <div className="flex flex-wrap lg:justify-end items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
                                 <Link href="/privacy" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                                     Privacy Policy
                                 </Link>
@@ -222,6 +216,11 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                 </Link>
                             </div>
                         </div>
+
+                        {/* Copyright */}
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium pt-0.5 lg:whitespace-nowrap">
+                            &copy; {new Date().getFullYear()} {companyName || "Innodhee Services Pvt. Ltd."} All rights reserved.
+                        </p>
                     </div>
                 </div>
             </div>
