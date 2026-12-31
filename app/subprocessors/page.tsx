@@ -87,8 +87,8 @@ export default async function SubprocessorsPage() {
                     5. Contact
                 </h2>
                 <p className="text-xs sm:text-sm">
-                    Inquiries regarding subprocessor governance should be sent through our{" "}
-                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
+                    Inquiries regarding subprocessor governance should be sent to{" "}
+                    <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>.
                 </p>
             </section>
         </LegalPageLayout>

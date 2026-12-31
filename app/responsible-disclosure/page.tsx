@@ -32,8 +32,8 @@ export default async function ResponsibleDisclosurePage() {
                     If you believe you have discovered a potential security vulnerability in the CredSecure public website (<code>getcredsecure.com</code>), please report it to us privately:
                 </p>
                 <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] text-xs font-mono space-y-1">
-                    <p className="font-semibold text-slate-900 dark:text-white">Security Contact: <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline break-words">Contact Us page</a></p>
-                    <p className="text-slate-500 dark:text-slate-400">Start your message with: Security Vulnerability Report</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Security Contact Email: <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline break-words">credsecure@innodhee.com</a></p>
+                    <p className="text-slate-500 dark:text-slate-400">Subject Line: Security Vulnerability Report — CredSecure</p>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                     Please do not send live credentials, production tokens, private keys, or unnecessary personal information in your initial report.
@@ -98,10 +98,10 @@ export default async function ResponsibleDisclosurePage() {
                     6. Contact
                 </h2>
                 <p className="text-xs sm:text-sm">
-                    Contact:{" "}
-                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
+                    Contact Email:{" "}
+                    <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>
                     <br />
-                    Innodhee Services Pvt. Ltd., Bengaluru, Karnataka, India
+                    Innodhee Services Pvt. Ltd., Bangalore, Karnataka, India
                 </p>
             </section>
         </LegalPageLayout>

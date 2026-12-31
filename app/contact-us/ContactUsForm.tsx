@@ -66,7 +66,7 @@ export function ContactUsForm() {
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Message Received</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
-                    Thank you for reaching out. Our team has received your message and will get back to you within 2 business hours.
+                    Thank you for reaching out. Our team has received your message and will get back to you within 1 business day.
                 </p>
                 <Button
                     onClick={() => {

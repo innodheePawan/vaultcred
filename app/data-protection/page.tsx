@@ -97,8 +97,8 @@ export default async function DataProtectionPage() {
                     <p>Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd, Kodihalli,</p>
                     <p>Bangalore, Karnataka 560008, India</p>
                     <p className="pt-2">
-                        Contact:{" "}
-                        <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
+                        Contact Email:{" "}
+                        <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>
                     </p>
                 </div>
             </section>

@@ -141,8 +141,8 @@ export default async function PrivacyPolicyPage() {
                     Depending on applicable data-protection law, you may have rights to request access, correction, deletion, restriction, objection, portability, or withdrawal of consent where applicable.
                 </p>
                 <p>
-                    Requests concerning website data managed by Innodhee may be submitted through our{" "}
-                    <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>.
+                    Requests concerning website data managed by Innodhee may be submitted to{" "}
+                    <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>.
                 </p>
             </section>
 
@@ -173,8 +173,8 @@ export default async function PrivacyPolicyPage() {
                     <p>Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd, Kodihalli,</p>
                     <p>Bangalore, Karnataka 560008, India</p>
                     <p className="pt-2">
-                        Contact:{" "}
-                        <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
+                        Contact Email:{" "}
+                        <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>
                     </p>
                     <p>Phone: +91-7406663433</p>
                 </div>

@@ -187,7 +187,7 @@ export function RequestDemoForm() {
                     variant="outline"
                     className="flex-1 h-11 bg-transparent border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
                     onClick={() => {
-                        window.location.href = '/contact-us';
+                        window.location.href = `mailto:credsecure@innodhee.com?subject=${encodeURIComponent(`Schedule Discussion - ${form.company || 'Enterprise Inquiry'}`)}`;
                     }}
                 >
                     Schedule Discussion

@@ -17,7 +17,7 @@ export default async function TermsOfUsePage() {
         <LegalPageLayout
             title="Terms of Use"
             description="Terms governing access to and use of the public CredSecure website at getcredsecure.com operated by Innodhee Services Pvt. Ltd."
-            lastUpdated="September 2026"
+            lastUpdated="December 2026"
             category="Legal & Governance"
             applicationName={settings.applicationName || "CredSecure"}
             companyName={settings.companyName || "Innodhee Services Pvt. Ltd."}
@@ -117,8 +117,8 @@ export default async function TermsOfUsePage() {
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                     11. Governing Law &amp; Jurisdiction
                 </h2>
-                <p className="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] text-xs font-mono text-slate-600 dark:text-slate-400">
-                    [GOVERNING LAW / JURISDICTION — TO BE CONFIRMED]
+                <p>
+                    These terms are governed by the laws of India. The courts in Bangalore, Karnataka, India have jurisdiction over any dispute relating to these terms or the use of this website.
                 </p>
             </section>
 
@@ -131,8 +131,8 @@ export default async function TermsOfUsePage() {
                     <p>Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd, Kodihalli,</p>
                     <p>Bangalore, Karnataka 560008, India</p>
                     <p className="pt-2">
-                        Contact:{" "}
-                        <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
+                        Contact Email:{" "}
+                        <a href="mailto:credsecure@innodhee.com" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">credsecure@innodhee.com</a>
                     </p>
                     <p>Phone: +91-7406663433</p>
                 </div>

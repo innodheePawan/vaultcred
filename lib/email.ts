@@ -190,7 +190,7 @@ export async function sendEmail(to: string, subject: string, html: string, optio
         to,
         subject,
         html,
-        replyTo: options?.replyTo,
+        replyTo: options?.replyTo || 'credsecure@innodhee.com',
     });
 
     // Email sent successfully
@@ -393,7 +393,7 @@ export async function sendContactUsEmails(data: {
         const settings = await prisma.systemSettings.findFirst();
         const appName = settings?.applicationName || 'CredSecure';
         const logoUrl = settings?.logoUrl || null;
-        const adminEmail = settings?.smtpFromEmail;
+        const adminEmail = settings?.smtpFromEmail || 'credsecure@innodhee.com';
 
         // 1. Send confirmation email to user
         const confirmationHtml = getContactUsConfirmationEmailTemplate({

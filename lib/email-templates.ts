@@ -498,7 +498,7 @@ export function getContactUsConfirmationEmailTemplate(props: ContactUsConfirmati
             </p>
             
             <p style="color: #374151; line-height: 1.6;">
-                Our customer support and engineering team will review your inquiry and get back to you within 2 business hours.
+                Our customer support and engineering team will review your inquiry and get back to you within 1 business day.
             </p>
             
             <div class="footer">
