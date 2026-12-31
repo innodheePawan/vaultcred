@@ -97,9 +97,9 @@ export function LegalPageLayout({
                                                     Innodhee Services Pvt. Ltd.
                                                 </span>
                                                 <p className="mt-1 text-slate-500 dark:text-slate-400 leading-relaxed text-[11px]">
-                                                    RI Elegance, Parappana Agrahara Main Rd,<br />
-                                                    Sai Sree Layout, Parappana Agrahara,<br />
-                                                    Bengaluru, Karnataka 560100, India
+                                                    Unit 101, Oxford Towers, 139/88,<br />
+                                                    HAL Old Airport Rd, Kodihalli,<br />
+                                                    Bangalore, Karnataka 560008, India
                                                 </p>
                                             </div>
                                         </div>

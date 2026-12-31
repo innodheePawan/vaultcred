@@ -170,8 +170,8 @@ export default async function PrivacyPolicyPage() {
                 </h2>
                 <div className="text-xs sm:text-sm space-y-1">
                     <p className="font-semibold text-slate-900 dark:text-white">Innodhee Services Pvt. Ltd.</p>
-                    <p>RI Elegance, Parappana Agrahara Main Rd, Sai Sree Layout, Parappana Agrahara,</p>
-                    <p>Bengaluru, Karnataka 560100, India</p>
+                    <p>Unit 101, Oxford Towers, 139/88, HAL Old Airport Rd, Kodihalli,</p>
+                    <p>Bangalore, Karnataka 560008, India</p>
                     <p className="pt-2">
                         Contact:{" "}
                         <a href="/contact-us" className="text-blue-600 dark:text-blue-400 underline font-medium break-words">Contact Us page</a>
