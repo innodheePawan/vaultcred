@@ -8,6 +8,7 @@ import { getUserAccessContext, UserAccessContext } from '@/lib/iam/permissions';
 import { isAdminRole } from '@/lib/iam/credential-access';
 import { join, basename } from 'path';
 import { mkdir } from 'fs/promises';
+import { logError } from '@/lib/utils/logger';
 
 type BulkRow = Record<string, string>;
 
@@ -219,6 +220,7 @@ export async function bulkImportCredentials(csvData: BulkRow[]): Promise<BulkRes
 
             result.success++;
         } catch (error: any) {
+            logError('bulkImportCredentials', error);
             result.failed++;
             result.errors.push({ row: rowNum, name: row.name || '(empty)', error: error.message });
         }

@@ -10,10 +10,15 @@ function isValidIp(ip: string): boolean {
     return isIP(cleanIp) !== 0;
 }
 
+// How many proxies in front of the app add an address to x-forwarded-for.
+// 1 = CloudFront / Amplify, or a single reverse proxy. Set TRUSTED_PROXY_HOPS if there are more.
+const TRUSTED_PROXY_HOPS = Math.max(1, Math.floor(Number(process.env.TRUSTED_PROXY_HOPS)) || 1);
+
 /**
  * Resolves the real client IP address from request headers or Request object.
- * Validates IP format to prevent IP spoofing via malformed or injected x-forwarded-for headers.
- * Prioritizes trusted edge headers (x-real-ip, cf-connecting-ip) over x-forwarded-for.
+ * Each proxy adds the address it saw to the END of x-forwarded-for, and everything before
+ * that is whatever the visitor sent. So only the entry added by our own proxy is used, and
+ * headers a visitor can set freely (x-real-ip, cf-connecting-ip) are ignored.
  */
 export function extractClientIp(reqOrHeaders?: Request | Headers | { get(name: string): string | null } | null): string {
     if (!reqOrHeaders) return 'unknown';
@@ -28,24 +33,9 @@ export function extractClientIp(reqOrHeaders?: Request | Headers | { get(name: s
         return null;
     };
 
-    // 1. Check reverse-proxy direct headers (x-real-ip, cf-connecting-ip)
-    const realIp = getHeader('x-real-ip') || getHeader('cf-connecting-ip');
-    if (realIp && isValidIp(realIp)) {
-        return realIp.trim();
-    }
-
-    // 2. Fallback to x-forwarded-for (validate candidate IPs)
-    const forwardedFor = getHeader('x-forwarded-for');
-    if (forwardedFor) {
-        const ips = forwardedFor.split(',').map(s => s.trim());
-        for (const ip of ips) {
-            if (isValidIp(ip)) {
-                return ip;
-            }
-        }
-    }
-
-    return 'unknown';
+    const ips = (getHeader('x-forwarded-for') || '').split(',').map(s => s.trim());
+    const ip = ips[Math.max(0, ips.length - TRUSTED_PROXY_HOPS)];
+    return isValidIp(ip) ? ip : 'unknown';
 }
 
 /**

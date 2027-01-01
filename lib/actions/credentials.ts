@@ -12,6 +12,7 @@ import { sanitizeCredentialData, computeDiff } from '@/lib/audit-utils';
 import { validateAndExtractKeyCert } from '@/lib/crypto-validation';
 import { after } from 'next/server';
 import { triggerCredentialSync } from '@/lib/sync-engine';
+import { logError } from '@/lib/utils/logger';
 
 // ----------------------------------------------------------------------
 // Zod Schemas
@@ -318,6 +319,7 @@ export async function createCredential(prevState: any, formData: FormData) {
         return { success: true, message: 'Credential created successfully!' };
 
     } catch (error) {
+        logError('createCredential', error);
 
         return { error: 'Failed to create credential. ' + (error as Error).message };
     }
@@ -498,6 +500,7 @@ export async function getCredentials(params?: {
             totalPages: Math.ceil(total / limit)
         };
     } catch (error) {
+        logError('getCredentials', error);
         return { data: [], total: 0, page: 1, totalPages: 0 };
     }
 }
@@ -1121,6 +1124,7 @@ export async function updateCredential(id: string, prevState: any, formData: For
         return { success: true, message: 'Credential updated successfully!' };
 
     } catch (error: any) {
+        logError('updateCredential', error);
         return { error: error.message };
     }
 }

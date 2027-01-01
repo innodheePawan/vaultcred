@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { decrypt } from '@/lib/crypto';
 import { verifyLicenseServerSignature, verifyMlDsaSignature, parseLicenseV2Payload, resolveCurrentDomain } from '@/lib/license-utils';
 import { LICENCE_PUBLIC_KEY, LICENCE_MLDSA_PUBLIC_KEY } from '@/lib/public-key';
+import { logError } from '@/lib/utils/logger';
 
 export type LicenseState = 'UNACTIVATED' | 'COMPROMISED' | 'VALID' | 'GRACE' | 'LOCKED';
 
@@ -78,6 +79,7 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
                 const value = decrypt(valueStr);
                 data[key] = value;
             } catch (e) {
+                logError('license.decrypt', e);
                 // If any key fails decryption, log the exact error for debugging
 
                 CACHED_LICENSE_INFO = { state: 'COMPROMISED' };
@@ -198,7 +200,7 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
                                 }
                             });
                             installationDomain = currentDomain;
-                            invalidateLicenseCache(); // refresh the in-memory license cache
+                            CACHED_LICENSE_INFO = null; // refresh the in-memory license cache
                         }
                     } catch (dbError) {
                         console.error("Failed to automatically save installation domain:", dbError);
@@ -211,7 +213,7 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
                 if (currentDomain === "" || installationDomain !== currentDomain) {
                     console.error(`[License Domain Validation Failed]: Domain mismatch or invalid. Stored: ${installationDomain}, Current: ${currentDomain}`);
                     state = 'UNACTIVATED';
-                    invalidateLicenseCache(); // Invalidate cached state immediately to force subsequent reloads from DB
+                    CACHED_LICENSE_INFO = null; // Invalidate cached state immediately to force subsequent reloads from DB
                 }
             }
         }
@@ -234,6 +236,7 @@ export async function getLicenseState(forceRefresh = false): Promise<LicenseInfo
         return CACHED_LICENSE_INFO;
 
     } catch (error: any) {
+        logError('getLicenseState', error);
 
         // If the DB is unreachable, we don't crash, we return the last known state if available
         // If no state is known, we must assume UNACTIVATED to be safe and let middleware route to /activation
@@ -276,9 +279,41 @@ export async function validateUserLimit(): Promise<boolean> {
     return true;
 }
 
+// The login and activation pages are public, so their licence check is kept in memory: a flood of visits must not read
+// the database and verify the signatures each time. A missing or broken licence is only kept for a
+// few seconds, so an activation handled by another running instance shows up quickly.
+const PUBLIC_LICENSE_TTL_MS = 60 * 1000;
+const PUBLIC_LICENSE_RETRY_MS = 5 * 1000;
+const globalForLicense = globalThis as unknown as {
+    publicLicense?: { info: Promise<LicenseInfo>; expiresAt: number };
+};
+
+/** Licence state for visitors who are not signed in. Only the verified licence is remembered; the domain and dates are checked on every call. */
+export async function getPublicLicenseState(): Promise<LicenseState> {
+    let entry = globalForLicense.publicLicense;
+    if (!entry || entry.expiresAt <= Date.now()) {
+        const fresh = { info: getLicenseState(true), expiresAt: Date.now() + PUBLIC_LICENSE_RETRY_MS };
+        fresh.info.then(result => {
+            if (result.signatureVerified && result.installationDomain) fresh.expiresAt = Date.now() + PUBLIC_LICENSE_TTL_MS;
+        });
+        globalForLicense.publicLicense = entry = fresh;
+    }
+
+    const info = await entry.info;
+    if (!info.signatureVerified || !info.installationDomain || !info.validityTill || !info.graceEnd) return info.state;
+
+    // The stored state belongs to the visitor who triggered the check, so work it out for this one
+    const currentDomain = await resolveCurrentDomain();
+    if (currentDomain !== null && currentDomain !== info.installationDomain) return 'UNACTIVATED';
+    const now = new Date();
+    if (now > info.graceEnd) return 'LOCKED';
+    return now > info.validityTill ? 'GRACE' : 'VALID';
+}
+
 /**
  * Clear the cache explicitly, used after activation/renewal
  */
 export function invalidateLicenseCache() {
     CACHED_LICENSE_INFO = null;
+    globalForLicense.publicLicense = undefined;
 }

@@ -2,6 +2,7 @@
 
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
+import { logError } from '@/lib/utils/logger';
 
 export async function getDatabaseInfo() {
     const session = await auth();
@@ -47,6 +48,7 @@ export async function getDatabaseInfo() {
         latency = Date.now() - start;
         status = 'Connected';
     } catch (e: any) {
+        logError('getDatabaseInfo', e);
         status = 'Disconnected';
         // Database connection check failed
     }
@@ -200,6 +202,7 @@ export async function internalCheckDatabaseDrift() {
 
         return { drift: false };
     } catch (error: any) {
+        logError('checkDatabaseDrift', error);
         // SQL Error during drift check
         return {
             drift: false,
@@ -226,7 +229,7 @@ export async function checkDatabaseDrift() {
 }
 
 /**
- * Triggers a database schema synchronization (prisma db push).
+ * Applies pending database migrations (prisma migrate deploy).
  */
 export async function syncDatabaseAction() {
     const session = await auth();

@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { evaluateAndDispatchExpiryAlerts, AlertEvaluationResult } from '@/lib/alert-engine';
 import { sendExpiryAlertDigestEmail } from '@/lib/email';
 import { ExpiryCredentialItem } from '@/lib/email-templates';
+import { logError } from '@/lib/utils/logger';
 
 /**
  * Returns current Global Expiry Alert policies and user permissions.
@@ -244,6 +245,7 @@ export async function sendTestAlertDigestAction(targetEmail: string, tier: numbe
             message: `Sample Tier ${tier} (${tierDays}d) alert digest successfully dispatched to ${targetEmail}`,
         };
     } catch (err: any) {
+        logError('sendTestAlertDigest', err);
         return { error: `Failed to dispatch test digest: ${err?.message || 'SMTP error'}` };
     }
 }

@@ -2,6 +2,7 @@
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
+import { logError } from '@/lib/utils/logger';
 
 export async function updateUserProfile(formData: FormData) {
     const session = await auth();
@@ -57,6 +58,7 @@ export async function updateUserProfile(formData: FormData) {
 
         return { success: true, message: 'Profile updated successfully' };
     } catch (error: any) {
+        logError('updateUserProfile', error);
         // Profile update failed
         return { error: 'Failed to update profile: ' + error.message };
     }
@@ -95,6 +97,7 @@ export async function updateAlertPreferenceAction(mute: boolean) {
         revalidatePath('/profile');
         return { success: true, message: mute ? 'Expiry alerts muted.' : 'Expiry alerts unmuted.' };
     } catch (err: any) {
+        logError('updateAlertPreference', err);
         return { error: 'Failed to update alert preference: ' + err.message };
     }
 }

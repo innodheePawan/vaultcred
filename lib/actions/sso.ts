@@ -7,8 +7,9 @@ import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { encrypt } from '@/lib/crypto';
 import { logAudit } from '@/lib/actions/audit';
-import { getAppBaseUrl, getSsoUrls } from '@/lib/sso/config';
+import { clearLoginSsoStatus, getAppBaseUrl, getSsoUrls } from '@/lib/sso/config';
 import { discover } from '@/lib/sso/oidc';
+import { logError } from '@/lib/utils/logger';
 
 const SECRET_MASK = '******';
 
@@ -122,7 +123,9 @@ export async function updateSsoSettings(_prevState: any, formData: FormData) {
 
     try {
         await prisma.ssoConfiguration.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
-    } catch {
+        clearLoginSsoStatus();
+    } catch (error) {
+        logError('updateSsoSettings', error);
         return { error: 'Failed to save single sign-on settings.' };
     }
 

@@ -3,6 +3,7 @@
 import { prisma } from '@/lib/prisma';
 import { verifyPassword } from '@/lib/utils/password';
 import { getSecurityState, recordFailure, recordSuccess } from '@/lib/security';
+import { logError } from '@/lib/utils/logger';
 
 import { getClientIp } from '@/lib/utils/ip';
 import { logLoginActivity } from '@/lib/actions/login-activity';
@@ -179,6 +180,7 @@ export async function preLoginCheck(
             requiresCaptcha: false
         };
     } catch (error) {
+        logError('preLoginCheck', error);
         // PreLoginCheck Error
         return { error: 'An error occurred during login.' };
     }

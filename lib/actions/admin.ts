@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { clearRateLimit } from '@/lib/rate-limit';
 import { getSsoConfig, normalizeLoginMethod } from '@/lib/sso/config';
+import { logError } from '@/lib/utils/logger';
 
 // Full admins manage every user. Everyone else who can manage users (Scoped
 // Admins) may only hand out access they hold themselves.
@@ -297,6 +298,8 @@ export async function inviteUser(prevState: any, formData: FormData) {
 
         return { success: true, message: `Invite sent successfully to ${email}` };
     } catch (error: any) {
+        // A plain Error without a code is one of the app's own messages to the user
+        if (error.name !== 'Error' || error.code) logError('inviteUser', error);
         return { error: error.message };
     }
 }
@@ -346,6 +349,7 @@ export async function resendInvite(inviteId: string) {
 
         return { success: true, message: `Invite resent to ${invite.email}` };
     } catch (error: any) {
+        logError('resendInvite', error);
         return { error: error.message };
     }
 }
@@ -626,6 +630,8 @@ export async function updateUser(userId: string, formData: FormData) {
         revalidatePath('/dashboard/admin/users');
         return { success: true, message: 'User updated successfully' };
     } catch (error: any) {
+        // A plain Error without a code is one of the app's own messages to the user
+        if (error.name !== 'Error' || error.code) logError('updateUser', error);
         return { error: error.message };
     }
 }
@@ -745,6 +751,7 @@ export async function deleteUser(userId: string) {
         revalidatePath('/admin/users');
         return { success: true, message: 'User deleted successfully' };
     } catch (error: any) {
+        logError('deleteUser', error);
         return { error: error.message };
     }
 }
@@ -767,6 +774,7 @@ export async function deleteInvite(inviteId: string) {
         revalidatePath('/settings/database');
         return { success: true, message: 'Invite deleted successfully' };
     } catch (error: any) {
+        logError('deleteInvite', error);
         return { error: error.message };
     }
 }

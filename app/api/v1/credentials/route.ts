@@ -5,6 +5,7 @@ import { checkGlobalApiAccess, STANDARD_404_HTML } from "@/lib/api-pipeline";
 import { rateLimitApi } from "@/lib/api-rate-limit";
 import { decrypt } from "@/lib/crypto";
 import { extractClientIp } from "@/lib/utils/ip";
+import { logError } from '@/lib/utils/logger';
 
 import crypto from 'crypto';
 
@@ -121,6 +122,7 @@ export async function GET(req: Request) {
             try {
                 secretPlain = decrypt(client.clientSecretHash);
             } catch (e) {
+                logError('api.credentials.hmacSecret', e);
                 return NextResponse.json({ error: "Internal Configuration Error computing HMAC" }, { status: 500 });
             }
 

@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { randomBytes } from 'crypto';
+import { logError } from '@/lib/utils/logger';
 
 // Inline role normalizer — maps any incoming role string to a valid DB enum value
 const VALID_ROLES = new Set(['SUPER_ADMIN', 'ADMIN', 'AUDITOR', 'VIEWER', 'USER']);
@@ -84,6 +85,7 @@ export async function createInvite(
         await sendInviteEmail(email, token, inviterName);
         emailSent = true;
     } catch (emailError) {
+        logError('sendInviteEmail', emailError);
         // Failed to send invite email
         // Don't throw — the invite is created, email failure is non-fatal
     }

@@ -9,6 +9,7 @@ import { logAudit } from '@/lib/actions/audit';
 import { getSecurityState, recordFailure, recordSuccess } from '@/lib/security';
 import { headers } from 'next/headers';
 import { getClientIp } from '@/lib/utils/ip';
+import { logError } from '@/lib/utils/logger';
 
 export async function authenticate(
     prevState: any,
@@ -161,6 +162,8 @@ export async function registerUser(token: string, formData: FormData) {
         await recordSuccess(null, ip);
         return { success: true };
     } catch (error: any) {
+        // A plain Error without a code is one of the app's own messages to the user
+        if (error.name !== 'Error' || error.code) logError('registerUser', error);
         await recordFailure(null, ip);
         // Registration failed
         return { error: error.message || 'Registration failed' };

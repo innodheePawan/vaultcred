@@ -10,6 +10,7 @@ import { invalidateLicenseCache, getLicenseState } from '@/lib/license-enforceme
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import { extractClientIp } from '@/lib/utils/ip';
+import { logError } from '@/lib/utils/logger';
 
 const ACTIVATION_API_URL = 'https://main.d1vhnqcsa3xxv0.amplifyapp.com/api/activate';
 
@@ -72,6 +73,7 @@ export async function activateProduct(formData: FormData) {
                 }
             }
         } catch (e) {
+            logError('activateProduct.readStoredKeys', e);
             // Ignore DB errors here, fall through to the missing info check
         }
     }
@@ -443,6 +445,7 @@ export async function checkActivationStatus() {
 
         return false;
     } catch (e) {
+        logError('checkActivationStatus', e);
         return false;
     }
 }

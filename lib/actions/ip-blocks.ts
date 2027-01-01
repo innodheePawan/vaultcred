@@ -7,6 +7,7 @@ import { logAudit } from '@/lib/actions/audit';
 import { revalidatePath } from 'next/cache';
 import { getSafeUserContext, canAccess, canEdit, forbiddenError } from '@/lib/iam/permissions';
 import { logForbiddenThrottled } from '@/lib/iam/authorize';
+import { logError } from '@/lib/utils/logger';
 
 /**
  * Fetch all IP security records.
@@ -70,6 +71,7 @@ export async function getIpSecurityRecords(page = 1, limit = 50, startDate?: str
             totalPages: Math.ceil(total / limit)
         };
     } catch (error) {
+        logError('getIpSecurityRecords', error);
         return { data: [], total: 0, page: 1, totalPages: 0 };
     }
 }
@@ -103,6 +105,7 @@ export async function unblockIp(ipAddress: string) {
         revalidatePath('/admin/security-events');
         return { success: true };
     } catch (error) {
+        logError('unblockIp', error);
 
         return { error: 'Failed to unblock IP address.' };
     }

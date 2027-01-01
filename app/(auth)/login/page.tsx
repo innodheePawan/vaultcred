@@ -2,9 +2,9 @@
 import type { Metadata } from 'next';
 import { getSystemSettings } from '@/lib/actions/settings';
 import LoginForm from '@/components/auth/LoginForm';
-import { getLicenseState } from '@/lib/license-enforcement';
+import { getPublicLicenseState } from '@/lib/license-enforcement';
 import Link from 'next/link';
-import { getPublicSsoStatus } from '@/lib/sso/config';
+import { getLoginSsoStatus } from '@/lib/sso/config';
 
 export const metadata: Metadata = {
     title: 'Sign In',
@@ -25,7 +25,7 @@ export default async function LoginPage({
     const isConfigError = errorParam === 'configuration';
 
     const settings = await getSystemSettings();
-    const sso = await getPublicSsoStatus();
+    const sso = await getLoginSsoStatus();
     const logoUrl = settings?.logoUrl;
     const applicationName = settings?.applicationName || 'CredSecure';
 
@@ -33,14 +33,14 @@ export default async function LoginPage({
     let licenseBlocked = false;
     let licenseMessage = '';
     try {
-        const licenseInfo = await getLicenseState(true);
-        if (licenseInfo.state === 'UNACTIVATED') {
+        const licenseState = await getPublicLicenseState();
+        if (licenseState === 'UNACTIVATED') {
             licenseBlocked = true;
             licenseMessage = 'This system has not been activated yet. Please activate your license to continue.';
-        } else if (licenseInfo.state === 'COMPROMISED') {
+        } else if (licenseState === 'COMPROMISED') {
             licenseBlocked = true;
             licenseMessage = 'License integrity check failed. Please re-activate your license.';
-        } else if (licenseInfo.state === 'LOCKED') {
+        } else if (licenseState === 'LOCKED') {
             licenseBlocked = true;
             licenseMessage = 'Your license has expired. Please contact your administrator to renew.';
         }

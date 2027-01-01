@@ -11,6 +11,7 @@ import { after } from 'next/server';
 import { triggerCredentialSync } from '@/lib/sync-engine';
 import { headers } from 'next/headers';
 import { extractClientIp } from '@/lib/utils/ip';
+import { logError } from '@/lib/utils/logger';
 
 // Zod schema for SAP BTP connection validation
 const ConnectionConfigSchema = z.object({
@@ -492,6 +493,7 @@ export async function saveSyncTargetAction(
     revalidatePath('/settings/sync-targets');
     return { success: true };
   } catch (err: any) {
+    if (err.code !== 'P2002') logError('saveSyncTarget', err);
     if (err.code === 'P2002') {
       return { error: 'A synchronization target with this name already exists.' };
     }
@@ -559,6 +561,7 @@ export async function toggleSyncTargetStatusAction(id: string, enable: boolean) 
     revalidatePath('/settings/sync-targets');
     return { success: true };
   } catch (err: any) {
+    logError('toggleSyncTargetStatus', err);
     return { error: `Failed to toggle target status: ${err.message}` };
   }
 }
@@ -620,6 +623,7 @@ export async function deleteSyncTargetAction(id: string) {
     revalidatePath('/settings/sync-targets');
     return { success: true };
   } catch (err: any) {
+    logError('deleteSyncTarget', err);
     return { error: `Failed to delete synchronization target: ${err.message}` };
   }
 }
@@ -688,6 +692,7 @@ export async function getSyncTargets() {
 
     return { success: true, data: maskedTargets };
   } catch (err: any) {
+    logError('getSyncTargets', err);
     return { error: `Failed to fetch synchronization targets: ${err.message}` };
   }
 }
@@ -758,6 +763,7 @@ export async function getSyncTargetById(id: string) {
 
     return { success: true, data: maskedTarget };
   } catch (err: any) {
+    logError('getSyncTargetById', err);
     return { error: `Failed to fetch synchronization target: ${err.message}` };
   }
 }
@@ -898,6 +904,7 @@ export async function getSyncHistoryDetail(id: string) {
 
     return { success: true, data: record };
   } catch (error: any) {
+    logError('getSyncHistoryDetail', error);
     return { error: `Failed to fetch sync detail: ${error.message}` };
   }
 }
@@ -953,6 +960,7 @@ export async function retrySynchronizationAction(historyId: string) {
 
     return { success: true, message: 'Retry triggered successfully' };
   } catch (error: any) {
+    logError('retrySynchronization', error);
     return { error: `Failed to trigger retry: ${error.message}` };
   }
 }

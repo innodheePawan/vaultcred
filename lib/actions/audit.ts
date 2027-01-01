@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 import { getSafeUserContext, canAccess, getScopeFilter, forbiddenError } from '@/lib/iam/permissions';
 import { logForbiddenThrottled } from '@/lib/iam/authorize';
 import { extractClientIp } from '@/lib/utils/ip';
+import { logError } from '@/lib/utils/logger';
 
 export type AuditLogParams = {
     page?: number;
@@ -180,6 +181,7 @@ export async function getAuditLogs({
             totalPages: Math.ceil(total / limit)
         };
     } catch (error: any) {
+        logError('getAuditLogs', error);
 
         return { error: 'Failed to fetch audit logs' };
     }

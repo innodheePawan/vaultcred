@@ -1,10 +1,11 @@
 import path from 'path';
 import { spawn } from 'child_process';
 import { updateTaskStatus, appendTaskLog, clearTaskStatus } from '@/lib/setup-task';
+import { logError } from '@/lib/utils/logger';
 
 /**
- * Internal (non-action) database schema sync used by server boot
- * (instrumentation.ts) and by the admin-authorized syncDatabaseAction.
+ * Applies the pending migrations in prisma/migrations. Used by first-time setup
+ * and by the admin-authorized syncDatabaseAction.
  * This module is intentionally NOT a 'use server' file, so it cannot be
  * invoked directly from the browser as a Server Action.
  * Moved verbatim from lib/actions/setup.ts#syncDatabase.
@@ -34,25 +35,24 @@ export async function runDatabaseSync() {
         // Similarly, explicitly locate schema.prisma dynamically across possible AWS serverless extraction paths.
         // We removed require.resolve() because Next.js Webpack attempts to parse .prisma files as JS and crashes.
         let resolvedSchemaPath = '';
+        // The migrations folder must sit next to the schema, otherwise Prisma finds nothing to apply and still reports success.
         const possibleSchemaPaths = [
             path.join(process.cwd(), 'prisma', 'schema.prisma'), // Standard local path
-            path.join(process.cwd(), 'node_modules', '.prisma', 'client', 'schema.prisma'), // Next.js Traced Prisma Client copy (highly reliable on AWS)
             path.join(process.cwd(), '..', 'prisma', 'schema.prisma'), // Hoisted Next.js monorepo root
-            path.join(process.cwd(), '.next', 'server', 'prisma', 'schema.prisma'), // Internal Next.js bundle output
-            path.join(process.cwd(), '..', 'node_modules', '.prisma', 'client', 'schema.prisma') // Hoisted client bundle
+            path.join(process.cwd(), '.next', 'server', 'prisma', 'schema.prisma') // Internal Next.js bundle output
         ];
 
         for (const sp of possibleSchemaPaths) {
-            const exists = await fsPromises.access(sp).then(() => true).catch(() => false);
+            const migrationsLock = path.join(path.dirname(sp), 'migrations', 'migration_lock.toml');
+            const exists = await Promise.all([fsPromises.access(sp), fsPromises.access(migrationsLock)]).then(() => true).catch(() => false);
             if (exists) {
                 resolvedSchemaPath = sp;
                 break;
             }
         }
 
-        // Final fallback just in case all traces fail, passing the default argument prevents immediate command failure
         if (!resolvedSchemaPath) {
-            resolvedSchemaPath = path.join(process.cwd(), 'prisma', 'schema.prisma');
+            throw new Error('The prisma/migrations folder was not found in this deployment.');
         }
 
         try {
@@ -119,7 +119,7 @@ runPrisma();
 
         // Execute synchronously to prevent serverless freeze
         const spawnPromise = new Promise<{ code: number | null, stdout: string, stderr: string }>((resolve, reject) => {
-            const child = spawn(nodeCommand, [proxyScriptPath, 'db', 'push', '--schema', resolvedSchemaPath, '--accept-data-loss', '--skip-generate'], {
+            const child = spawn(nodeCommand, [proxyScriptPath, 'migrate', 'deploy', '--schema', resolvedSchemaPath], {
                 env: Object.assign({}, process.env, { DATABASE_URL: dbUrl }),
                 cwd: process.cwd(),
                 shell: process.platform === 'win32'
@@ -152,10 +152,11 @@ runPrisma();
         } else {
 
             await updateTaskStatus({ status: 'FAILED', endTime: new Date().toISOString(), error: `Exit code ${code}` });
-            return { error: `Prisma db push failed with exit code ${code}. ${stderr.substring(0, 500)}` };
+            return { error: `Prisma migrate deploy failed with exit code ${code}. ${stderr.substring(0, 500)}` };
         }
 
     } catch (error: any) {
+        logError('runDatabaseSync', error);
 
         await updateTaskStatus({ status: 'FAILED', error: String(error.message) });
         return {

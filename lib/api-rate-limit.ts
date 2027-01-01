@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { rateLimit } from './rate-limit';
 import { getSecurityState, recordFailure } from './security';
+import { logError } from '@/lib/utils/logger';
 
 interface ApiSettingsCache {
     settings: {
@@ -44,6 +45,7 @@ async function getCachedApiSettings() {
 
         return dbSettings;
     } catch (e) {
+        logError('getCachedApiSettings', e);
         // Fallback or previously cached
         if (globalForApiSettings.apiSettingsCache?.settings) {
             return globalForApiSettings.apiSettingsCache.settings;

@@ -12,6 +12,7 @@ import { headers } from "next/headers";
 import { getSecurityState, recordFailure } from "@/lib/security";
 import { getClientIp } from "@/lib/utils/ip";
 import { isPasswordLoginAllowed, openPayload } from "@/lib/sso/config";
+import { logError } from '@/lib/utils/logger';
 
 // OTP instance for verification
 const otp = new OTP();
@@ -65,6 +66,7 @@ async function getUser(email: string): Promise<User | null> {
         });
         return user;
     } catch (error) {
+        logError('auth.getUser', error);
 
         return null;
     }

@@ -6,27 +6,66 @@ import { revalidatePath } from 'next/cache';
 import { logAudit } from './audit';
 import { encrypt, decrypt } from '@/lib/crypto';
 import { verifyConnection } from '@/lib/email';
+import { logError } from '@/lib/utils/logger';
+
+// Name, company and logo shown to visitors who are not signed in. Kept in memory for a minute so
+// traffic on the public pages doesn't read the logo from the database on every visit. Saving new
+// branding clears it here; other running instances pick the change up when their minute is over.
+const PUBLIC_BRANDING_TTL_MS = 60 * 1000;
+type PublicBranding = { applicationName: string; companyName: string; logoUrl: string | null };
+const globalForBranding = globalThis as unknown as {
+    publicBranding?: { value: Promise<PublicBranding>; expiresAt: number };
+};
+
+function getPublicBranding(): Promise<PublicBranding> {
+    const cached = globalForBranding.publicBranding;
+    if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+    // The promise itself is stored, so visitors arriving together share one database read
+    const value = readSystemSettings().then(({ applicationName, companyName, logoUrl }) => ({ applicationName, companyName, logoUrl }));
+    const entry = { value, expiresAt: Date.now() + PUBLIC_BRANDING_TTL_MS };
+    globalForBranding.publicBranding = entry;
+    value.catch(() => {
+        if (globalForBranding.publicBranding === entry) globalForBranding.publicBranding = undefined;
+    });
+    return value;
+}
+
+async function readSystemSettings() {
+    let settings = await prisma.systemSettings.findFirst();
+    if (!settings) {
+        settings = await prisma.systemSettings.create({
+            data: { applicationName: 'CredSecure', companyName: 'Innodhee Services Pvt. Ltd.' }
+        });
+    }
+
+    // Normalize company name if database contains legacy or typo variant
+    if (
+        !settings.companyName ||
+        settings.companyName.toUpperCase().includes('INNODHEE') ||
+        settings.companyName.toUpperCase().includes('INNNODHEE')
+    ) {
+        settings.companyName = 'Innodhee Services Pvt. Ltd.';
+    }
+    return settings;
+}
+
+async function isSignedIn(): Promise<boolean> {
+    try {
+        return !!(await auth())?.user?.id;
+    } catch {
+        return false;
+    }
+}
 
 export async function getSystemSettings() {
     try {
         // Safe check for prisma instance
         if (!prisma) return { applicationName: 'CredSecure', companyName: 'Innodhee Services Pvt. Ltd.', logoUrl: null };
 
-        let settings = await prisma.systemSettings.findFirst();
-        if (!settings) {
-            settings = await prisma.systemSettings.create({
-                data: { applicationName: 'CredSecure', companyName: 'Innodhee Services Pvt. Ltd.' }
-            });
-        }
+        if (!(await isSignedIn())) return await getPublicBranding();
 
-        // Normalize company name if database contains legacy or typo variant
-        if (settings && (
-            !settings.companyName ||
-            settings.companyName.toUpperCase().includes('INNODHEE') ||
-            settings.companyName.toUpperCase().includes('INNNODHEE')
-        )) {
-            settings.companyName = 'Innodhee Services Pvt. Ltd.';
-        }
+        const settings = await readSystemSettings();
 
         // Mask SMTP password for security
         if (settings && (settings as any).smtpPass) {
@@ -47,6 +86,7 @@ export async function getSystemSettings() {
 
         return settings;
     } catch (error) {
+        logError('getSystemSettings', error);
         // Log the specific error to help with debugging (e.g. 500 error cause)
         // Failed to fetch system settings
         return { applicationName: 'CredSecure', companyName: 'Innodhee Services Pvt. Ltd.', logoUrl: null };
@@ -202,6 +242,7 @@ export async function updateGeneralSettings(prevState: any, formData: FormData) 
                 logoUrl,
             },
         });
+        globalForBranding.publicBranding = undefined;
 
         revalidatePath('/settings');
 
@@ -213,6 +254,7 @@ export async function updateGeneralSettings(prevState: any, formData: FormData) 
 
         return { message: 'General settings updated successfully.' };
     } catch (error: any) {
+        logError('updateGeneralSettings', error);
 
         return { error: 'Failed to update settings.' };
     }
@@ -273,6 +315,7 @@ export async function updateSmtpSettings(prevState: any, formData: FormData) {
 
         return { message: 'SMTP settings updated successfully.' };
     } catch (error) {
+        logError('updateSmtpSettings', error);
         return { error: 'Failed to update SMTP settings.' };
     }
 }
@@ -467,6 +510,7 @@ export async function updateSystemSettings(prevState: any, formData: FormData) {
                 updatedBy: session.user.id,
             }
         });
+        globalForBranding.publicBranding = undefined;
 
         // Detect Changes for Audit Log
         const changes: string[] = [];
@@ -522,6 +566,7 @@ export async function updateSystemSettings(prevState: any, formData: FormData) {
         return { success: true, message: 'Settings updated successfully!' };
 
     } catch (error: any) {
+        logError('updateSystemSettings', error);
 
         return { error: error.message || 'Failed to update settings.' };
     }

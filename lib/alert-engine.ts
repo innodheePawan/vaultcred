@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
 import { sendExpiryAlertDigestEmail } from '@/lib/email';
 import { ExpiryCredentialItem } from '@/lib/email-templates';
+import { logError } from '@/lib/utils/logger';
 
 export interface AlertEvaluationResult {
     success: boolean;
@@ -408,6 +409,7 @@ export async function evaluateAndDispatchExpiryAlerts(options?: {
                                 });
                             }
                         } catch (notifErr) {
+                            logError('expiryAlerts.notification', notifErr);
                             // Non-fatal
                         }
                     }

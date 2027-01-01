@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { decrypt, encrypt } from '@/lib/crypto';
+import { logError } from '@/lib/utils/logger';
 
 export type SsoProtocol = 'OIDC' | 'SAML';
 
@@ -32,15 +33,47 @@ export async function getSsoConfig(): Promise<SsoConfig | null> {
             samlIdpIssuer: row.samlIdpIssuer,
             samlIdpCert: row.samlIdpCert,
         };
-    } catch {
+    } catch (error) {
+        logError('getSsoConfig', error);
         return null;
     }
 }
 
-/** What the login page needs to know. */
+/** What pages outside Settings need to know. */
 export async function getPublicSsoStatus(): Promise<{ enabled: boolean; displayName: string }> {
     const config = await getSsoConfig();
+    return toPublicStatus(config);
+}
+
+function toPublicStatus(config: SsoConfig | null) {
     return { enabled: !!config?.enabled, displayName: config?.displayName || 'Single Sign-On' };
+}
+
+// The login page is public, so it remembers the status for a minute instead of reading the database
+// on every visit. "No configuration" can also mean a failed read, so that is only kept for a few
+// seconds. Signing in always checks the database.
+const LOGIN_SSO_TTL_MS = 60 * 1000;
+const LOGIN_SSO_RETRY_MS = 5 * 1000;
+const globalForSso = globalThis as unknown as {
+    loginSso?: { status: Promise<{ enabled: boolean; displayName: string }>; expiresAt: number };
+};
+
+export async function getLoginSsoStatus() {
+    const cached = globalForSso.loginSso;
+    if (cached && cached.expiresAt > Date.now()) return cached.status;
+
+    const status = getSsoConfig().then(config => {
+        if (config) entry.expiresAt = Date.now() + LOGIN_SSO_TTL_MS;
+        return toPublicStatus(config);
+    });
+    const entry = { status, expiresAt: Date.now() + LOGIN_SSO_RETRY_MS };
+    globalForSso.loginSso = entry;
+    return status;
+}
+
+/** Used after the settings are saved, so the login page shows them at once. */
+export function clearLoginSsoStatus() {
+    globalForSso.loginSso = undefined;
 }
 
 export type LoginMethod = 'PASSWORD' | 'SSO';

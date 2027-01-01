@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { getLicenseState } from '@/lib/license-enforcement';
 import { sendEmail } from '@/lib/email';
 import crypto from 'crypto';
+import { logError } from '@/lib/utils/logger';
 
 export const dynamic = 'force-dynamic';
 
@@ -140,6 +141,7 @@ export async function GET(request: Request) {
 
                     await sendEmail(u.email, emailSubject, finalHtml);
                 } catch (emailErr) {
+                    logError('licenseAlerts.sendEmail', emailErr);
 
                     // Crucial: Throw to prevent DB logging, allowing idempotency retry
                     throw emailErr;
@@ -164,6 +166,7 @@ export async function GET(request: Request) {
         return NextResponse.json({ success: true, message: `Dispatched ${milestoneString} alerts to ${superUsers.length} admins.` });
 
     } catch (error: any) {
+        logError('licenseAlerts', error);
         // License Alert Engine Failed
         return NextResponse.json(
             { success: false, error: error.message },

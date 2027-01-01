@@ -2,30 +2,22 @@ export async function register() {
     // Only run this during the Node.js server startup, not Edge Runtime or Build steps
     if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.DATABASE_URL) {
         // Bootstrap sequence started
+        const { logError } = await import('@/lib/utils/logger');
 
         try {
-            // Check for schema drift dynamically
+            // Only report a schema mismatch. The schema is changed by reviewed migrations
+            // during the build, never at server start (see DATABASE_MIGRATIONS.md).
             const { internalCheckDatabaseDrift } = await import('@/lib/actions/database');
             const driftResult = await internalCheckDatabaseDrift();
 
-            if (driftResult && driftResult.error) {
+            if (driftResult.error) {
 
-                return; // Abort sync
+                return;
             }
 
-            if (driftResult && driftResult.drift) {
-                // Schema Drift Detected, attempting database sync
-
-                const { runDatabaseSync: syncDatabase } = await import('@/lib/db-sync');
-                const syncResult = await syncDatabase();
-
-                if (syncResult && syncResult.success) {
-                    // Database successfully synchronized.
-                } else {
-
-                }
-            } else {
-                // Database schema is already in sync.
+            const missing = [...(driftResult.missingTables ?? []), ...(driftResult.missingColumns ?? [])];
+            if (missing.length > 0) {
+                console.error(`[Database] Schema is missing: ${missing.join(', ')}. Run "npx prisma migrate deploy".`);
             }
 
             // --- License State Evaluation (Boot-Time) ---
@@ -36,10 +28,12 @@ export async function register() {
                 const licenseInfo = await getLicenseState(true);
 
             } catch (licenseError) {
+                logError('startup.license', licenseError);
 
             }
 
         } catch (error) {
+            logError('startup', error);
 
         }
     }

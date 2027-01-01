@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { sendOneTimeSecretEmail } from '@/lib/email';
 import { getUserAccessContext, canAccess } from '@/lib/iam/permissions';
 import { isAdminRole } from '@/lib/iam/credential-access';
+import { logError } from '@/lib/utils/logger';
 
 export interface CreateSecretInput {
     secretData: string;
@@ -148,6 +149,7 @@ export async function createOneTimeSecret(input: CreateSecretInput) {
         return { success: true, token: result.token, id: result.secret.id };
 
     } catch (error) {
+        logError('createOneTimeSecret', error);
         return { error: 'Failed to create secret' };
     }
 }
@@ -226,6 +228,7 @@ export async function getMySecrets(page = 1, limit = 10) {
             }
         };
     } catch (error) {
+        logError('getMySecrets', error);
 
         return { data: [], total: 0, page: 1, totalPages: 0, permissions: { CREATE: false, DELETE: false, VIEW: false } };
     }
@@ -265,6 +268,7 @@ export async function revokeSecret(secretId: string) {
         return { success: true };
 
     } catch (error) {
+        logError('revokeSecret', error);
 
         return { error: 'Failed to revoke secret' };
     }
@@ -357,6 +361,7 @@ export async function validateSecretMetadata(token: string) {
         };
 
     } catch (error) {
+        logError('validateSecretMetadata', error);
         return { valid: false, error: 'System error' };
     }
 }
@@ -409,6 +414,7 @@ export async function revealSecret(token: string) {
         return { success: true, secretData: decrypted };
 
     } catch (error) {
+        logError('revealSecret', error);
 
         return { error: 'Failed to reveal' };
     }
@@ -455,6 +461,7 @@ export async function deleteExpiredSecrets() {
         revalidatePath('/one-time-secrets');
         return { success: true, count: result.count };
     } catch (error) {
+        logError('deleteExpiredSecrets', error);
 
         return { error: 'Failed to clean up secrets' };
     }

@@ -8,6 +8,7 @@ import { sendPasswordResetEmail } from '@/lib/email';
 import { decrypt } from '@/lib/crypto';
 import { getSecurityState, recordFailure, recordSuccess } from '@/lib/security';
 import { getClientIp } from '@/lib/utils/ip';
+import { logError } from '@/lib/utils/logger';
 
 import { logLoginActivity } from '@/lib/actions/login-activity';
 import { rateLimit } from '@/lib/rate-limit';
@@ -174,6 +175,7 @@ export async function requestPasswordReset(emailRaw: string, formData?: FormData
 
         return { success: true, message: genericMessage };
     } catch (error) {
+        logError('requestPasswordReset', error);
 
         return { error: 'An unexpected error occurred. Please try again.' };
     }
@@ -217,6 +219,7 @@ export async function validateResetToken(token: string) {
             twoFactorRequired: (user as any).twoFactorEnabled ?? false,
         };
     } catch (error) {
+        logError('validateResetToken', error);
 
         return { valid: false, error: 'An unexpected error occurred.' };
     }
@@ -292,6 +295,7 @@ export async function verifyResetTwoFactor(token: string, code: string) {
         const expiresAt = Date.now() + TWO_FACTOR_PROOF_MS;
         return { verified: true, proof: `${expiresAt}.${signTwoFactorProof(token, expiresAt)}` };
     } catch (error) {
+        logError('verifyResetTwoFactor', error);
 
         return { verified: false, error: 'An unexpected error occurred.' };
     }
@@ -359,6 +363,7 @@ export async function resetPassword(
 
         return { success: true, message: 'Password reset successfully. You can now log in with your new password.' };
     } catch (error) {
+        logError('resetPassword', error);
 
         return { error: 'An unexpected error occurred. Please try again.' };
     }

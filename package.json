@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma db push --accept-data-loss && tsx scripts/seed-roles.ts && next build",
+    "build": "prisma generate && tsx scripts/deploy-database.ts && tsx scripts/seed-roles.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
     "seed": "tsx scripts/seed-roles.ts",
-    "db:setup": "prisma generate && prisma db push --accept-data-loss && tsx scripts/seed-roles.ts"
+    "db:setup": "prisma generate && tsx scripts/deploy-database.ts && tsx scripts/seed-roles.ts"
   },
   "dependencies": {
     "@noble/post-quantum": "0.8.0",

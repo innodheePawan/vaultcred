@@ -12,6 +12,7 @@ import { logLoginActivity } from '@/lib/actions/login-activity';
 import { sendTwoFactorReconfigureEmail } from '@/lib/email';
 import crypto from 'crypto';
 import { verifyPassword } from '@/lib/utils/password';
+import { logError } from '@/lib/utils/logger';
 
 /**
  * Request a 2FA reconfiguration email during the login process.
@@ -75,6 +76,7 @@ export async function requestTwoFactorResetDuringLogin(formData: FormData) {
 
         return { success: true, message: 'Reconfiguration email sent! Please check your inbox.' };
     } catch (error) {
+        logError('requestTwoFactorResetDuringLogin', error);
 
         return { error: 'Failed to process 2FA reset request' };
     }
@@ -107,6 +109,7 @@ export async function requestTwoFactorReconfiguration() {
 
         return { success: true, message: 'Reconfiguration email sent! Please check your inbox.' };
     } catch (error) {
+        logError('requestTwoFactorReconfiguration', error);
 
         return { error: 'Failed to send reconfiguration email' };
     }
@@ -153,6 +156,7 @@ export async function resetTwoFactorWithToken(token: string) {
 
         return { success: true, message: '2FA has been reset. You can now set up a new device.' };
     } catch (error) {
+        logError('resetTwoFactorWithToken', error);
 
         return { error: 'Failed to reset 2FA' };
     }
@@ -223,6 +227,7 @@ export async function generateTwoFactorSetup() {
             secret, // Needed for mobile users who can't scan QR on the same device
         };
     } catch (error) {
+        logError('generateTwoFactorSetup', error);
 
         return { error: 'Failed to generate 2FA setup' };
     }
@@ -299,6 +304,7 @@ export async function enableTwoFactor(code: string) {
 
         return { success: true, message: 'Two-Factor Authentication enabled successfully!' };
     } catch (error) {
+        logError('enableTwoFactor', error);
 
         return { error: 'Failed to enable 2FA' };
     }

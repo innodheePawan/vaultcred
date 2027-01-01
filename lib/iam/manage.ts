@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { logAudit } from '@/lib/actions/audit';
 import { auth } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
+import { logError } from '@/lib/utils/logger';
 
 export async function assignUserToGroup(
     targetUserId: string,
@@ -47,6 +48,7 @@ export async function assignUserToGroup(
         revalidatePath('/admin/users');
         return { success: true };
     } catch (error) {
+        logError('assignUserToGroup', error);
 
         return { error: 'Failed to assign group' };
     }
@@ -72,6 +74,7 @@ export async function removeUserFromGroup(targetUserId: string, groupId: string)
         revalidatePath('/admin/users');
         return { success: true };
     } catch (error) {
+        logError('removeUserFromGroup', error);
 
         return { error: 'Failed to remove group' };
     }
