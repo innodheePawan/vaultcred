@@ -82,9 +82,9 @@ export default async function RequestDemoPage() {
                                     desc: "Detailed activity trails recording every view, creation, and modification."
                                 }
                             ].map((item, idx) => (
-                                <div key={idx} className="p-5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02]">
+                                <div key={idx} className="p-6 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02]">
                                     <h3 className="text-xs font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h3>
-                                    <p className="text-[11px] text-slate-600 dark:text-slate-500 leading-relaxed">{item.desc}</p>
+                                    <p className="text-xs text-slate-600 dark:text-slate-500 leading-relaxed">{item.desc}</p>
                                 </div>
                             ))}
                         </div>

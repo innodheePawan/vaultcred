@@ -59,22 +59,113 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Public website only: use more of the width on large external displays */
+/* Public website only: widths grow with the screen, so large displays are filled like a laptop is */
+@media (min-width: 1360px) {
+  html:has([data-marketing-site]) {
+    --container-3xl: 60vw;
+    --container-4xl: 70vw;
+    --container-5xl: 82vw;
+    --container-6xl: 90vw;
+    --container-7xl: 96vw;
+  }
+}
+
 @media (min-width: 1700px) {
   html:has([data-marketing-site]) {
     font-size: 112.5%;
-    --container-5xl: 76rem;
-    --container-6xl: 82rem;
-    --container-7xl: 88rem;
+    --container-lg: 40rem;
+    --container-xl: 44rem;
+    --container-2xl: 52rem;
   }
 }
 
 @media (min-width: 2400px) {
   html:has([data-marketing-site]) {
     font-size: 125%;
-    --container-5xl: 86rem;
-    --container-6xl: 93rem;
-    --container-7xl: 100rem;
+  }
+}
+
+/* Public website design system
+   Colour (60-30-10): slate leads, navy and white surfaces support, blue is the only accent
+   (headline highlights use .headline-gradient).
+   Green, amber and rose are for status only. Other accent names map to blue, so pages cannot drift.
+   Type: 12 label, 14 small, 16 body, 18 lead, 36 section heading, 48-60 page heading.
+   Spacing: multiples of 8px, with 4px as the half step. */
+html:has([data-marketing-site]) {
+  --color-indigo-50: var(--color-blue-50); --color-indigo-100: var(--color-blue-100); --color-indigo-200: var(--color-blue-200); --color-indigo-300: var(--color-blue-300); --color-indigo-400: var(--color-blue-400); --color-indigo-500: var(--color-blue-500); --color-indigo-600: var(--color-blue-600); --color-indigo-700: var(--color-blue-700); --color-indigo-800: var(--color-blue-800); --color-indigo-900: var(--color-blue-900); --color-indigo-950: var(--color-blue-950);
+  --color-violet-50: var(--color-blue-50); --color-violet-100: var(--color-blue-100); --color-violet-200: var(--color-blue-200); --color-violet-300: var(--color-blue-300); --color-violet-400: var(--color-blue-400); --color-violet-500: var(--color-blue-500); --color-violet-600: var(--color-blue-600); --color-violet-700: var(--color-blue-700); --color-violet-800: var(--color-blue-800); --color-violet-900: var(--color-blue-900); --color-violet-950: var(--color-blue-950);
+  --color-purple-50: var(--color-blue-50); --color-purple-100: var(--color-blue-100); --color-purple-200: var(--color-blue-200); --color-purple-300: var(--color-blue-300); --color-purple-400: var(--color-blue-400); --color-purple-500: var(--color-blue-500); --color-purple-600: var(--color-blue-600); --color-purple-700: var(--color-blue-700); --color-purple-800: var(--color-blue-800); --color-purple-900: var(--color-blue-900); --color-purple-950: var(--color-blue-950);
+  --color-cyan-50: var(--color-blue-50); --color-cyan-100: var(--color-blue-100); --color-cyan-200: var(--color-blue-200); --color-cyan-300: var(--color-blue-300); --color-cyan-400: var(--color-blue-400); --color-cyan-500: var(--color-blue-500); --color-cyan-600: var(--color-blue-600); --color-cyan-700: var(--color-blue-700); --color-cyan-800: var(--color-blue-800); --color-cyan-900: var(--color-blue-900); --color-cyan-950: var(--color-blue-950);
+  --color-sky-50: var(--color-blue-50); --color-sky-100: var(--color-blue-100); --color-sky-200: var(--color-blue-200); --color-sky-300: var(--color-blue-300); --color-sky-400: var(--color-blue-400); --color-sky-500: var(--color-blue-500); --color-sky-600: var(--color-blue-600); --color-sky-700: var(--color-blue-700); --color-sky-800: var(--color-blue-800); --color-sky-900: var(--color-blue-900); --color-sky-950: var(--color-blue-950);
+  --color-teal-50: var(--color-blue-50); --color-teal-100: var(--color-blue-100); --color-teal-200: var(--color-blue-200); --color-teal-300: var(--color-blue-300); --color-teal-400: var(--color-blue-400); --color-teal-500: var(--color-blue-500); --color-teal-600: var(--color-blue-600); --color-teal-700: var(--color-blue-700); --color-teal-800: var(--color-blue-800); --color-teal-900: var(--color-blue-900); --color-teal-950: var(--color-blue-950);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has([data-marketing-site]) {
+    --color-rose-300: oklch(84% 0.05 15);
+    --color-rose-400: oklch(76% 0.08 15);
+    --color-rose-500: oklch(65% 0.1 15);
+  }
+}
+
+/* Public website micro-interactions: every press gets a response, arrows lean towards where they lead */
+html:has([data-marketing-site]) :is(main, nav, footer) :is(a, button) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale, translate;
+  transition-duration: 180ms;
+}
+
+html:has([data-marketing-site]) :is(main, nav) :is(a, button) > svg:last-child:is(.lucide-arrow-right, .lucide-chevron-right) {
+  transition: translate 180ms ease-out;
+}
+
+html:has([data-marketing-site]) :is(a, button):focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+.lift-card {
+  transition: translate 200ms ease-out, border-color 200ms, box-shadow 200ms;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:has([data-marketing-site]) :is(main, nav) :is(a, button):hover > svg:last-child:is(.lucide-arrow-right, .lucide-chevron-right) {
+    translate: 4px 0;
+  }
+
+  .lift-card:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in oklab, var(--color-blue-500) 50%, transparent);
+    box-shadow: 0 16px 32px -16px color-mix(in oklab, var(--color-blue-500) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-marketing-site]) :is(main, nav) button:not([aria-expanded]):active {
+    scale: 0.96;
+  }
+
+  .lift-card:active {
+    scale: 0.99;
+  }
+
+  /* GUARD model on the home page: stays in view while scrolling moves through its stages */
+  @media (min-width: 1024px) and (min-height: 660px) {
+    .guard-story {
+      height: 320vh;
+    }
+
+    .guard-story > div {
+      position: sticky;
+      top: 4rem;
+      min-height: calc(100vh - 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .guard-story .guard-track {
+      height: clamp(20rem, 100vh - 22rem, 26rem);
+    }
   }
 }
 
@@ -93,6 +184,59 @@ body {
 @keyframes marketingSway {
   from { rotate: y -9deg; }
   to { rotate: y 3deg; }
+}
+
+/* Highlighted part of public website headlines: indigo to purple to cyan, drifting slowly. */
+.headline-gradient {
+  width: fit-content;
+  padding-bottom: 0.12em;
+  color: transparent;
+  background: linear-gradient(90deg, #4f46e5, #9333ea 50%, #0891b2) 0 0 / 160% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (prefers-color-scheme: dark) {
+  .headline-gradient {
+    background-image: linear-gradient(90deg, #818cf8, #c084fc 50%, #22d3ee);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline-gradient {
+    animation: headlineGradient 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes headlineGradient {
+  to { background-position: 100% 0; }
+}
+
+/* Connecting line in the home hero card, with a signal travelling down it */
+.signal-line {
+  position: relative;
+  width: 2px;
+  height: 1.5rem;
+  border-radius: 1px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-blue-500) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, var(--color-blue-400));
+    animation: signalDown 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes signalDown {
+  from { translate: 0 -100%; }
+  to { translate: 0 100%; }
 }
 
 .tilt-3d {
@@ -119,7 +263,7 @@ body {
   }
 
   @supports (animation-timeline: view()) {
-    html:has([data-marketing-site]) main section:not(section section, main > section:first-of-type) > * {
+    html:has([data-marketing-site]) main:not([data-scroll-story]) section:not(section section, main > section:first-of-type) > * {
       transform-origin: 50% 0;
       animation: marketingReveal linear both;
       animation-timeline: view();

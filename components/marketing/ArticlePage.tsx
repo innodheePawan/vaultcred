@@ -21,7 +21,7 @@ interface ArticlePageProps {
 const BASE_URL = "https://getcredsecure.com";
 
 const BODY_STYLES = [
-    "space-y-5 text-base leading-relaxed text-slate-700 dark:text-slate-300",
+    "space-y-6 text-base leading-relaxed text-slate-700 dark:text-slate-300",
     "[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h2]:pt-6",
     "[&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_h3]:pt-2",
     "[&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2",
@@ -83,7 +83,7 @@ export async function ArticlePage({
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <main className="relative z-10 pt-16">
-                <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <article className="max-w-[48rem] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
                     <nav aria-label="Breadcrumb" className="text-sm text-slate-600 dark:text-slate-400 mb-6">
                         <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400">Home</Link>
                         {parent && (
@@ -97,7 +97,7 @@ export async function ArticlePage({
                     <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
                         {title}
                     </h1>
-                    <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">{intro}</p>
+                    <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">{intro}</p>
 
                     <div className={`mt-6 ${BODY_STYLES}`}>{children}</div>
 

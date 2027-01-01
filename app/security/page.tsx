@@ -76,22 +76,22 @@ export default async function SecurityPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
-                        <div className="lg:col-span-7 space-y-5 text-left">
+                        <div className="lg:col-span-7 space-y-6 text-left">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
                                 <Shield className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                     SECURITY ARCHITECTURE
                                 </span>
                             </div>
 
-                            <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
+                            <h1 className="text-4xl lg:text-5xl min-[1700px]:text-6xl text-balance font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] max-w-2xl">
                                 <div>Your Credentials Are Sensitive.</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
+                                <div className="headline-gradient mt-1">
                                     CredSecure Is Built to Protect Them.
                                 </div>
                             </h1>
 
-                            <p className="text-base sm:text-lg text-slate-650 dark:text-slate-300 leading-relaxed max-w-xl">
+                            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                                 CredSecure protects credentials through encryption, controlled access, strong authentication, threat protection and complete audit traceability — across both user and application access.
                             </p>
 
@@ -133,7 +133,7 @@ export default async function SecurityPage() {
                             ].map((pillar, idx) => {
                                 const IconComponent = pillar.icon;
                                 return (
-                                    <div key={idx} className="p-3.5 sm:p-4 rounded-xl border border-slate-200/90 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] shadow-2xs hover:border-slate-300 dark:hover:border-white/10 transition-colors flex flex-col justify-between space-y-2">
+                                    <div key={idx} className="p-4 sm:p-4 rounded-xl border border-slate-200/90 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] shadow-2xs hover:border-slate-300 dark:hover:border-white/10 transition-colors flex flex-col justify-between space-y-2">
                                         <div className="flex items-center gap-2">
                                             <IconComponent className={`w-4 h-4 ${pillar.color}`} strokeWidth={2} />
                                             <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-sans">{pillar.title}</span>
@@ -155,10 +155,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <Lock className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 01</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 01</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Cryptographic Secret Protection</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     How secret values are stored, isolated, and processed within the system.
                                 </p>
                             </div>
@@ -185,12 +185,12 @@ export default async function SecurityPage() {
                                         meta: "ENVIRONMENT-BOUND KEYS • CRYPTOGRAPHICALLY INERT REST STATE • ANTI-CO-LOCATION"
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -207,10 +207,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <Fingerprint className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 02</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 02</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Least-Privilege Access Governance</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Identity validation, runtime-computed access scopes, and permission checks on every request.
                                 </p>
                             </div>
@@ -237,12 +237,12 @@ export default async function SecurityPage() {
                                         meta: "SESSION RE-VALIDATION • REVOCATION ON PASSWORD CHANGE • PER-REQUEST CHECKS"
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -259,10 +259,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <AlertTriangle className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 03</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 03</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Adaptive Threat Containment</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Protection for platform workflows against intrusion attempts, credential abuse, and brute-force attacks.
                                 </p>
                             </div>
@@ -289,12 +289,12 @@ export default async function SecurityPage() {
                                         meta: "CUSTODY PATH LOGGING • ADMINISTRATIVE OVERRIDE AUDITS • FORENSIC ACTION TRAIL"
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -311,10 +311,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <ShieldCheck className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 04</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 04</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Identity & Session Governance</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Identity verification, multi-factor authentication, and session lifetime controls.
                                 </p>
                             </div>
@@ -341,12 +341,12 @@ export default async function SecurityPage() {
                                         meta: "SIGNED RECOVERY TOKENS • ANTI-ENUMERATION ARCHITECTURE • SINGLE-USE EXPIRY"
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -363,10 +363,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <Server className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 05</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 05</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">API Security & Integrity</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Controls for machine-to-machine integrations, token validity, and request verification.
                                 </p>
                             </div>
@@ -391,12 +391,12 @@ export default async function SecurityPage() {
                                         meta: "HMAC HASH SIGNATURE • ANTI-REPLAY WINDOW"
                                     },
                                 ].map((t, idx) => (
-                                    <div key={idx} className={`p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 border-t-2 ${t.color} transition-colors flex flex-col justify-between`}>
+                                    <div key={idx} className={`p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 border-t-2 ${t.color} transition-colors flex flex-col justify-between`}>
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{t.tier}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{t.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {t.meta}
                                         </div>
                                     </div>
@@ -413,10 +413,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <KeyRound className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">LAYER 06</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">LAYER 06</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Sovereign Air-Gapped Authority</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     License self-verification, offline operation, and enforcement of licensed limits.
                                 </p>
                             </div>
@@ -443,12 +443,12 @@ export default async function SecurityPage() {
                                         meta: "ACTIVE SEAT GOVERNANCE • BOUNDARY CHECKS • LICENSE ENFORCEMENT"
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
+                                        <div className="text-xs font-mono text-slate-500/80 tracking-wider uppercase mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                             {card.meta}
                                         </div>
                                     </div>
@@ -465,13 +465,13 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <Atom className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">QUANTUM READINESS</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">QUANTUM READINESS</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Post-Quantum Readiness</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Large-scale quantum computers are expected to break today&apos;s public-key cryptography (RSA and elliptic curves). Symmetric encryption and hashing are far less exposed. Here is where each part of CredSecure stands.
                                 </p>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     Secrets stored in the vault are protected with symmetric encryption, so database contents captured today cannot be decrypted later by a quantum computer (&quot;harvest now, decrypt later&quot;), as long as the encryption key stays protected. Data in transit depends on the TLS connection, listed separately.
                                 </p>
                             </div>
@@ -487,14 +487,14 @@ export default async function SecurityPage() {
                                     ].map((row, idx) => (
                                         <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 p-4">
                                             <div className="sm:col-span-4 text-xs font-bold text-slate-900 dark:text-white tracking-tight">{row.area}</div>
-                                            <div className="sm:col-span-4 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{row.tech}</div>
+                                            <div className="sm:col-span-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{row.tech}</div>
                                             <div className="sm:col-span-4">
                                                 <span className={
                                                     row.tone === "ok"
-                                                        ? "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
+                                                        ? "inline-block text-xs font-semibold px-2 py-1 rounded border text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
                                                         : row.tone === "plan"
-                                                            ? "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-amber-700 dark:text-amber-400 border-amber-500/30 bg-amber-500/10"
-                                                            : "inline-block text-[10px] font-semibold px-2 py-0.5 rounded border text-blue-700 dark:text-blue-400 border-blue-500/30 bg-blue-500/10"
+                                                            ? "inline-block text-xs font-semibold px-2 py-1 rounded border text-amber-700 dark:text-amber-400 border-amber-500/30 bg-amber-500/10"
+                                                            : "inline-block text-xs font-semibold px-2 py-1 rounded border text-blue-700 dark:text-blue-400 border-blue-500/30 bg-blue-500/10"
                                                 }>
                                                     {row.status}
                                                 </span>
@@ -502,7 +502,7 @@ export default async function SecurityPage() {
                                         </div>
                                     ))}
                                 </div>
-                                <p className="text-[10px] text-slate-500 mt-3 leading-relaxed">
+                                <p className="text-xs text-slate-500 mt-3 leading-relaxed">
                                     &quot;Quantum-resistant&quot; reflects current guidance: 256-bit symmetric keys and SHA-256-based constructions keep a large security margin against known quantum attacks.
                                 </p>
                             </div>
@@ -517,10 +517,10 @@ export default async function SecurityPage() {
                             <div className="lg:col-span-4 space-y-3">
                                 <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
                                     <FileCheck className="w-4 h-4" strokeWidth={2} />
-                                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">TRUST CENTER</span>
+                                    <span className="text-xs font-mono uppercase tracking-wider font-semibold">TRUST CENTER</span>
                                 </div>
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Trust Center</h2>
-                                <p className="text-xs text-slate-650 dark:text-slate-400 leading-relaxed max-w-sm">
+                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                                     The facts security and procurement teams ask for first: how data is protected, how the platform is tested, and where to find our legal and privacy documents.
                                 </p>
                             </div>
@@ -571,15 +571,15 @@ export default async function SecurityPage() {
                                         links: [{ label: "Contact us", href: "/contact-us" }],
                                     },
                                 ].map((card, idx) => (
-                                    <div key={idx} className="p-5 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
+                                    <div key={idx} className="p-6 rounded-md border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#090d16]/30 hover:bg-slate-100 dark:hover:bg-[#090d16]/60 transition-colors flex flex-col justify-between">
                                         <div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{card.title}</h3>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
                                         </div>
                                         {card.links.length > 0 && (
                                             <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.04]">
                                                 {card.links.map((l) => (
-                                                    <Link key={l.href} href={l.href} className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+                                                    <Link key={l.href} href={l.href} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
                                                         {l.label}
                                                         <ArrowRight className="w-3 h-3" />
                                                     </Link>
@@ -597,14 +597,14 @@ export default async function SecurityPage() {
                 {/* Bottom CTA Section */}
                 <section className="py-24 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-[#090d16]/20">
                     <div className="max-w-3xl mx-auto px-4 text-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                        <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Security You Can Trust, Architecture You Can Verify
                         </h2>
-                        <p className="text-sm text-slate-650 dark:text-slate-400 mb-8 leading-relaxed">
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                             Schedule a technical deep-dive or request cryptographic isolation specs designed for your enterprise infrastructure.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-10 px-6 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-2">
+                            <Button className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-base font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Technical Walkthrough
                                 <ArrowRight className="w-3.5 h-3.5" />
                             </Button>

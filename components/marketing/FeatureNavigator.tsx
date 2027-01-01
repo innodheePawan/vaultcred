@@ -196,7 +196,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
         <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             {/* Header */}
             <div className="mb-6">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Quick Feature Navigator
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">
@@ -232,7 +232,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
                                 onMouseLeave={() => setIsPaused(false)}
                                 aria-hidden={isDuplicate ? true : undefined}
                                 tabIndex={isDuplicate ? -1 : 0}
-                                className={`group/card relative text-left p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] ${feat.hoverBorderColor} hover:shadow-lg dark:hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col justify-between shrink-0 w-[270px] sm:w-[300px] h-[210px] overflow-hidden cursor-pointer`}
+                                className={`group/card relative text-left p-6 sm:p-6 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] ${feat.hoverBorderColor} hover:shadow-lg dark:hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col justify-between shrink-0 w-[270px] sm:w-[300px] h-[210px] overflow-hidden cursor-pointer`}
                             >
                                 {/* Top subtle hover accent bar */}
                                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover/card:via-indigo-500/80 transition-all duration-300" />
@@ -240,7 +240,7 @@ export function FeatureNavigator({ onSelectFeature }: FeatureNavigatorProps) {
                                 <div className="space-y-2">
                                     {/* Icon */}
                                     <div className="flex items-start justify-between gap-3 mb-1">
-                                        <div className={`p-2.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] group-hover/card:bg-slate-200/60 dark:group-hover/card:bg-white/[0.08] transition-colors ${feat.accentColor}`}>
+                                        <div className={`p-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] group-hover/card:bg-slate-200/60 dark:group-hover/card:bg-white/[0.08] transition-colors ${feat.accentColor}`}>
                                             <Icon className="w-5 h-5" strokeWidth={1.75} />
                                         </div>
                                     </div>

@@ -101,17 +101,52 @@ const guessStages: GuessStage[] = [
 
 interface GuessModelVisualProps {
     showSectionHeader?: boolean;
+    /** On large screens, keep the model in view and let scrolling move through the stages */
+    scrollStory?: boolean;
 }
 
-export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualProps) {
+export function GuessModelVisual({ showSectionHeader = true, scrollStory = false }: GuessModelVisualProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isUserHovering, setIsUserHovering] = useState(false);
     const timerRef = useRef<NodeJS.Timeout | null>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const [isScrollDriven, setIsScrollDriven] = useState(false);
+
+    // Same conditions as .guard-story in globals.css
+    useEffect(() => {
+        if (!scrollStory) return;
+        let cancelled = false;
+        let revert: (() => void) | undefined;
+
+        (async () => {
+            const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+            if (cancelled) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const media = gsap.matchMedia();
+            media.add("(min-width: 1024px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)", () => {
+                setIsScrollDriven(true);
+                ScrollTrigger.create({
+                    trigger: sectionRef.current,
+                    start: "top top+=64",
+                    end: "bottom bottom",
+                    onUpdate: ({ progress }) =>
+                        setActiveIndex(Math.min(guessStages.length - 1, Math.floor(progress * guessStages.length))),
+                });
+                return () => setIsScrollDriven(false);
+            });
+            revert = () => media.revert();
+        })();
+
+        return () => {
+            cancelled = true;
+            revert?.();
+        };
+    }, [scrollStory]);
 
     // Default to automatic cycle: advance through G-U-A-R-D stages every 3.8 seconds
     // Temporarily pauses while user is hovering to allow comfortable reading
     useEffect(() => {
-        if (isUserHovering) {
+        if (isUserHovering || isScrollDriven) {
             if (timerRef.current) clearInterval(timerRef.current);
             return;
         }
@@ -123,25 +158,37 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
         return () => {
             if (timerRef.current) clearInterval(timerRef.current);
         };
-    }, [isUserHovering]);
+    }, [isUserHovering, isScrollDriven]);
 
     const handleSelectStage = (idx: number) => {
+        const section = sectionRef.current;
+        if (isScrollDriven && section) {
+            const top = section.getBoundingClientRect().top + window.scrollY - 64;
+            const distance = section.offsetHeight - (window.innerHeight - 64);
+            window.scrollTo({ top: top + (distance * (idx + 0.5)) / guessStages.length, behavior: "smooth" });
+            return;
+        }
         setActiveIndex(idx);
     };
 
     return (
-        <section id="guess-model" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+        <section
+            ref={sectionRef}
+            id="guess-model"
+            className={`px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 ${scrollStory ? "guard-story" : ""}`}
+        >
+            <div className="py-16 lg:py-8">
             {/* Optional Section Header */}
             {showSectionHeader && (
-                <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold tracking-wider uppercase shadow-2xs">
+                <div className="text-center max-w-3xl mx-auto mb-8 space-y-3">
+                    <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold tracking-wider uppercase shadow-2xs">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>OPERATIONAL MODEL</span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
                         The Credential Operations Model
                     </h2>
-                    <p className="text-sm sm:text-base text-slate-650 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed text-balance">
                         A dynamic 5-stage framework for how CredSecure operationalizes credentials across their lifecycle.
                     </p>
                 </div>
@@ -149,19 +196,19 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
 
             {/* Main Interactive Container */}
             <div
-                className="relative rounded-3xl border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#070b14]/80 p-5 sm:p-7 lg:p-9 backdrop-blur-sm shadow-xl"
+                className="relative rounded-3xl border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#070b14]/80 p-6 sm:p-8 lg:p-8 backdrop-blur-sm shadow-xl"
                 onMouseEnter={() => setIsUserHovering(true)}
                 onMouseLeave={() => setIsUserHovering(false)}
             >
                 {/* Subtitle Bar: Center aligned */}
-                <div className="flex items-center justify-center mb-6 pb-4 border-b border-slate-200/90 dark:border-white/[0.08] text-center">
+                <div className={`${scrollStory ? "hidden" : "flex"} items-center justify-center mb-6 pb-4 border-b border-slate-200/90 dark:border-white/[0.08] text-center`}>
                     <span className="text-sm sm:text-base font-mono font-black tracking-wider uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800/60 shadow-2xs">
                         G.U.A.R.D. Framework Flow
                     </span>
                 </div>
 
                 {/* Sliding Expandable Pillar Columns (Accordion Track) - Fixed desktop height to eliminate vertical bottom expansion */}
-                <div className="flex flex-col lg:flex-row gap-3 lg:h-[460px] xl:h-[390px] w-full items-stretch">
+                <div className="flex flex-col lg:flex-row gap-3 guard-track lg:h-[460px] xl:h-[400px] w-full items-stretch">
                     {guessStages.map((stage, idx) => {
                         const isActive = activeIndex === idx;
                         const Icon = stage.icon;
@@ -173,7 +220,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                 tabIndex={0}
                                 aria-expanded={isActive}
                                 aria-label={`Stage: ${stage.letter} - ${stage.title}`}
-                                onMouseEnter={() => handleSelectStage(idx)}
+                                onMouseEnter={() => !isScrollDriven && handleSelectStage(idx)}
                                 onClick={() => handleSelectStage(idx)}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter" || e.key === " ") {
@@ -181,13 +228,13 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                         handleSelectStage(idx);
                                     }
                                 }}
-                                className={`relative rounded-2xl border transition-[flex-grow,flex-shrink,border-color,background-color,box-shadow] duration-500 ease-out cursor-pointer overflow-hidden p-5 sm:p-6 flex flex-col justify-between select-none h-full ${isActive
+                                className={`relative rounded-2xl border transition-[flex-grow,flex-shrink,border-color,background-color,box-shadow] duration-500 ease-out cursor-pointer overflow-hidden p-6 sm:p-6 flex flex-col justify-between select-none h-full ${isActive
                                     ? `lg:flex-[3.5] ${stage.borderLight} bg-white dark:bg-[#0b101d] shadow-xl ${stage.glowColor} ring-1 ring-black/[0.04] dark:ring-white/10`
                                     : "lg:flex-1 border-slate-200/70 dark:border-white/[0.06] bg-white/70 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/[0.12] hover:bg-white dark:hover:bg-white/[0.04] opacity-80 hover:opacity-100"
                                     }`}
                             >
                                 {/* Top Progress Bar Indicator on Active Pillar */}
-                                {isActive && !isUserHovering && (
+                                {isActive && !isUserHovering && !isScrollDriven && (
                                     <div className="absolute top-0 left-0 right-0 h-1 bg-slate-100 dark:bg-white/5 overflow-hidden">
                                         <div
                                             key={activeIndex}
@@ -202,7 +249,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                 <div className="flex flex-col h-full justify-between w-full">
                                     {/* Pillar Header Bar */}
                                     <div className={`flex justify-between ${isActive ? "items-center" : "items-center lg:flex-col lg:items-start lg:gap-2"}`}>
-                                        <div className={`flex gap-2.5 sm:gap-3 ${isActive ? "items-center" : "items-center lg:flex-col lg:items-start lg:gap-1"}`}>
+                                        <div className={`flex gap-2 sm:gap-3 ${isActive ? "items-center" : "items-center lg:flex-col lg:items-start lg:gap-1"}`}>
                                             <span
                                                 className={`font-mono text-3xl sm:text-4xl font-black transition-colors ${isActive ? stage.accentColor : "text-slate-400 dark:text-slate-500"
                                                     }`}
@@ -233,10 +280,10 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                     {isActive ? (
                                         <div
                                             key={`stage-content-${idx}`}
-                                            className="mt-5 sm:mt-6 space-y-4 animate-slide-right-smooth"
+                                            className="mt-6 sm:mt-6 space-y-4 animate-slide-right-smooth"
                                         >
                                             <div>
-                                                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">
+                                                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug">
                                                     {stage.tagline}
                                                 </h3>
                                                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
@@ -245,11 +292,11 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                             </div>
 
                                             {/* Key Capabilities Pills Grid - displaying complete text without truncation */}
-                                            <div className="grid grid-cols-1 xl:grid-cols-3 gap-2.5 pt-2">
+                                            <div className="grid grid-cols-1 xl:grid-cols-3 gap-2 pt-2">
                                                 {stage.keyActions.map((action, i) => (
                                                     <div
                                                         key={i}
-                                                        className="p-2.5 rounded-xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.03] text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs min-w-0"
+                                                        className="p-2 rounded-xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.03] text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs min-w-0"
                                                     >
                                                         <span className={`w-1.5 h-1.5 rounded-full ${stage.bgLight} shrink-0`} />
                                                         <span className="whitespace-normal break-words leading-snug">{action}</span>
@@ -260,10 +307,10 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                                     ) : (
                                         /* Collapsed Preview in Inactive State */
                                         <div className="my-auto hidden xl:block">
-                                            <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug break-words line-clamp-3">
+                                            <div className="text-xs text-slate-500 dark:text-slate-400 leading-snug break-words line-clamp-3">
                                                 {stage.tagline}
                                             </div>
-                                            <div className="mt-4 text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <div className="mt-4 text-xs font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <span>Explore</span>
                                                 <ChevronRight className="w-3 h-3" />
                                             </div>
@@ -272,7 +319,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
 
                                     {/* Pillar Footer Bar - Active Stage badge removed */}
                                     {!isActive && (
-                                        <div className="mt-4 flex items-center justify-end text-[10px] font-mono text-slate-400 dark:text-slate-500 lg:hidden pt-2 border-t border-slate-200/50 dark:border-white/[0.04]">
+                                        <div className="mt-4 flex items-center justify-end text-xs font-mono text-slate-400 dark:text-slate-500 lg:hidden pt-2 border-t border-slate-200/50 dark:border-white/[0.04]">
                                             Tap to view
                                         </div>
                                     )}
@@ -281,6 +328,7 @@ export function GuessModelVisual({ showSectionHeader = true }: GuessModelVisualP
                         );
                     })}
                 </div>
+            </div>
             </div>
         </section>
     );

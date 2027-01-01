@@ -253,22 +253,22 @@ export default async function FeaturesPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
-                        <div className="lg:col-span-7 space-y-5 text-left">
+                        <div className="lg:col-span-7 space-y-6 text-left">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
                                 <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                     FEATURES
                                 </span>
                             </div>
 
-                            <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
+                            <h1 className="text-4xl lg:text-5xl min-[1700px]:text-6xl text-balance font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] max-w-2xl">
                                 <div>Everything You Need to Control</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
+                                <div className="headline-gradient mt-1">
                                     Credential Operations.
                                 </div>
                             </h1>
 
-                            <p className="text-base sm:text-lg text-slate-650 dark:text-slate-300 leading-relaxed max-w-xl">
+                            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                                 From secure storage and access control to API security, audit, vendor access and credential provisioning, CredSecure brings the capabilities needed to manage credential operations in one governed platform.
                             </p>
 
@@ -303,14 +303,14 @@ export default async function FeaturesPage() {
                 {/* CTA */}
                 <section className="py-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-white/[0.01]">
                     <div className="max-w-2xl mx-auto px-4 text-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                        <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             See These Capabilities in Action
                         </h2>
-                        <p className="text-sm text-slate-650 dark:text-slate-400 mb-8 leading-relaxed">
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                             Schedule a walkthrough tailored to the modules most relevant to your credential governance requirements.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
+                            <Button className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-base font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

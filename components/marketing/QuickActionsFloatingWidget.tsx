@@ -42,7 +42,7 @@ export function QuickActionsFloatingWidget() {
             >
                 {/* Header with ChevronRight Hide arrow */}
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/[0.08]">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
                         Quick Links
                     </span>
                     <button
@@ -58,9 +58,9 @@ export function QuickActionsFloatingWidget() {
                 <Link
                     href="/contact-us"
                     onClick={() => setIsOpen(false)}
-                    className="group flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] hover:bg-blue-600 dark:hover:bg-blue-600 hover:border-blue-600 transition-colors shadow-xs"
+                    className="group flex items-center justify-between p-2 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] hover:bg-blue-600 dark:hover:bg-blue-600 hover:border-blue-600 transition-colors shadow-xs"
                 >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2">
                         <MessageSquare className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors" />
                         <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-white transition-colors">
                             Contact Us
@@ -73,9 +73,9 @@ export function QuickActionsFloatingWidget() {
                 <Link
                     href="/request-demo"
                     onClick={() => setIsOpen(false)}
-                    className="group flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] hover:bg-indigo-600 dark:hover:bg-indigo-600 hover:border-indigo-600 transition-colors shadow-xs"
+                    className="group flex items-center justify-between p-2 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-slate-50 dark:bg-white/[0.02] hover:bg-indigo-600 dark:hover:bg-indigo-600 hover:border-indigo-600 transition-colors shadow-xs"
                 >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors" />
                         <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-white transition-colors">
                             Request Demo
@@ -89,7 +89,7 @@ export function QuickActionsFloatingWidget() {
             {!isOpen && (
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="pointer-events-auto bg-slate-900/90 dark:bg-blue-600/90 hover:bg-slate-800 dark:hover:bg-blue-500 text-white backdrop-blur-md border-l border-t border-b border-white/20 shadow-xl rounded-l-full py-3.5 px-2 flex items-center justify-center cursor-pointer transition-all duration-200 group hover:-translate-x-1"
+                    className="pointer-events-auto bg-slate-900/90 dark:bg-blue-600/90 hover:bg-slate-800 dark:hover:bg-blue-500 text-white backdrop-blur-md border-l border-t border-b border-white/20 shadow-xl rounded-l-full py-4 px-2 flex items-center justify-center cursor-pointer transition-all duration-200 group hover:-translate-x-1"
                     title="Show Quick Links"
                     aria-label="Show Quick Links"
                 >

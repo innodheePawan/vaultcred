@@ -351,22 +351,22 @@ export default async function UseCasesPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                         
                         {/* Left Content Column */}
-                        <div className="lg:col-span-7 space-y-5 text-left">
+                        <div className="lg:col-span-7 space-y-6 text-left">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
                                 <Workflow className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                     USE CASES
                                 </span>
                             </div>
 
-                            <h1 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.25] max-w-2xl">
+                            <h1 className="text-4xl lg:text-5xl min-[1700px]:text-6xl text-balance font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] max-w-2xl">
                                 <div>Real Credential Problems.</div>
-                                <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 mt-1">
+                                <div className="headline-gradient mt-1">
                                     Practical Ways CredSecure Solves Them.
                                 </div>
                             </h1>
 
-                            <p className="text-base sm:text-lg text-slate-650 dark:text-slate-300 leading-relaxed max-w-xl">
+                            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                                 See how CredSecure helps organizations control credential access, reduce manual handling, automate credential delivery, and maintain visibility across real operational workflows.
                             </p>
 
@@ -400,12 +400,12 @@ export default async function UseCasesPage() {
 
                 {/* Tier 2: Structured Cards (Standard 2x2 Grid) */}
                 <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-6">Additional Use Cases</div>
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-6">Additional Use Cases</div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {tier2UseCases.map((uc, idx) => {
                             const CardIcon = uc.icon;
                             return (
-                                <div key={idx} className="p-5 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/[0.1] transition-colors flex flex-col justify-between">
+                                <div key={idx} className="p-6 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/[0.1] transition-colors flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-start justify-between gap-2 mb-3">
                                             <div className="flex items-center gap-2 min-w-0">
@@ -416,11 +416,11 @@ export default async function UseCasesPage() {
                                         </div>
                                         <p className="text-xs text-slate-600 dark:text-slate-500 leading-relaxed mb-4">{uc.desc}</p>
                                     </div>
-                                    <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-white/[0.04]">
+                                    <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/[0.04]">
                                         {uc.outcomes.map((o, oIdx) => (
                                             <div key={oIdx} className="flex items-start gap-2">
-                                                <div className="w-1 h-1 rounded-full bg-indigo-500/50 mt-1.5 shrink-0" />
-                                                <span className="text-[11px] text-slate-600 dark:text-slate-400">{o}</span>
+                                                <div className="w-1 h-1 rounded-full bg-indigo-500/50 mt-2 shrink-0" />
+                                                <span className="text-xs text-slate-600 dark:text-slate-400">{o}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -433,14 +433,14 @@ export default async function UseCasesPage() {
                 {/* CTA */}
                 <section className="py-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-white/[0.01]">
                     <div className="max-w-2xl mx-auto px-4 text-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                        <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Which Workflow Matters Most to You?
                         </h2>
                         <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                             Schedule a tailored walkthrough focused on the operational credential workflows most critical to your organization.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
+                            <Button className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-base font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

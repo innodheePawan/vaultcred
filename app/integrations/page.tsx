@@ -74,17 +74,17 @@ export default async function IntegrationsPage() {
                     HERO
                 ═══════════════════════════════════════════════════════════ */}
                 <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                    <div className="max-w-3xl mx-auto text-center space-y-5">
+                    <div className="max-w-3xl mx-auto text-center space-y-6">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
                             <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                                 INTEGRATIONS & APIS
                             </span>
                         </div>
 
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        <h1 className="text-4xl lg:text-5xl min-[1700px]:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                             Connect CredSecure to Your{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400">
+                            <span className="headline-gradient">
                                 Business Applications
                             </span>
                         </h1>
@@ -115,8 +115,8 @@ export default async function IntegrationsPage() {
                 <section className="border-t border-slate-200 dark:border-white/[0.05] py-16 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-[#05080f]">
                     <div className="max-w-6xl mx-auto">
                         <div className="text-center mb-12">
-                            <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">How It Works</div>
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+                            <div className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">How It Works</div>
+                            <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight text-slate-900 dark:text-white mb-3">
                                 Two Ways to Integrate
                             </h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
@@ -128,12 +128,12 @@ export default async function IntegrationsPage() {
 
                             {/* Path 1: Applications Retrieve Credentials */}
                             <div className="p-8 rounded-2xl border border-indigo-500/20 dark:border-indigo-400/20 bg-white dark:bg-[#0b0f19] shadow-lg">
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                                         <Code2 className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-500 font-bold">Integration Path 1</div>
+                                        <div className="text-xs font-mono uppercase tracking-widest text-indigo-500 font-bold">Integration Path 1</div>
                                         <h3 className="text-base font-bold text-slate-900 dark:text-white">Applications Retrieve Credentials</h3>
                                     </div>
                                 </div>
@@ -143,7 +143,7 @@ export default async function IntegrationsPage() {
                                 </p>
 
                                 {/* Flow diagram */}
-                                <div className="bg-slate-50 dark:bg-[#060a13] rounded-xl p-4 mb-5 space-y-2">
+                                <div className="bg-slate-50 dark:bg-[#060a13] rounded-xl p-4 mb-6 space-y-2">
                                     {[
                                         { step: "1", label: "Application authenticates", detail: "Using assigned API client credentials" },
                                         { step: "2", label: "CredSecure validates", detail: "Authorized client, scope and environment" },
@@ -151,17 +151,17 @@ export default async function IntegrationsPage() {
                                         { step: "4", label: "Access is audited", detail: "Every retrieval is logged centrally" },
                                     ].map((item) => (
                                         <div key={item.step} className="flex items-start gap-3">
-                                            <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/50 rounded px-1.5 py-0.5 shrink-0 mt-0.5">{item.step}</span>
+                                            <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/50 rounded px-2 py-1 shrink-0 mt-0.5">{item.step}</span>
                                             <div>
                                                 <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">{item.label}</div>
-                                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{item.detail}</div>
+                                                <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">{item.detail}</div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold mb-2">Supported Authentication Methods</div>
+                                    <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-bold mb-2">Supported Authentication Methods</div>
                                     {[
                                         "OAuth 2.0 Client Credentials flow",
                                         "Client certificate (mTLS) binding via your TLS gateway",
@@ -175,8 +175,8 @@ export default async function IntegrationsPage() {
                                     ))}
                                 </div>
 
-                                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
-                                    <Link href="/use-cases/application-credential-provisioning" className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 uppercase tracking-wider transition-colors">
+                                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
+                                    <Link href="/use-cases/application-credential-provisioning" className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 uppercase tracking-wider transition-colors">
                                         See Application Provisioning Use Case <ChevronRight className="w-3.5 h-3.5" />
                                     </Link>
                                 </div>
@@ -184,12 +184,12 @@ export default async function IntegrationsPage() {
 
                             {/* Path 2: CredSecure Delivers Credentials */}
                             <div className="p-8 rounded-2xl border border-cyan-500/20 dark:border-cyan-400/20 bg-white dark:bg-[#0b0f19] shadow-lg">
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
                                         <Send className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-500 font-bold">Integration Path 2</div>
+                                        <div className="text-xs font-mono uppercase tracking-widest text-cyan-500 font-bold">Integration Path 2</div>
                                         <h3 className="text-base font-bold text-slate-900 dark:text-white">CredSecure Delivers Credentials</h3>
                                     </div>
                                 </div>
@@ -199,7 +199,7 @@ export default async function IntegrationsPage() {
                                 </p>
 
                                 {/* Flow diagram */}
-                                <div className="bg-slate-50 dark:bg-[#060a13] rounded-xl p-4 mb-5 space-y-2">
+                                <div className="bg-slate-50 dark:bg-[#060a13] rounded-xl p-4 mb-6 space-y-2">
                                     {[
                                         { step: "1", label: "Administrator configures target", detail: "Set up the integration target in CredSecure" },
                                         { step: "2", label: "Credential is created or updated", detail: "By an authorized user or vendor in CredSecure" },
@@ -207,17 +207,17 @@ export default async function IntegrationsPage() {
                                         { step: "4", label: "Activity is audited", detail: "Creation, sync and access are fully logged" },
                                     ].map((item) => (
                                         <div key={item.step} className="flex items-start gap-3">
-                                            <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800/50 rounded px-1.5 py-0.5 shrink-0 mt-0.5">{item.step}</span>
+                                            <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800/50 rounded px-2 py-1 shrink-0 mt-0.5">{item.step}</span>
                                             <div>
                                                 <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">{item.label}</div>
-                                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{item.detail}</div>
+                                                <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">{item.detail}</div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold mb-2">Benefits</div>
+                                    <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-bold mb-2">Benefits</div>
                                     {[
                                         "Reduce manual credential handling by internal teams",
                                         "Allow vendors to onboard credentials directly in scope",
@@ -231,8 +231,8 @@ export default async function IntegrationsPage() {
                                     ))}
                                 </div>
 
-                                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
-                                    <Link href="/use-cases#btp-security-material-provisioning" className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 uppercase tracking-wider transition-colors">
+                                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.06]">
+                                    <Link href="/use-cases#btp-security-material-provisioning" className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 uppercase tracking-wider transition-colors">
                                         See BTP Provisioning Use Case <ChevronRight className="w-3.5 h-3.5" />
                                     </Link>
                                 </div>
@@ -247,8 +247,8 @@ export default async function IntegrationsPage() {
                 <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05]">
                     <div className="max-w-4xl mx-auto">
                         <div className="text-center mb-10">
-                            <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Integration Availability</div>
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+                            <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold mb-2">Integration Availability</div>
+                            <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight text-slate-900 dark:text-white mb-3">
                                 Integration Matrix
                             </h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
@@ -258,7 +258,7 @@ export default async function IntegrationsPage() {
 
                         {/* Disclaimer notice */}
                         <div className="mb-8 p-4 rounded-xl border border-amber-200 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-950/20">
-                            <div className="flex items-start gap-2.5">
+                            <div className="flex items-start gap-2">
                                 <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                 <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
                                     <strong>Honest integration availability:</strong> The table below distinguishes between integrations that are implemented today, systems that can connect using standard CredSecure APIs, and possibilities that require further evaluation. We do not list vendor logos as pre-built integrations unless the corresponding integration is actually implemented.
@@ -268,10 +268,10 @@ export default async function IntegrationsPage() {
 
                         <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-white/[0.06]">
                             {/* Table header */}
-                            <div className="grid grid-cols-12 bg-slate-100 dark:bg-[#060a13] border-b border-slate-200 dark:border-white/[0.06] px-5 py-3">
-                                <div className="col-span-5 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">System / Platform</div>
-                                <div className="col-span-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Availability</div>
-                                <div className="col-span-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Notes</div>
+                            <div className="grid grid-cols-12 bg-slate-100 dark:bg-[#060a13] border-b border-slate-200 dark:border-white/[0.06] px-6 py-3">
+                                <div className="col-span-5 text-xs font-mono uppercase tracking-widest text-slate-500 font-bold">System / Platform</div>
+                                <div className="col-span-3 text-xs font-mono uppercase tracking-widest text-slate-500 font-bold">Availability</div>
+                                <div className="col-span-4 text-xs font-mono uppercase tracking-widest text-slate-500 font-bold">Notes</div>
                             </div>
 
                             {/* Rows */}
@@ -314,18 +314,18 @@ export default async function IntegrationsPage() {
                             ].map((row, idx) => {
                                 const RowIcon = row.icon;
                                 return (
-                                    <div key={idx} className={`grid grid-cols-12 px-5 py-4 border-b border-slate-200 dark:border-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors ${idx === 4 ? "border-b-0" : ""}`}>
-                                        <div className="col-span-5 flex items-center gap-2.5">
+                                    <div key={idx} className={`grid grid-cols-12 px-6 py-4 border-b border-slate-200 dark:border-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors ${idx === 4 ? "border-b-0" : ""}`}>
+                                        <div className="col-span-5 flex items-center gap-2">
                                             <RowIcon className="w-4 h-4 text-slate-500 shrink-0" strokeWidth={1.5} />
                                             <span className="text-sm font-medium text-slate-900 dark:text-white">{row.system}</span>
                                         </div>
                                         <div className="col-span-3 flex items-center">
-                                            <span className={`text-[10px] font-mono font-bold uppercase tracking-wide px-2 py-0.5 rounded border ${row.availColor}`}>
+                                            <span className={`text-xs font-mono font-bold uppercase tracking-wide px-2 py-1 rounded border ${row.availColor}`}>
                                                 {row.availability}
                                             </span>
                                         </div>
                                         <div className="col-span-4 flex items-center">
-                                            <span className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{row.notes}</span>
+                                            <span className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{row.notes}</span>
                                         </div>
                                     </div>
                                 );
@@ -340,8 +340,8 @@ export default async function IntegrationsPage() {
                 <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-white/[0.05] bg-slate-100/50 dark:bg-[#05080f]">
                     <div className="max-w-4xl mx-auto">
                         <div className="text-center mb-10">
-                            <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Defense in Depth</div>
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+                            <div className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Defense in Depth</div>
+                            <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight text-slate-900 dark:text-white mb-3">
                                 Layered Security Tiers: Standard, Secure, and Enterprise
                             </h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
@@ -385,11 +385,11 @@ export default async function IntegrationsPage() {
                                         <div>
                                             <div className="flex items-start justify-between gap-2 mb-3">
                                                 <ItemIcon className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-                                                <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${item.badgeColor}`}>{item.badge}</span>
+                                                <span className={`text-xs font-mono font-bold uppercase tracking-wider px-2 py-1 rounded border ${item.badgeColor}`}>{item.badge}</span>
                                             </div>
                                             <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide mb-1">{item.title}</h3>
-                                            <div className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400/90 mb-2.5 font-medium">{item.stack}</div>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
+                                            <div className="text-xs font-mono text-indigo-600 dark:text-indigo-400/90 mb-2 font-medium">{item.stack}</div>
+                                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     </div>
                                 );
@@ -399,28 +399,28 @@ export default async function IntegrationsPage() {
                         {/* Example workflow */}
                         <div className="p-6 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#0b0f19]">
                             <div className="flex items-center justify-between mb-3 border-b border-slate-200 dark:border-white/[0.04] pb-3">
-                                <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">API Retrieval Pipeline: Tiered Enforcement</div>
-                                <span className="text-[10px] font-mono text-purple-600 dark:text-purple-400 font-medium">Enterprise Tier Active</span>
+                                <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-bold">API Retrieval Pipeline: Tiered Enforcement</div>
+                                <span className="text-xs font-mono text-purple-600 dark:text-purple-400 font-medium">Enterprise Tier Active</span>
                             </div>
-                            <div className="font-mono text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
+                            <div className="font-mono text-xs text-slate-700 dark:text-slate-300 space-y-2">
                                 <div className="text-slate-500 dark:text-slate-500"># Step 1: Obtain scoped JWT token using client credentials</div>
                                 <div className="pl-2 border-l border-slate-200 dark:border-white/[0.08]">
                                     <span className="text-indigo-600 dark:text-indigo-400 font-semibold">POST</span>
                                     <span className="text-slate-700 dark:text-slate-300"> /oauth/token</span>
-                                    <span className="text-slate-500 block text-[11px] mt-0.5">{`Payload: { "client_id": "app_client_...", "client_secret": "..." }`}</span>
+                                    <span className="text-slate-500 block text-xs mt-0.5">{`Payload: { "client_id": "app_client_...", "client_secret": "..." }`}</span>
                                 </div>
                                 <div className="text-slate-500 dark:text-slate-500 pt-1"># Step 2: Layered retrieval with mTLS verification + HMAC request signing</div>
-                                <div className="pl-2 border-l border-slate-200 dark:border-white/[0.08] space-y-0.5">
+                                <div className="pl-2 border-l border-slate-200 dark:border-white/[0.08] space-y-1">
                                     <div>
                                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">GET</span>
                                         <span className="text-slate-700 dark:text-slate-300"> /api/v1/credentials/retrieve?id=cred_8f29c</span>
                                     </div>
-                                    <div className="text-[11px] text-slate-500">Authorization: Bearer &lt;jwt_access_token&gt; <span className="text-slate-400"># Scoped OAuth bearer token</span></div>
-                                    <div className="text-[11px] text-slate-500">X-Client-Verify: SUCCESS <span className="text-slate-400"># Mutual TLS certificate validated</span></div>
-                                    <div className="text-[11px] text-slate-500">X-Api-Signature: &lt;hmac_sha256_hex&gt; <span className="text-slate-400"># Signed path + timestamp with client secret</span></div>
-                                    <div className="text-[11px] text-slate-500">X-Api-Timestamp: 1729505400 <span className="text-slate-400"># Sliding window replay protection</span></div>
+                                    <div className="text-xs text-slate-500">Authorization: Bearer &lt;jwt_access_token&gt; <span className="text-slate-400"># Scoped OAuth bearer token</span></div>
+                                    <div className="text-xs text-slate-500">X-Client-Verify: SUCCESS <span className="text-slate-400"># Mutual TLS certificate validated</span></div>
+                                    <div className="text-xs text-slate-500">X-Api-Signature: &lt;hmac_sha256_hex&gt; <span className="text-slate-400"># Signed path + timestamp with client secret</span></div>
+                                    <div className="text-xs text-slate-500">X-Api-Timestamp: 1729505400 <span className="text-slate-400"># Sliding window replay protection</span></div>
                                 </div>
-                                <div className="pt-2 border-t border-slate-200 dark:border-white/[0.04] text-[11px] text-slate-500 dark:text-slate-400">
+                                <div className="pt-2 border-t border-slate-200 dark:border-white/[0.04] text-xs text-slate-500 dark:text-slate-400">
                                     ✓ Every retrieval undergoes identity attestation, scope filtering, rate limit evaluation, and differential audit logging.
                                 </div>
                             </div>
@@ -433,14 +433,14 @@ export default async function IntegrationsPage() {
                 ═══════════════════════════════════════════════════════════ */}
                 <section className="py-20 border-t border-slate-200 dark:border-white/[0.06]">
                     <div className="max-w-2xl mx-auto px-4 text-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                        <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Discuss Your Integration Requirements
                         </h2>
                         <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                             Organizations can discuss their systems and requirements to evaluate additional integration possibilities. Schedule a conversation with our team.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
+                            <Button className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-base font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

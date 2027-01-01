@@ -23,7 +23,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed font-normal">
                             Operational credential governance infrastructure for enterprises managing application credentials, service accounts, and integration ecosystems.
                         </p>
-                        <div className="flex items-start gap-2.5">
+                        <div className="flex items-start gap-2">
                             <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                             <div className="text-sm">
                                 <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Registered Office</span>
@@ -40,7 +40,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             Product
                         </h4>
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-2">
                             <li>
                                 <Link
                                     href="/platform"
@@ -81,7 +81,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             Solutions
                         </h4>
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-2">
                             <li>
                                 <Link
                                     href="/use-cases"
@@ -131,19 +131,19 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                             Contact Us
                         </h4>
                         <ul className="space-y-3">
-                            <li className="flex items-start gap-2.5">
+                            <li className="flex items-start gap-2">
                                 <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                                 <div className="text-sm min-w-0">
                                     <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Email</span>
                                     <a
                                         href="mailto:credsecure@innodhee.com"
-                                        className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium text-xs sm:text-[13px] xl:text-sm whitespace-nowrap block"
+                                        className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium text-xs sm:text-sm xl:text-sm whitespace-nowrap block"
                                     >
                                         credsecure@innodhee.com
                                     </a>
                                 </div>
                             </li>
-                            <li className="flex items-start gap-2.5">
+                            <li className="flex items-start gap-2">
                                 <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                                 <div className="text-sm">
                                     <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Phone</span>
@@ -155,7 +155,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                                     </a>
                                 </div>
                             </li>
-                            <li className="flex items-start gap-2.5">
+                            <li className="flex items-start gap-2">
                                 <Linkedin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                                 <div className="text-sm">
                                     <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">LinkedIn</span>
@@ -218,7 +218,7 @@ export function MarketingFooter({ applicationName, companyName }: MarketingFoote
                         </div>
 
                         {/* Copyright */}
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium pt-0.5 lg:whitespace-nowrap">
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium pt-1 lg:whitespace-nowrap">
                             &copy; {new Date().getFullYear()} {companyName || "Innodhee Services Pvt. Ltd."} All rights reserved.
                         </p>
                     </div>

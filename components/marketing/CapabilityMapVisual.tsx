@@ -54,23 +54,23 @@ export function CapabilityMapVisual() {
 
             {/* Header Tag */}
             <div className="relative z-10 flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3 mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold flex items-center gap-2">
+                <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
                     Capability Map
                 </span>
-                <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
+                <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded-full font-bold uppercase tracking-wider border border-indigo-500/20">
                     Platform Structure
                 </span>
             </div>
 
             {/* Central CredSecure Hub Node */}
             <div className="relative z-10 flex flex-col items-center mb-4">
-                <div className="w-40 py-2.5 px-4 rounded-xl border border-indigo-500/40 dark:border-indigo-400/40 bg-gradient-to-b from-indigo-900 via-slate-900 to-slate-950 text-white text-center shadow-[0_0_20px_rgba(99,102,241,0.25)] flex flex-col items-center justify-center gap-1 transition-transform duration-300 hover:scale-105">
+                <div className="w-40 py-2 px-4 rounded-xl border border-indigo-500/40 dark:border-indigo-400/40 bg-gradient-to-b from-indigo-900 via-slate-900 to-slate-950 text-white text-center shadow-[0_0_20px_rgba(99,102,241,0.25)] flex flex-col items-center justify-center gap-1 transition-transform duration-300 hover:scale-105">
                     <img src="/shield-logo.png" alt="CredSecure Shield Logo" className="h-6 w-6 object-contain" />
                     <span className="text-xs font-black tracking-widest font-mono text-white uppercase">
                         CREDSECURE
                     </span>
-                    <span className="text-[10px] font-mono text-indigo-300/80 uppercase tracking-wider">
+                    <span className="text-xs font-mono text-indigo-300/80 uppercase tracking-wider">
                         Platform Core
                     </span>
                 </div>
@@ -87,7 +87,7 @@ export function CapabilityMapVisual() {
                             key={fam.id}
                             onMouseEnter={() => setHoveredFamily(fam.id)}
                             onMouseLeave={() => setHoveredFamily(null)}
-                            className={`p-3 sm:p-3.5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                            className={`p-3 sm:p-4 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                                 isHovered
                                     ? "border-indigo-500/60 dark:border-indigo-400/60 bg-slate-50 dark:bg-indigo-950/30 shadow-md scale-[1.02]"
                                     : "border-slate-200/90 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02]"
@@ -98,14 +98,14 @@ export function CapabilityMapVisual() {
                                     <div className={`p-1 rounded-md ${fam.badgeBg} border`}>
                                         <IconComponent className="w-3.5 h-3.5" strokeWidth={2} />
                                     </div>
-                                    <span className="text-[11px] font-mono font-extrabold tracking-widest text-slate-800 dark:text-slate-200">
+                                    <span className="text-xs font-mono font-extrabold tracking-widest text-slate-800 dark:text-slate-200">
                                         {fam.title}
                                     </span>
                                 </div>
 
                                 <div className="space-y-1 pl-1">
                                     {fam.modules.map((m, idx) => (
-                                        <div key={idx} className="flex items-center gap-1.5 text-[10px] font-mono text-slate-600 dark:text-slate-300">
+                                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
                                             <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
                                             <span className="truncate">{m}</span>
                                         </div>
@@ -120,11 +120,11 @@ export function CapabilityMapVisual() {
             {/* Bottom Caption */}
             <div className="relative z-10 pt-3 border-t border-slate-100 dark:border-white/[0.06] text-center min-h-[30px] flex items-center justify-center">
                 {hoveredFamily ? (
-                    <p className="text-[11px] text-indigo-600 dark:text-indigo-300 font-medium transition-all duration-200">
+                    <p className="text-xs text-indigo-600 dark:text-indigo-300 font-medium transition-all duration-200">
                         {families.find(f => f.id === hoveredFamily)?.desc}
                     </p>
                 ) : (
-                    <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-wider">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                         4 Capability Families • 10 Integrated Modules • Unified Governance
                     </p>
                 )}

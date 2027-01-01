@@ -75,11 +75,11 @@ export function GuessStageBadge({
     return (
         <div
             title={`Operational Stages: ${activeStageTitles.join(" · ")}`}
-            className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-slate-200 dark:border-white/[0.07] bg-slate-50 dark:bg-white/[0.03] font-mono text-[10px] select-none ${
+            className={`inline-flex items-center gap-2 px-2 py-1 rounded-md border border-slate-200 dark:border-white/[0.07] bg-slate-50 dark:bg-white/[0.03] font-mono text-xs select-none ${
                 compact ? "" : ""
             }`}
         >
-            <span className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-1.5 border-r border-slate-200 dark:border-white/[0.07]">
+            <span className="text-xs font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest pr-2 border-r border-slate-200 dark:border-white/[0.07]">
                 GUARD
             </span>
 
@@ -93,7 +93,7 @@ export function GuessStageBadge({
                             key={idx}
                             title={`${slot.letter} — ${slot.title}`}
                             aria-label={`${slot.title}${active ? " (active)" : ""}`}
-                            className={`w-[15px] h-[15px] rounded-sm flex items-center justify-center font-bold text-[10px] leading-none transition-all duration-200 ${
+                            className={`w-[15px] h-[15px] rounded-sm flex items-center justify-center font-bold text-xs leading-none transition-all duration-200 ${
                                 active
                                     ? emphasized
                                         ? "bg-indigo-600 text-white dark:bg-indigo-500 ring-1 ring-indigo-400/40"

@@ -103,7 +103,7 @@ export default async function PlatformPage() {
                 <section className="scroll-mt-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/30 dark:bg-white/[0.01] py-12 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-8">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold mb-2">Platform Coverage</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold mb-2">Platform Coverage</div>
                             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Supported Credential Types</h2>
                             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                                 Centralized security and governance across six specialized credential categories.
@@ -118,10 +118,10 @@ export default async function PlatformPage() {
                                 { name: "Encrypted File", desc: "ZIP, TAR & secret files", icon: FileLock },
                                 { name: "Secure Note", desc: "Recovery & operational notes", icon: FileText },
                             ].map((type, idx) => (
-                                <div key={idx} className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-1.5 shadow-2xs">
+                                <div key={idx} className="p-4 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-2 shadow-2xs">
                                     <type.icon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" strokeWidth={1.75} />
                                     <div className="text-xs font-bold text-slate-900 dark:text-white">{type.name}</div>
-                                    <div className="text-[9.5px] text-slate-500 font-mono leading-tight">{type.desc}</div>
+                                    <div className="text-xs text-slate-500 font-mono leading-tight">{type.desc}</div>
                                 </div>
                             ))}
                         </div>
@@ -154,15 +154,15 @@ export default async function PlatformPage() {
                                     "Personal and shared credential isolation",
                                     "CSV bulk import with row-level validation",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-blue-500 dark:bg-blue-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Supported Credential Types</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Supported Credential Types</div>
                             <div className="grid grid-cols-2 gap-3">
                                 {[
                                     { name: "Password", desc: "Database, application, service accounts", icon: KeyRound },
@@ -175,7 +175,7 @@ export default async function PlatformPage() {
                                     <div key={idx} className="p-3 rounded-lg border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01]">
                                         <type.icon className="w-4 h-4 text-slate-500 mb-2" strokeWidth={1.5} />
                                         <div className="text-xs font-semibold text-slate-900 dark:text-white">{type.name}</div>
-                                        <div className="text-[10px] text-slate-500 mt-0.5">{type.desc}</div>
+                                        <div className="text-xs text-slate-500 mt-0.5">{type.desc}</div>
                                     </div>
                                 ))}
                             </div>
@@ -204,15 +204,15 @@ export default async function PlatformPage() {
                                     "External vendor isolation with time-limited credential-level scoping (access expires within CredSecure without revoking credentials in connected systems)",
                                     "Session-embedded RBAC context for sub-millisecond authorization",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-indigo-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Permission Hierarchy</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Permission Hierarchy</div>
                             <div className="space-y-2">
                                 {[
                                     { level: "ALL", desc: "Full global access — view, create, edit, delete, unmask", color: "text-emerald-400", border: "border-emerald-500/20" },
@@ -221,9 +221,9 @@ export default async function PlatformPage() {
                                     { level: "VIEW_MASKED", desc: "Read-only with sensitive fields masked", color: "text-amber-400", border: "border-amber-500/20" },
                                     { level: "NO_ACCESS", desc: "Complete denial — feature invisible", color: "text-rose-400", border: "border-rose-500/20" },
                                 ].map((perm, idx) => (
-                                    <div key={idx} className={`flex items-start gap-3 px-3 py-2.5 rounded-lg border ${perm.border} bg-slate-50 dark:bg-white/[0.01]`}>
-                                        <span className={`text-[10px] font-mono font-bold ${perm.color} min-w-[90px]`}>{perm.level}</span>
-                                        <span className="text-[11px] text-slate-600 dark:text-slate-500">{perm.desc}</span>
+                                    <div key={idx} className={`flex items-start gap-3 px-3 py-2 rounded-lg border ${perm.border} bg-slate-50 dark:bg-white/[0.01]`}>
+                                        <span className={`text-xs font-mono font-bold ${perm.color} min-w-[90px]`}>{perm.level}</span>
+                                        <span className="text-xs text-slate-600 dark:text-slate-500">{perm.desc}</span>
                                     </div>
                                 ))}
                             </div>
@@ -252,15 +252,15 @@ export default async function PlatformPage() {
                                     "Structured JSON audit logging for security monitoring & ingestion",
                                     "Configurable personal credential audit policy",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-violet-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Audit Event Categories</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Audit Event Categories</div>
                             <div className="space-y-2">
                                 {[
                                     "Credential create, update, delete, and view events",
@@ -274,7 +274,7 @@ export default async function PlatformPage() {
                                 ].map((event, idx) => (
                                     <div key={idx} className="flex items-start gap-2 px-3 py-2 rounded border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01]">
                                         <FileCode className="w-3 h-3 text-slate-600 mt-0.5 shrink-0" strokeWidth={1.5} />
-                                        <span className="text-[11px] text-slate-600 dark:text-slate-500">{event}</span>
+                                        <span className="text-xs text-slate-600 dark:text-slate-500">{event}</span>
                                     </div>
                                 ))}
                             </div>
@@ -303,15 +303,15 @@ export default async function PlatformPage() {
                                     "Comprehensive API activity logging with request tracing",
                                     "Rate limit violation escalation to IP abuse prevention",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-purple-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Security Tiers</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Security Tiers</div>
                             <div className="space-y-3">
                                 {[
                                     { tier: "STANDARD", desc: "OAuth 2.0 Client Credentials authentication", color: "text-blue-400", border: "border-l-blue-500/30" },
@@ -319,8 +319,8 @@ export default async function PlatformPage() {
                                     { tier: "ENTERPRISE", desc: "OAuth 2.0 + mTLS + HMAC request signature validation", color: "text-purple-400", border: "border-l-purple-500/30" },
                                 ].map((t, idx) => (
                                     <div key={idx} className={`px-4 py-3 rounded-lg border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01] border-l-2 ${t.border}`}>
-                                        <div className={`text-[10px] font-mono font-bold ${t.color} mb-1`}>{t.tier}</div>
-                                        <div className="text-[11px] text-slate-605 dark:text-slate-500">{t.desc}</div>
+                                        <div className={`text-xs font-mono font-bold ${t.color} mb-1`}>{t.tier}</div>
+                                        <div className="text-xs text-slate-605 dark:text-slate-500">{t.desc}</div>
                                     </div>
                                 ))}
                             </div>
@@ -348,15 +348,15 @@ export default async function PlatformPage() {
                                     "Administrative IP management with search and manual override",
                                     "Audit-logged unblock actions for administrative accountability",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-rose-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">Escalation Model</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Escalation Model</div>
                             <div className="space-y-0">
                                 {[
                                     { level: "Level 1", action: "Failed-Attempt Tracking", trigger: "Each failed sign-in counted per account and IP", color: "text-amber-400", border: "border-amber-500/20" },
@@ -367,14 +367,14 @@ export default async function PlatformPage() {
                                 ].map((esc, idx) => (
                                     <div key={idx} className="flex items-start gap-3">
                                         <div className="flex flex-col items-center">
-                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-[10px] font-mono font-bold ${esc.color}`}>
+                                            <div className={`w-7 h-7 rounded-full border ${esc.border} bg-slate-50 dark:bg-white/[0.02] flex items-center justify-center text-xs font-mono font-bold ${esc.color}`}>
                                                 {idx + 1}
                                             </div>
                                             {idx < 4 && <div className="w-px h-4 bg-slate-200 dark:bg-white/[0.06]" />}
                                         </div>
                                         <div className="pb-4">
                                             <div className={`text-xs font-semibold ${esc.color}`}>{esc.action}</div>
-                                            <div className="text-[10px] text-slate-600 dark:text-slate-500">{esc.trigger}</div>
+                                            <div className="text-xs text-slate-600 dark:text-slate-500">{esc.trigger}</div>
                                         </div>
                                     </div>
                                 ))}
@@ -405,15 +405,15 @@ export default async function PlatformPage() {
                                     "Structured JSON audit logging for enterprise observability",
                                     "Dynamic base URL detection for reverse proxy compatibility",
                                 ].map((item, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
+                                    <div key={idx} className="flex items-start gap-2">
                                         <div className="w-1 h-1 rounded-full bg-emerald-500/60 mt-2 shrink-0" />
-                                        <span className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
+                                        <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="border border-slate-200 dark:border-white/[0.06] rounded-xl bg-white/80 dark:bg-white/[0.02] p-6">
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-4">System Health Indicators</div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">System Health Indicators</div>
                             <div className="space-y-3">
                                 {[
                                     { label: "Database Connection", status: "Monitored", desc: "Connection health, latency, and drift status" },
@@ -421,12 +421,12 @@ export default async function PlatformPage() {
                                     { label: "Schema Integrity", status: "Auto-Sync", desc: "Automated detection and resolution of schema drift" },
                                     { label: "SMTP Delivery", status: "Configurable", desc: "Email delivery with test connection verification" },
                                 ].map((health, idx) => (
-                                    <div key={idx} className="flex items-center justify-between px-3 py-2.5 rounded border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01]">
+                                    <div key={idx} className="flex items-center justify-between px-3 py-2 rounded border border-slate-200 dark:border-white/[0.04] bg-slate-50 dark:bg-white/[0.01]">
                                         <div>
                                             <div className="text-xs font-semibold text-slate-900 dark:text-white">{health.label}</div>
-                                            <div className="text-[10px] text-slate-500">{health.desc}</div>
+                                            <div className="text-xs text-slate-500">{health.desc}</div>
                                         </div>
-                                        <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400/70 bg-emerald-500/10 px-2 py-0.5 rounded">{health.status}</span>
+                                        <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400/70 bg-emerald-500/10 px-2 py-1 rounded">{health.status}</span>
                                     </div>
                                 ))}
                             </div>
@@ -437,14 +437,14 @@ export default async function PlatformPage() {
                 {/* CTA */}
                 <section className="py-20 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/50 dark:bg-white/[0.01]">
                     <div className="max-w-2xl mx-auto px-4 text-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                        <h2 className="text-3xl sm:text-4xl text-balance font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
                             Ready to Govern Your Credential Operations?
                         </h2>
                         <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
                             Explore how six integrated governance domains can transform your organization&apos;s operational credential security posture.
                         </p>
                         <Link href="/request-demo">
-                            <Button className="h-11 px-8 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
+                            <Button className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-base font-semibold rounded-lg transition-colors inline-flex items-center gap-2">
                                 Request Demo
                                 <ArrowRight className="w-4 h-4" />
                             </Button>

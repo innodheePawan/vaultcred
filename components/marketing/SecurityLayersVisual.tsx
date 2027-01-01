@@ -74,11 +74,11 @@ export function SecurityLayersVisual() {
 
             {/* Header Tag */}
             <div className="relative z-10 flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold flex items-center gap-2">
+                <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     Security Protection Boundaries
                 </span>
-                <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-emerald-500/20">
+                <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full font-bold uppercase tracking-wider border border-emerald-500/20">
                     Active Defense
                 </span>
             </div>
@@ -98,17 +98,17 @@ export function SecurityLayersVisual() {
 
                 {/* Central CredSecure Core Node */}
                 <div className="relative z-20 flex flex-col items-center">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-1.5 flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
+                    <div className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-2 flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
                         <span>CREDENTIALS & SECRETS</span>
                         <span className="text-xs">🔐</span>
                     </div>
 
-                    <div className="w-36 py-2.5 px-4 rounded-xl border border-indigo-500/40 dark:border-indigo-400/40 bg-gradient-to-b from-indigo-900 via-slate-900 to-slate-950 text-white text-center shadow-[0_0_25px_rgba(99,102,241,0.3)] flex flex-col items-center justify-center gap-1 transition-transform duration-300 hover:scale-105">
+                    <div className="w-36 py-2 px-4 rounded-xl border border-indigo-500/40 dark:border-indigo-400/40 bg-gradient-to-b from-indigo-900 via-slate-900 to-slate-950 text-white text-center shadow-[0_0_25px_rgba(99,102,241,0.3)] flex flex-col items-center justify-center gap-1 transition-transform duration-300 hover:scale-105">
                         <img src="/shield-logo.png" alt="CredSecure Shield Logo" className="h-6 w-6 object-contain" />
                         <span className="text-xs font-black tracking-widest font-mono text-white uppercase">
                             CREDSECURE
                         </span>
-                        <span className="text-[10px] font-mono text-indigo-300/80 uppercase tracking-wider">
+                        <span className="text-xs font-mono text-indigo-300/80 uppercase tracking-wider">
                             Vault Core
                         </span>
                     </div>
@@ -125,26 +125,26 @@ export function SecurityLayersVisual() {
                                 key={node.id}
                                 onMouseEnter={() => setHoveredNode(node.id)}
                                 onMouseLeave={() => setHoveredNode(null)}
-                                className={`p-3 sm:p-3.5 rounded-xl border transition-all duration-300 cursor-pointer ${
+                                className={`p-3 sm:p-4 rounded-xl border transition-all duration-300 cursor-pointer ${
                                     isHovered
                                         ? "border-indigo-500/60 dark:border-indigo-400/60 bg-slate-50 dark:bg-indigo-950/40 shadow-lg scale-[1.02]"
                                         : "border-slate-200/90 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/10"
                                 }`}
                             >
-                                <div className="flex items-center gap-2 mb-1.5">
-                                    <div className={`p-1.5 rounded-md ${node.badgeColor} border`}>
+                                <div className="flex items-center gap-2 mb-2">
+                                    <div className={`p-2 rounded-md ${node.badgeColor} border`}>
                                         <Icon className="w-3.5 h-3.5" strokeWidth={2} />
                                     </div>
-                                    <div className="text-[10px] font-mono font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase leading-tight">
+                                    <div className="text-xs font-mono font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase leading-tight">
                                         {node.title}
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between pl-7">
+                                <div className="flex items-center justify-between pl-8">
                                     <span className="text-xs font-bold text-slate-900 dark:text-white font-mono">
                                         {node.value}
                                     </span>
-                                    <span className="text-[10px] text-slate-400 dark:text-slate-500">↓</span>
+                                    <span className="text-xs text-slate-400 dark:text-slate-500">↓</span>
                                 </div>
                             </div>
                         );
@@ -161,22 +161,22 @@ export function SecurityLayersVisual() {
                             : "border-emerald-500/30 dark:border-emerald-500/20 bg-emerald-500/5 hover:border-emerald-500/40"
                     }`}
                 >
-                    <div className="flex items-center gap-2.5">
-                        <div className="p-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <div className="flex items-center gap-2">
+                        <div className="p-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                             <FileSearch className="w-3.5 h-3.5" strokeWidth={2} />
                         </div>
                         <div>
-                            <div className="text-[10px] font-mono font-bold tracking-widest text-emerald-700 dark:text-emerald-300 uppercase">
+                            <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase">
                                 AUDIT & TRACEABILITY
                             </div>
-                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                            <div className="text-xs text-slate-500 dark:text-slate-400">
                                 Comprehensive action tracking logs
                             </div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20">
+                    <div className="shrink-0 flex items-center gap-2 px-2 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/20">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                        <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                             Every Action Tracked
                         </span>
                     </div>
@@ -187,11 +187,11 @@ export function SecurityLayersVisual() {
             {/* Bottom Caption */}
             <div className="relative z-10 mt-4 pt-3 border-t border-slate-100 dark:border-white/[0.06] text-center min-h-[32px] flex items-center justify-center">
                 {hoveredNode ? (
-                    <p className="text-[11px] text-indigo-600 dark:text-indigo-300 font-medium transition-all duration-200">
+                    <p className="text-xs text-indigo-600 dark:text-indigo-300 font-medium transition-all duration-200">
                         {nodes.find(n => n.id === hoveredNode)?.desc || "Complete audit trail for all user and service access."}
                     </p>
                 ) : (
-                    <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-wider">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                         Layered Protection • Controlled Access • Complete Traceability
                     </p>
                 )}

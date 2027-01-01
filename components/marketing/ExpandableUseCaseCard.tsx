@@ -54,10 +54,10 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
             {/* Header (Always Visible) */}
             <button
                 onClick={onToggle}
-                className="w-full flex items-center justify-between px-6 sm:px-8 py-5 text-left group cursor-pointer select-none"
+                className="w-full flex items-center justify-between px-6 sm:px-8 py-6 text-left group cursor-pointer select-none"
             >
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 pr-4">
-                    <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] group-hover:bg-slate-200/60 dark:group-hover:bg-white/[0.08] transition-colors shrink-0">
+                    <div className="p-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] group-hover:bg-slate-200/60 dark:group-hover:bg-white/[0.08] transition-colors shrink-0">
                         <IconComponent className="w-5 h-5 text-indigo-600 dark:text-indigo-400" strokeWidth={1.75} />
                     </div>
 
@@ -100,7 +100,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                     <div className="px-6 sm:px-8 pt-6 pb-6 space-y-6">
                         {/* Problem */}
                         <div>
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
                                 The Problem
                             </div>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -110,10 +110,10 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
 
                         {/* Operational Pain */}
                         <div>
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
                                 Operational Pain
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {data.pain.map((p, pIdx) => (
                                     <div key={pIdx} className="flex items-start gap-2">
                                         <div className="w-1.5 h-1.5 rounded-full bg-rose-500/60 mt-2 shrink-0" />
@@ -125,7 +125,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
 
                         {/* How CredSecure Solves It */}
                         <div>
-                            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
+                            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-2">
                                 How CredSecure Solves It
                             </div>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -139,16 +139,16 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
 
                     {/* Governance Workflow */}
                     <div className="px-6 sm:px-8 py-6 border-t border-slate-200 dark:border-white/[0.04] bg-slate-50/50 dark:bg-white/[0.01]">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-4">
+                        <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-600 mb-4">
                             Governance Workflow
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                             {data.workflow.map((step, sIdx) => (
                                 <div key={sIdx} className="flex flex-col justify-between p-3 rounded-lg border border-slate-200/60 dark:border-white/[0.04] bg-white/80 dark:bg-white/[0.02]">
                                     <div>
-                                        <div className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 mb-1">0{sIdx + 1}</div>
+                                        <div className="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-1">0{sIdx + 1}</div>
                                         <div className="text-xs font-semibold text-slate-900 dark:text-white mb-1">{step.step}</div>
-                                        <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight">{step.desc}</div>
+                                        <div className="text-xs text-slate-600 dark:text-slate-400 leading-tight">{step.desc}</div>
                                     </div>
                                 </div>
                             ))}
@@ -158,7 +158,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                     {/* Governance Note */}
                     {data.governanceNote && (
                         <div className="px-6 sm:px-8 py-3 border-t border-slate-200 dark:border-white/[0.04] bg-slate-50/80 dark:bg-white/[0.01]">
-                            <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+                            <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
                                 <Info className="w-3.5 h-3.5 text-indigo-500 mt-0.5 shrink-0" />
                                 <p className="leading-relaxed">
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -173,7 +173,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                     {/* Credential Updates Note */}
                     {data.updateNote && (
                         <div className="px-6 sm:px-8 py-3 border-t border-slate-200 dark:border-white/[0.04] bg-slate-50/80 dark:bg-white/[0.01]">
-                            <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+                            <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
                                 <Info className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 mt-0.5 shrink-0" />
                                 <p className="leading-relaxed">
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">Credential Updates: </span>
@@ -186,7 +186,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                     {/* Extensibility Note */}
                     {data.extensibilityNote && (
                         <div className="px-6 sm:px-8 py-3 border-t border-slate-200 dark:border-white/[0.04] bg-slate-50/80 dark:bg-white/[0.01]">
-                            <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+                            <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
                                 <Info className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" />
                                 <p className="leading-relaxed">
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -199,7 +199,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                     )}
 
                     {/* Outcome */}
-                    <div className="px-6 sm:px-8 py-5 border-t border-slate-200 dark:border-white/[0.04] bg-slate-100/30 dark:bg-white/[0.02]">
+                    <div className="px-6 sm:px-8 py-6 border-t border-slate-200 dark:border-white/[0.04] bg-slate-100/30 dark:bg-white/[0.02]">
                         {data.outcomeHeadline ? (
                             <div>
                                 <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
@@ -212,7 +212,7 @@ export function ExpandableUseCaseCard({ data, isOpen, onToggle }: ExpandableUseC
                             </div>
                         ) : (
                             <div className="flex items-start gap-2">
-                                <div className={`w-1.5 h-1.5 rounded-full ${data.dotColor} mt-1.5 shrink-0`} />
+                                <div className={`w-1.5 h-1.5 rounded-full ${data.dotColor} mt-2 shrink-0`} />
                                 <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">{data.outcome}</p>
                             </div>
                         )}
