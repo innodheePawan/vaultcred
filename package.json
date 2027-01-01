@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma db push --accept-data-loss && tsx scripts/seed-roles.ts && next build",
+    "build": "prisma generate && prisma db push && tsx scripts/seed-roles.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
