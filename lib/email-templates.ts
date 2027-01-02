@@ -323,13 +323,19 @@ interface DemoRequestConfirmationTemplateProps {
     appName: string;
     logoUrl: string | null;
     name: string;
+    email: string;
+    company: string;
+    role: string;
     useCase: string;
 }
 
 export function getDemoRequestConfirmationEmailTemplate(props: DemoRequestConfirmationTemplateProps): string {
-    const { appName, logoUrl, name, useCase } = props;
+    const { appName, logoUrl, name, email, company, role, useCase } = props;
     // Escape all user-supplied fields — this is the reported vulnerability vector
     const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeCompany = escapeHtml(company);
+    const safeRole = escapeHtml(role);
     const safeUseCase = escapeHtml(useCase);
     const safeAppName = escapeHtml(appName);
 
@@ -355,12 +361,33 @@ export function getDemoRequestConfirmationEmailTemplate(props: DemoRequestConfir
             </p>
             
             <p style="color: #374151; line-height: 1.6;">
-                Thank you for your interest in <strong>${safeAppName}</strong>. We have received your request for a personalized product demo.
+                Thank you for your interest in <strong>${safeAppName}</strong>. We have received your request for a personalized product demo. Here is a summary of your submission:
             </p>
             
             <div style="background-color: #F3F4F6; padding: 20px; border-radius: 8px; margin: 24px 0;">
-                <p style="margin: 0 0 8px 0; color: #4B5563; font-size: 14px;"><strong>Selected Use Case:</strong></p>
-                <p style="margin: 0; color: #111827; font-size: 16px; font-weight: 500;">${safeUseCase}</p>
+                <p style="margin: 0 0 12px 0; color: #111827; font-size: 14px; font-weight: 600;">Request Summary</p>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #4B5563; font-size: 13px; width: 120px;">Name</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #111827; font-size: 13px; font-weight: 500;">${safeName}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #4B5563; font-size: 13px;">Email</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #111827; font-size: 13px; font-weight: 500;">${safeEmail}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #4B5563; font-size: 13px;">Company</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #111827; font-size: 13px; font-weight: 500;">${safeCompany}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #4B5563; font-size: 13px;">Role</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #E5E7EB; color: #111827; font-size: 13px; font-weight: 500;">${safeRole}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0 0 0; color: #4B5563; font-size: 13px;">Use Case</td>
+                        <td style="padding: 8px 0 0 0; color: #111827; font-size: 13px; font-weight: 500;">${safeUseCase}</td>
+                    </tr>
+                </table>
             </div>
             
             <p style="color: #374151; line-height: 1.6;">

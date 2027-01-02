@@ -57,7 +57,10 @@ export async function isSmtpConfigured() {
     return !!(settings?.smtpHost && settings?.smtpUser && settings?.smtpPass);
 }
 
-async function getTransporter() {
+const OUTBOUND_FROM_EMAIL = 'credsecure-noreply@innodhee.com';
+const INBOUND_EMAIL = 'credsecure@innodhee.com';
+
+async function getTransporter(requireSmtp = false) {
     const settings = await prisma.systemSettings.findFirst();
 
     const smtpHost = (settings as any)?.smtpHost;
@@ -92,6 +95,10 @@ async function getTransporter() {
         } as any);
 
         return { transporter, type: 'SMTP' };
+    }
+
+    if (requireSmtp) {
+        throw new Error('SMTP is not configured. Please configure SMTP settings in admin settings.');
     }
 
     // Fallback: Ethereal test account (dev only)
@@ -165,7 +172,7 @@ async function getFromAddress(): Promise<string> {
     if (fromEmail) {
         return `"${appName}" <${fromEmail}>`;
     }
-    return `"${appName}" <no-reply@getcredsecure.com>`;
+    return `"${appName}" <${OUTBOUND_FROM_EMAIL}>`;
 }
 
 import { headers } from 'next/headers';
@@ -181,16 +188,21 @@ async function getBaseUrl(): Promise<string> {
 /**
  * Sends a generic email. Returns info about sent email.
  */
-export async function sendEmail(to: string, subject: string, html: string, options?: { replyTo?: string }) {
-    const { transporter, type } = await getTransporter();
-    const from = await getFromAddress();
+export async function sendEmail(
+    to: string,
+    subject: string,
+    html: string,
+    options?: { replyTo?: string; from?: string; requireSmtp?: boolean }
+) {
+    const { transporter, type } = await getTransporter(options?.requireSmtp);
+    const from = options?.from || await getFromAddress();
 
     const info = await transporter.sendMail({
         from,
         to,
         subject,
         html,
-        replyTo: options?.replyTo || 'credsecure@innodhee.com',
+        replyTo: options?.replyTo || INBOUND_EMAIL,
     });
 
     // Email sent successfully
@@ -338,32 +350,46 @@ export async function sendDemoRequestEmails(data: {
 
     try {
         const settings = await prisma.systemSettings.findFirst();
+        if (!settings?.smtpHost || !settings?.smtpUser || !settings?.smtpPass) {
+            return { success: false, error: 'Email service (SMTP) is not configured.' };
+        }
+
         const appName = settings?.applicationName || 'CredSecure';
         const logoUrl = settings?.logoUrl || null;
-        const adminEmail = settings?.smtpFromEmail;
+        const fromAddress = `"${appName}" <${OUTBOUND_FROM_EMAIL}>`;
+        const adminEmail = INBOUND_EMAIL;
 
-        // 1. Send confirmation email to the user requesting the demo
+        // 1. Send confirmation email with request summary to the visitor
         const confirmationHtml = getDemoRequestConfirmationEmailTemplate({
             appName,
             logoUrl,
             name: echoSafe(name, 'there'),
+            email,
+            company: echoSafe(company, 'Provided'),
+            role: echoSafe(role, 'Provided'),
             useCase: echoSafe(useCase, 'your demo request'),
         });
-        await sendEmail(email, `Demo Request Received - ${appName}`, confirmationHtml);
+        await sendEmail(email, `Demo Request Received - ${appName}`, confirmationHtml, {
+            from: fromAddress,
+            replyTo: INBOUND_EMAIL,
+            requireSmtp: true,
+        });
 
-        // 2. Send notification email to the admin/sales address if configured
-        if (adminEmail) {
-            const adminHtml = getDemoRequestAdminNotificationEmailTemplate({
-                appName,
-                logoUrl,
-                name,
-                email,
-                company,
-                role,
-                useCase,
-            });
-            await sendEmail(adminEmail, `[New Lead] Demo Request - ${name} (${company})`, adminHtml, { replyTo: email });
-        }
+        // 2. Send full request details to credsecure@innodhee.com
+        const adminHtml = getDemoRequestAdminNotificationEmailTemplate({
+            appName,
+            logoUrl,
+            name,
+            email,
+            company,
+            role,
+            useCase,
+        });
+        await sendEmail(adminEmail, `[New Lead] Demo Request - ${name} (${company})`, adminHtml, {
+            from: fromAddress,
+            replyTo: email,
+            requireSmtp: true,
+        });
 
         return { success: true };
     } catch (error: any) {
@@ -391,9 +417,14 @@ export async function sendContactUsEmails(data: {
 
     try {
         const settings = await prisma.systemSettings.findFirst();
+        if (!settings?.smtpHost || !settings?.smtpUser || !settings?.smtpPass) {
+            return { success: false, error: 'Email service (SMTP) is not configured.' };
+        }
+
         const appName = settings?.applicationName || 'CredSecure';
         const logoUrl = settings?.logoUrl || null;
-        const adminEmail = settings?.smtpFromEmail || 'credsecure@innodhee.com';
+        const fromAddress = `"${appName}" <${OUTBOUND_FROM_EMAIL}>`;
+        const adminEmail = INBOUND_EMAIL;
 
         // 1. Send confirmation email to user
         const confirmationHtml = getContactUsConfirmationEmailTemplate({
@@ -402,22 +433,28 @@ export async function sendContactUsEmails(data: {
             name: echoSafe(name, 'there'),
             subject: echoSafe(subject, 'your enquiry'),
         });
-        await sendEmail(email, `We received your message - ${appName}`, confirmationHtml);
+        await sendEmail(email, `We received your message - ${appName}`, confirmationHtml, {
+            from: fromAddress,
+            replyTo: INBOUND_EMAIL,
+            requireSmtp: true,
+        });
 
-        // 2. Send notification to admin/support
-        if (adminEmail) {
-            const adminHtml = getContactUsAdminNotificationEmailTemplate({
-                appName,
-                logoUrl,
-                name,
-                email,
-                phone,
-                company,
-                subject,
-                message,
-            });
-            await sendEmail(adminEmail, `[Contact Us] ${subject} - ${name}`, adminHtml, { replyTo: email });
-        }
+        // 2. Send notification to credsecure@innodhee.com
+        const adminHtml = getContactUsAdminNotificationEmailTemplate({
+            appName,
+            logoUrl,
+            name,
+            email,
+            phone,
+            company,
+            subject,
+            message,
+        });
+        await sendEmail(adminEmail, `[Contact Us] ${subject} - ${name}`, adminHtml, {
+            from: fromAddress,
+            replyTo: email,
+            requireSmtp: true,
+        });
 
         return { success: true };
     } catch (error: any) {
